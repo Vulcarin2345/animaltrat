@@ -481,10 +481,68 @@ button {
   box-shadow: var(--shadow-hover);
 }
 
+.category-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.icon-mono {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--text-primary);
+  display: block;
+}
+
+.icon-mono--sm {
+  width: 16px;
+  height: 16px;
+}
+
 .category-name {
-  font-size: 0.875rem;
+  font-size: 0.86rem;
   font-weight: 600;
   color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Filtros por especie en blanco y negro */
+.species-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.species-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  transition: border-color 0.15s ease, transform 0.15s ease, background-color 0.15s ease;
+}
+
+.species-pill:hover {
+  border-color: var(--border-hover);
+  background-color: var(--bg-well);
+  transform: translateY(-1px);
+}
+
+.forum-species-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 /* 2. Grid principal de tarjetas esqueleto */
@@ -496,6 +554,7 @@ button {
 
 .product-grid.is-list {
   grid-template-columns: 1fr;
+  gap: 8px;
 }
 
 .product-card {
@@ -514,13 +573,6 @@ button {
   border-color: var(--border-hover);
   transform: translateY(-1px);
   box-shadow: var(--shadow-hover);
-}
-
-.product-grid.is-list .product-card {
-  display: grid;
-  grid-template-columns: 220px 1fr auto;
-  align-items: center;
-  gap: 18px;
 }
 
 .product-card-top {
@@ -561,6 +613,23 @@ button {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
+}
+
+.product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.product-title-line {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .product-code {
@@ -600,8 +669,74 @@ button {
   margin-top: auto;
 }
 
+/* Vista Lista compacta (fila horizontal 72px-88px) */
+.product-grid.is-list .product-card {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  min-height: 76px;
+  border-radius: var(--radius-md);
+}
+
+.product-grid.is-list .product-card-top,
+.product-grid.is-list .product-spec-sk {
+  display: none;
+}
+
+.product-grid.is-list .product-frame {
+  width: 64px;
+  height: 56px;
+  aspect-ratio: auto;
+  padding: 4px;
+  background-color: var(--bg-well);
+}
+
+.product-grid.is-list .product-frame-object {
+  font-size: 0.56rem;
+  letter-spacing: -0.02em;
+  border-radius: 4px;
+}
+
+.product-grid.is-list .product-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.product-grid.is-list .product-info {
+  gap: 3px;
+}
+
+.product-grid.is-list .product-price-row {
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 1px;
+  padding-top: 0;
+  white-space: nowrap;
+}
+
+.product-grid.is-list .product-price {
+  font-size: 0.95rem;
+}
+
 .product-grid.is-list .product-actions {
-  min-width: 190px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 0;
+  min-width: auto;
+}
+
+.product-grid.is-list .btn {
+  height: 32px;
+  padding: 0 12px;
+  font-size: 0.8rem;
+  white-space: nowrap;
 }
 
 .btn {
@@ -856,7 +991,8 @@ button {
   }
 
   .product-grid.is-list .product-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: 60px minmax(0, 1fr) auto;
+    gap: 12px;
   }
 }
 
@@ -867,6 +1003,27 @@ button {
 
   .product-grid {
     grid-template-columns: 1fr;
+  }
+
+  .product-grid.is-list .product-card {
+    grid-template-columns: 56px minmax(0, 1fr);
+    min-height: auto;
+  }
+
+  .product-grid.is-list .product-body {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .product-grid.is-list .product-price-row {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 6px;
+  }
+
+  .product-grid.is-list .product-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
   }
 
   .lot-card {
