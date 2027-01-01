@@ -29,7 +29,9 @@
   --bg-card: var(--surface);
   --bg-well: var(--well);
   --border-color: var(--border);
-  --accent-red: #DC2626;
+  --accent-red: var(--accent);
+  --brand-light: #9E744B;
+  --brand-dark: #4A2C18;
   --accent-oak: var(--ok);
   --text-primary: var(--ink);
   --text-secondary: var(--muted);
@@ -54,6 +56,8 @@
     --accent: #9A3412;
     --ok: #2F6F4E;
     --cost-alert: #B4532A;
+    --brand-light: #9E744B;
+    --brand-dark: #4A2C18;
     --border-hover: #B8AF9E;
     --shimmer-hi: #E5E0D4;
     --shadow-soft: 0 2px 8px rgba(30, 32, 29, 0.06);
@@ -78,6 +82,8 @@
     --accent: #E07A5F;
     --ok: #5FA07E;
     --cost-alert: #D97757;
+    --brand-light: #CFA97E;
+    --brand-dark: #A06D3E;
     --border-hover: #565D51;
     --shimmer-hi: #2E322B;
     --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.28);
@@ -231,11 +237,11 @@ button {
 
 .brand-wordmark {
   font-size: 1.2rem;
-  color: var(--text-primary);
+  color: var(--brand-light);
 }
 
 .brand-trat {
-  color: var(--accent-red);
+  color: var(--brand-dark);
 }
 
 /* Buscador con chips sugeridos al enfocar */
