@@ -40,14 +40,27 @@ function sanitizeZoneLabel(raw) {
   return cleaned || 'Puebla';
 }
 
-const NEARBY_STUBS = [
-  { code: 'AT-GN-06', title: 'Plantilla becerro en venta', approxKm: 8, price: '$0.00', zone: 'Atlixco', category: 'Animales', species: 'Becerros', condition: 'Usado', delivery: false, isLivestock: true },
-  { code: 'AT-CM-01', title: 'Plantilla comedero tolva', approxKm: 4, price: '$0.00', zone: 'San Pedro Cholula', category: 'Comederos', species: 'Gallinas', condition: 'Nuevo', delivery: true, isLivestock: false },
-  { code: 'AT-BB-02', title: 'Plantilla bebedero campana', approxKm: 12, price: '$0.00', zone: 'San Andrés Cholula', category: 'Bebederos', species: 'Gallinas', condition: 'Nuevo', delivery: true, isLivestock: false },
-  { code: 'AT-BS-03', title: 'Plantilla báscula colgante', approxKm: 24, price: '$0.00', zone: 'Atlixco', category: 'Básculas', species: 'Bovinos', condition: 'Usado', delivery: false, isLivestock: false },
-  { code: 'AT-CR-05', title: 'Plantilla energizador cerco', approxKm: 42, price: '$0.00', zone: 'Tepeaca', category: 'Cercos', species: 'Vacas Lecheras', condition: 'Nuevo', delivery: true, isLivestock: false },
-  { code: 'AT-ML-04', title: 'Plantilla rollo malla sombra', approxKm: 75, price: '$0.00', zone: 'Izúcar de Matamoros', category: 'Mallas', species: 'Borregos', condition: 'Usado', delivery: false, isLivestock: false }
-];
+// Anuncios de ejemplo del Marketplace (misma fuente que la cuadrícula).
+let NEARBY_STUBS = [];
+try {
+  const market = JSON.parse(fs.readFileSync(path.join(ROOT, 'frontend/assets/data/market.json'), 'utf8'));
+  NEARBY_STUBS = market
+    .map((m) => ({
+      code: m.code,
+      title: m.title,
+      approxKm: Number(m.approxKm) || 0,
+      price: `$${Number(m.price_mxn || 0).toLocaleString('es-MX')}`,
+      zone: m.municipio,
+      category: m.category,
+      species: m.species,
+      condition: m.condition,
+      delivery: Boolean(m.delivery),
+      isLivestock: m.kind === 'ganado'
+    }))
+    .sort((a, b) => a.approxKm - b.approxKm);
+} catch (err) {
+  console.warn('No se pudo leer market.json para /api/nearby:', err.message);
+}
 
 async function handleGeocode(reqUrl, res) {
   const address = String(reqUrl.searchParams.get('address') || '').trim();
@@ -98,10 +111,13 @@ const PAGES = new Map([
   ['', 'frontend/index.html'],
   ['index', 'frontend/index.html'],
   ['producto', 'frontend/producto.html'],
+  ['carrito', 'frontend/carrito.html'],
   ['marketplace', 'marketplace.html'],
   ['desliza', 'desliza.html'],
   ['muro', 'desliza.html'],
   ['foros', 'foros.html'],
+  ['foro', 'foro.html'],
+  ['hilo', 'hilo.html'],
   ['aviso-de-privacidad', 'aviso-de-privacidad.html']
 ]);
 

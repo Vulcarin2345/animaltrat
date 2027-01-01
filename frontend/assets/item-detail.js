@@ -22,8 +22,12 @@
     }
   }
 
+  // Marketplace guarda su propio radio; 100 km significa "todo Puebla" y es el inicial.
+  const RADIUS_KEY = MODE === 'marketplace' ? 'at_market_radius' : 'at_radius_km';
+  const radiusLabel = (km) => (MODE === 'marketplace' && km >= 100 ? 'Todo Puebla' : `${km} km`);
+
   const state = {
-    radiusKm: sanitizeRadius(localStorage.getItem('at_radius_km') || 30),
+    radiusKm: sanitizeRadius(localStorage.getItem(RADIUS_KEY) || (MODE === 'marketplace' ? 100 : 30)),
     zoneLabel: sanitizeZoneText(localStorage.getItem('at_zone_label') || 'Puebla'),
     center: { ...PUEBLA_CENTER },
     usingGeoApprox: false,
@@ -203,19 +207,22 @@
   function syncRadiusUI(km) {
     const safeKm = sanitizeRadius(km);
     state.radiusKm = safeKm;
-    if (marketRadiusBadge) marketRadiusBadge.textContent = `RADIO ${safeKm} km`;
-    if (detailNearbyRadiusBadge) detailNearbyRadiusBadge.textContent = `RADIO ${safeKm} km`;
+    const label = radiusLabel(safeKm);
+    const badgeText = label.startsWith('Todo') ? label.toUpperCase() : `RADIO ${label}`;
+    if (marketRadiusBadge) marketRadiusBadge.textContent = badgeText;
+    if (detailNearbyRadiusBadge) detailNearbyRadiusBadge.textContent = badgeText;
     if (drawerRadiusSlider) drawerRadiusSlider.value = String(safeKm);
-    if (drawerRadiusValue) drawerRadiusValue.textContent = `${safeKm} km`;
+    if (drawerRadiusValue) drawerRadiusValue.textContent = label;
     if (bigMapRadiusSlider) bigMapRadiusSlider.value = String(safeKm);
-    if (bigMapRadiusValue) bigMapRadiusValue.textContent = `${safeKm} km`;
+    if (bigMapRadiusValue) bigMapRadiusValue.textContent = label;
     if (drawerMapCtrl) drawerMapCtrl.setRadiusKm(safeKm);
     if (bigMapCtrl) bigMapCtrl.setRadiusKm(safeKm);
     try {
-      localStorage.setItem('at_radius_km', String(safeKm));
+      localStorage.setItem(RADIUS_KEY, String(safeKm));
     } catch {
       // Ignore storage errors
     }
+    document.dispatchEvent(new CustomEvent('at:radius'));
   }
 
   function syncSavedUI() {
@@ -225,6 +232,19 @@
     if (actionSaveBtn) actionSaveBtn.classList.toggle('is-saved', isSaved);
     if (actionSaveLabel) actionSaveLabel.textContent = isSaved ? 'Guardado' : 'Guardar';
     if (drawerSavedLabel) drawerSavedLabel.textContent = 'Guardados';
+  }
+
+  // En Marketplace, sin clave de Google Maps se muestra un aviso amable en lugar del error técnico.
+  let mapsKeyCheck = null;
+  async function mapAvailable(container, text) {
+    if (MODE !== 'marketplace') return true;
+    mapsKeyCheck ||= fetch('/api/maps-config').then((r) => r.json()).then((c) => Boolean(c.apiKey)).catch(() => false);
+    const ok = await mapsKeyCheck;
+    if (!ok) {
+      container.classList.add('map-fallback');
+      container.textContent = text;
+    }
+    return ok;
   }
 
   // Se guarda la promesa para no crear dos mapas si se pide otra vez mientras carga.
@@ -240,7 +260,9 @@
   }
 
   async function ensureDrawerMap() {
-    if (!drawerMiniMapEl || drawerMapCtrl || !window.AnimalTratMaps) return;
+    if (!drawerMiniMapEl || drawerMapCtrl) return;
+    if (!(await mapAvailable(drawerMiniMapEl, 'El mapa aún no está disponible. Usa el control de radio de abajo.'))) return;
+    if (!window.AnimalTratMaps) return;
     drawerMapCtrl = await createMapOnce('drawer', drawerMiniMapEl, {
       center: state.center,
       radiusKm: state.radiusKm,
@@ -254,7 +276,9 @@
   }
 
   async function ensureBigMap() {
-    if (!bigMapCanvas || bigMapCtrl || !window.AnimalTratMaps) return;
+    if (!bigMapCanvas || bigMapCtrl) return;
+    if (!(await mapAvailable(bigMapCanvas, 'El mapa aún no está disponible. Usa el control de radio de abajo.'))) return;
+    if (!window.AnimalTratMaps) return;
     bigMapCtrl = await createMapOnce('big', bigMapCanvas, {
       center: state.center,
       radiusKm: state.radiusKm,
@@ -269,8 +293,10 @@
 
   let detailCenter = null;
   async function ensureDetailMiniMap(centerPos) {
-    if (!detailMiniMapEl || !window.AnimalTratMaps) return;
+    if (!detailMiniMapEl) return;
     detailCenter = centerPos;
+    if (!(await mapAvailable(detailMiniMapEl, 'Mapa no disponible por ahora. Pregunta al vendedor el punto de encuentro.'))) return;
+    if (!window.AnimalTratMaps) return;
     detailMapCtrl = await createMapOnce('detail', detailMiniMapEl, {
       center: centerPos,
       radiusKm: 10,
@@ -346,6 +372,10 @@
   }
 
   async function loadNearbyItems() {
+    if (state.activeItem?.nearby) {
+      renderLocalNearby(state.activeItem.nearby());
+      return;
+    }
     const safeRadius = sanitizeRadius(state.radiusKm);
     const safeZone = sanitizeZoneText(state.zoneLabel);
     nearbyRequest?.abort();
@@ -396,6 +426,36 @@
     }
   }
 
+  function renderLocalNearby(items) {
+    if (!items.length) {
+      detailNearbyStrip.replaceChildren(nearbyMessage('No hay otros anuncios en este radio.'));
+      return;
+    }
+    detailNearbyStrip.replaceChildren(...items.map((item) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'nearby-card';
+      const img = document.createElement('img');
+      img.className = 'nearby-card-media line-art';
+      img.alt = '';
+      img.width = 200;
+      img.height = 150;
+      img.loading = 'lazy';
+      img.src = item.image;
+      btn.append(
+        img,
+        textElement('span', 'nearby-card-title', item.title),
+        textElement('span', 'nearby-card-meta', item.meta),
+        textElement('span', 'nearby-card-meta tabular', item.price)
+      );
+      btn.addEventListener('click', () => {
+        item.open();
+        detailBackdrop.querySelector('.detail-dialog').scrollTop = 0;
+      });
+      return btn;
+    }));
+  }
+
   function toggleMarketMenu(forceOpen) {
     if (!marketMenuBtn || !marketDrawerMenu) return;
     const nextOpen = typeof forceOpen === 'boolean'
@@ -440,6 +500,37 @@
     detailMainFrame.textContent = label;
   }
 
+  function artImage(src, alt) {
+    const img = document.createElement('img');
+    img.className = src.startsWith('data:') ? 'detail-art' : 'detail-art line-art';
+    img.alt = alt;
+    img.width = 400;
+    img.height = 300;
+    img.decoding = 'async';
+    img.src = src;
+    return img;
+  }
+
+  const VIEW_NAMES = ['de lado', 'detalle', 'en el lugar', 'a escala'];
+
+  function showView(index) {
+    const item = state.activeItem;
+    const thumb = detailThumbs[index];
+    resetMainFrame(thumb.dataset.view);
+    const src = item?.images?.[index];
+    if (src) detailMainFrame.replaceChildren(artImage(src, `${item.title}: vista ${index + 1}, ${VIEW_NAMES[index]}`));
+  }
+
+  function syncThumbs(images) {
+    detailThumbs.forEach((thumb, i) => {
+      const src = images?.[i];
+      thumb.hidden = Boolean(images) && !src;
+      thumb.setAttribute('aria-label', `Vista ${i + 1}`);
+      if (src) thumb.replaceChildren(artImage(src, ''));
+      else thumb.textContent = String(i + 1);
+    });
+  }
+
   // Vista 5: el video solo se carga cuando la persona toca "Ver video".
   function showSellerVideo(item) {
     resetMainFrame('');
@@ -450,12 +541,16 @@
     play.className = 'video-placeholder';
     play.innerHTML = PLAY_ICON_SVG;
     const label = document.createElement('span');
-    label.textContent = 'Ver video del vendedor';
+    label.textContent = item.videoLength ? `Video del vendedor · ${item.videoLength} (demostración)` : 'Ver video del vendedor';
     play.appendChild(label);
+    if (item.images?.[0]) {
+      play.classList.add('has-poster');
+      play.prepend(artImage(item.images[0], ''));
+    }
 
     play.addEventListener('click', () => {
       if (!item.videoSrc) {
-        label.textContent = 'Este anuncio de plantilla todavía no tiene video.';
+        label.textContent = item.videoNote || 'Este anuncio de plantilla todavía no tiene video.';
         return;
       }
       const video = document.createElement('video');
@@ -515,7 +610,12 @@
       code: item.code || 'AT-MK-01',
       title: item.title || 'Plantilla de anuncio',
       price: item.price || '$0.00',
-      approxKm: sanitizeRadius(item.approxKm || 12),
+      approxKm: Number(item.approxKm) || 12,
+      images: item.images || null,
+      videoNote: item.videoNote || '',
+      videoLength: item.videoLength || '',
+      nearby: item.nearby || null,
+      handlers: item.handlers || null,
       zone: sanitizeZoneText(item.zone || 'Puebla'),
       mode: item.mode || MODE,
       isLivestock: Boolean(item.isLivestock),
@@ -530,15 +630,21 @@
     detailImportantMeta.textContent = `Referencia aproximada: ~${state.activeItem.approxKm} km · ${state.activeItem.zone} (sin dirección exacta).`;
     detailCtaFeedback.textContent = '';
 
+    syncThumbs(state.activeItem.images);
     syncVideoThumb(state.activeItem.isLivestock);
     selectThumb(detailThumbs[0]);
-    resetMainFrame('VISTA 1 · 4:3');
-    syncVendorCard(state.activeItem);
+    showView(0);
+    // Los anuncios de Marketplace pintan su propia ficha y vendedor.
+    if (item.decorate) item.decorate(detailBackdrop);
+    else syncVendorCard(state.activeItem);
 
     syncSavedUI();
     syncRadiusUI(state.radiusKm);
     loadNearbyItems();
+    const wasOpen = detailBackdrop.classList.contains('is-open');
+    if (!wasOpen) detailReturnFocus = document.activeElement;
     detailBackdrop.classList.add('is-open');
+    document.getElementById('detailCloseBtn').focus();
 
     const offset = ((state.activeItem.approxKm % 7) - 3) * 0.015;
     ensureDetailMiniMap({
@@ -547,9 +653,12 @@
     });
   }
 
+  let detailReturnFocus = null;
   function closeItemDetail() {
     resetMainFrame('VISTA 1 · 4:3');
     detailBackdrop.classList.remove('is-open');
+    detailReturnFocus?.focus?.();
+    document.dispatchEvent(new CustomEvent('at:detail-closed'));
   }
 
   function toggleSaveActiveItem() {
@@ -569,6 +678,7 @@
       // Ignore storage errors
     }
     syncSavedUI();
+    document.dispatchEvent(new CustomEvent('at:saved'));
   }
 
   // Inicializar estado
@@ -673,44 +783,6 @@
     });
   }
 
-  // Filtros completos en Marketplace
-  const applyFiltersBtn = document.getElementById('applyFiltersBtn');
-  const clearFiltersBtn = document.getElementById('clearFiltersBtn');
-  function applyMarketFilters() {
-    const keyword = (document.getElementById('filterKeyword')?.value || '').trim().toLowerCase();
-    const cat = document.getElementById('filterCategory')?.value || '';
-    const species = document.getElementById('filterSpecies')?.value || '';
-    const condition = document.getElementById('filterCondition')?.value || '';
-    const deliveryOnly = Boolean(document.getElementById('filterDeliveryOnly')?.checked);
-
-    document.querySelectorAll('#marketplaceGrid .market-card').forEach((card) => {
-      const text = (card.textContent || '').toLowerCase();
-      const matchKw = !keyword || text.includes(keyword);
-      const matchCat = !cat || card.dataset.category === cat;
-      const matchSp = !species || card.dataset.species === species;
-      const matchCond = !condition || card.dataset.condition === condition;
-      const matchDel = !deliveryOnly || card.dataset.delivery === 'true';
-      card.style.display = (matchKw && matchCat && matchSp && matchCond && matchDel) ? '' : 'none';
-    });
-  }
-  if (applyFiltersBtn) {
-    applyFiltersBtn.addEventListener('click', () => {
-      applyMarketFilters();
-      toggleMarketMenu(false);
-    });
-  }
-  if (clearFiltersBtn) {
-    clearFiltersBtn.addEventListener('click', () => {
-      ['filterKeyword', 'filterCategory', 'filterSpecies', 'filterMinPrice', 'filterMaxPrice', 'filterCondition'].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) el.value = '';
-      });
-      const del = document.getElementById('filterDeliveryOnly');
-      if (del) del.checked = false;
-      applyMarketFilters();
-    });
-  }
-
   // Sub-paneles desplegables dentro de ☰ (Tus Publicaciones, Seguidores, Estado de Market, etc.)
   document.querySelectorAll('[data-subpanel]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -799,35 +871,27 @@
 
   // Botón Guardados en ☰
   const drawerSavedBtn = document.getElementById('drawerSavedBtn');
-  if (drawerSavedBtn) {
+  const savedPanel = document.getElementById('panelSaved');
+  if (drawerSavedBtn && savedPanel) {
     drawerSavedBtn.addEventListener('click', () => {
-      if (drawerZoneStatus) {
-        drawerZoneStatus.textContent = `Anuncios guardados: ${state.savedCodes.length}`;
-        drawerZoneStatus.className = 'radius-status is-ok';
-      }
-    });
-  }
-
-  // Reportar anuncio desde ☰
-  const drawerReportBtn = document.getElementById('drawerReportBtn');
-  if (drawerReportBtn) {
-    drawerReportBtn.addEventListener('click', () => {
-      toggleMarketMenu(false);
-      if (drawerZoneStatus) {
-        drawerZoneStatus.textContent = 'Reporte enviado a revisión (plantilla).';
-        drawerZoneStatus.className = 'radius-status is-alert';
-      }
+      savedPanel.hidden = !savedPanel.hidden;
     });
   }
 
   // 4 acciones del modal de detalle (Alerta, Enviar oferta, Compartir, Guardar)
   document.getElementById('actionAlertBtn').addEventListener('click', () => {
-    setFeedback('Alerta registrada para revisión (plantilla).', true);
+    if (state.activeItem?.handlers) state.activeItem.handlers.report();
+    else setFeedback('Alerta registrada para revisión (plantilla).', true);
   });
   document.getElementById('actionOfferBtn').addEventListener('click', () => {
-    setFeedback('Oferta lista para enviarse al vendedor (plantilla).');
+    if (state.activeItem?.handlers) state.activeItem.handlers.offer();
+    else setFeedback('Oferta lista para enviarse al vendedor (plantilla).');
   });
   document.getElementById('actionShareBtn').addEventListener('click', () => {
+    if (state.activeItem?.handlers) {
+      state.activeItem.handlers.share();
+      return;
+    }
     if (navigator.clipboard && state.activeItem) {
       navigator.clipboard.writeText(`${window.location.origin}/marketplace.html#${state.activeItem.code}`).catch(() => {});
     }
@@ -851,7 +915,7 @@
   detailThumbs.forEach((thumb) => {
     thumb.addEventListener('click', () => {
       selectThumb(thumb);
-      resetMainFrame(thumb.dataset.view || 'VISTA · 4:3');
+      showView([...detailThumbs].indexOf(thumb));
     });
   });
 
@@ -885,25 +949,13 @@
     });
   });
 
-  // Enlazar tarjetas de Marketplace hacia el modal de publicación
-  document.querySelectorAll('.market-card').forEach((card, index) => {
-    const priceText = card.querySelector('.mono')?.textContent || '$0.00';
-    const num = String(index + 1).padStart(2, '0');
-    const item = {
-      code: `AT-MK-${num}`,
-      title: card.dataset.livestock === 'true'
-        ? `Ganado de plantilla · ${card.dataset.species}`
-        : `Anuncio plantilla ${index + 1}`,
-      price: priceText,
-      approxKm: 6 + (index % 5) * 9,
-      zone: 'Puebla',
-      mode: 'marketplace'
-    };
-    card.addEventListener('click', () => openItemDetail({
-      ...item,
-      isLivestock: card.dataset.livestock === 'true',
-      videoSrc: card.dataset.videoSrc || '',
-      poster: card.dataset.videoPoster || ''
-    }));
-  });
+  // API para market.js (las tarjetas de Marketplace se pintan allá).
+  window.AnimalTratDetail = {
+    open: openItemDetail,
+    radius: () => state.radiusKm,
+    setRadius: syncRadiusUI,
+    saved: () => [...state.savedCodes],
+    closeMenu: () => toggleMarketMenu(false),
+    feedback: setFeedback
+  };
 })();

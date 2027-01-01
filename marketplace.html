@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/social.css">
   <script>window.process = { env: { NODE_ENV: 'production' } };</script>
   <script type="importmap">{ "imports": { "@googlemaps/js-api-loader": "/vendor/js-api-loader/index.js" } }</script>
   <script type="module" src="/assets/maps-loader.js"></script>
@@ -64,10 +65,14 @@
 
   <main class="page-main">
     <div class="container">
+      <div class="page-intro">
+        <h1>Marketplace</h1>
+        <p>Compra y vende directo con productores de Puebla. Los anuncios que ves son de muestra para esta demostración.</p>
+      </div>
+
       <div class="market-toolbar" id="marketToolbar">
         <div class="market-toolbar-actions">
-          <span class="mono-badge">ANUNCIOS / LISTADOS</span>
-          <span class="mono-badge tabular" id="marketRadiusBadge">RADIO 30 km</span>
+          <span class="mono-badge tabular" id="marketRadiusBadge">TODO PUEBLA</span>
         </div>
 
         <div class="market-toolbar-actions">
@@ -96,6 +101,7 @@
               </span>
               <span class="mono-badge tabular" id="drawerSavedCount">0</span>
             </button>
+            <div class="drawer-subpanel" id="panelSaved" hidden></div>
           </div>
 
           <!-- Mini mapa interactivo de Google Maps (Puebla por defecto, radio en km) -->
@@ -136,6 +142,9 @@
                   <option value="Mallas">Mallas</option>
                   <option value="Cercos">Cercos</option>
                   <option value="Botiquín">Botiquín</option>
+                  <option value="Maquinaria">Maquinaria</option>
+                  <option value="Transporte">Transporte</option>
+                  <option value="Jaulas">Jaulas</option>
                   <option value="Animales">Animales</option>
                 </select>
               </div>
@@ -150,6 +159,8 @@
                   <option value="Bovinos">Bovinos</option>
                   <option value="Becerros">Becerros</option>
                   <option value="Guajolotes">Guajolotes</option>
+                  <option value="Cabras">Cabras</option>
+                  <option value="Caballos">Caballos</option>
                 </select>
               </div>
 
@@ -198,7 +209,7 @@
                   </svg>
                   <span>Tus Publicaciones</span>
                 </span>
-                <span class="mono-badge tabular">0</span>
+                <span class="mono-badge tabular" id="myAdsCount">0</span>
               </button>
               <div class="drawer-subpanel" id="panelMyAds" hidden>
                 <span>Aún no tienes anuncios publicados.</span>
@@ -227,7 +238,7 @@
                   </svg>
                   <span>Actividades de venta</span>
                 </span>
-                <span class="mono-badge tabular">0</span>
+                <span class="mono-badge tabular" id="salesCount">0</span>
               </button>
               <div class="drawer-subpanel" id="panelSales" hidden>
                 <span>Historial de ofertas, ventas cerradas y mensajes recientes.</span>
@@ -345,92 +356,35 @@
               <span>Reportar anuncio</span>
               <span aria-hidden="true">!</span>
             </button>
+            <span class="radius-status is-alert" id="drawerReportHint" aria-live="polite"></span>
           </div>
         </div>
       </div>
 
+      <div class="quick-bar" role="search">
+        <label class="sr-only" for="quickSearch">Buscar en Marketplace</label>
+        <input type="search" id="quickSearch" class="filter-control quick-search" placeholder="Busca: becerro, báscula, Atlixco…" autocomplete="off">
+        <div class="seg" role="group" aria-label="Tipo de anuncio">
+          <button type="button" class="seg-btn" data-kind="" aria-pressed="true">Todo</button>
+          <button type="button" class="seg-btn" data-kind="ganado" aria-pressed="false">Ganado</button>
+          <button type="button" class="seg-btn" data-kind="equipo" aria-pressed="false">Equipo</button>
+        </div>
+        <label class="sr-only" for="marketSort">Ordenar</label>
+        <select id="marketSort" class="filter-control quick-sort">
+          <option value="recientes">Más recientes</option>
+          <option value="precio_asc">Precio: menor a mayor</option>
+          <option value="precio_desc">Precio: mayor a menor</option>
+          <option value="cercania">Más cercanos</option>
+        </select>
+        <button type="button" class="btn" id="quickFiltersBtn">Filtros</button>
+      </div>
+      <div class="result-line">
+        <span class="tabular" id="marketCount" aria-live="polite"></span>
+        <button type="button" class="btn" id="quickClearBtn" hidden>Quitar filtros</button>
+      </div>
+
       <section class="marketplace-grid" id="marketplaceGrid" aria-label="Cuadrícula de Marketplace">
-        <article class="panel market-card" data-category="Comederos" data-species="Gallinas" data-condition="Nuevo" data-delivery="true">
-          <div class="media-slot shimmer">FOTO</div>
-          <div class="sk-line sk-line--md shimmer"></div>
-          <div class="sk-line sk-line--sm shimmer"></div>
-          <div class="market-card-footer">
-            <span class="mono-badge">COMEDEROS</span>
-            <span class="mono">$0.00</span>
-          </div>
-        </article>
-        <article class="panel market-card" data-category="Bebederos" data-species="Gallinas" data-condition="Nuevo" data-delivery="true">
-          <div class="media-slot shimmer">FOTO</div>
-          <div class="sk-line sk-line--md shimmer"></div>
-          <div class="sk-line sk-line--sm shimmer"></div>
-          <div class="market-card-footer">
-            <span class="mono-badge">BEBEDEROS</span>
-            <span class="mono">$0.00</span>
-          </div>
-        </article>
-        <article class="panel market-card" data-category="Básculas" data-species="Bovinos" data-condition="Usado" data-delivery="false">
-          <div class="media-slot shimmer">FOTO</div>
-          <div class="sk-line sk-line--md shimmer"></div>
-          <div class="sk-line sk-line--sm shimmer"></div>
-          <div class="market-card-footer">
-            <span class="mono-badge">BÁSCULAS</span>
-            <span class="mono">$0.00</span>
-          </div>
-        </article>
-        <article class="panel market-card" data-category="Mallas" data-species="Borregos" data-condition="Usado" data-delivery="false">
-          <div class="media-slot shimmer">FOTO</div>
-          <div class="sk-line sk-line--md shimmer"></div>
-          <div class="sk-line sk-line--sm shimmer"></div>
-          <div class="market-card-footer">
-            <span class="mono-badge">MALLAS</span>
-            <span class="mono">$0.00</span>
-          </div>
-        </article>
-        <article class="panel market-card" data-category="Cercos" data-species="Vacas Lecheras" data-condition="Nuevo" data-delivery="true">
-          <div class="media-slot shimmer">FOTO</div>
-          <div class="sk-line sk-line--md shimmer"></div>
-          <div class="sk-line sk-line--sm shimmer"></div>
-          <div class="market-card-footer">
-            <span class="mono-badge">CERCOS</span>
-            <span class="mono">$0.00</span>
-          </div>
-        </article>
-        <article class="panel market-card" data-category="Botiquín" data-species="Becerros" data-condition="Nuevo" data-delivery="true">
-          <div class="media-slot shimmer">FOTO</div>
-          <div class="sk-line sk-line--md shimmer"></div>
-          <div class="sk-line sk-line--sm shimmer"></div>
-          <div class="market-card-footer">
-            <span class="mono-badge">BOTIQUÍN</span>
-            <span class="mono">$0.00</span>
-          </div>
-        </article>
-        <article class="panel market-card" data-category="Animales" data-species="Bovinos" data-condition="Usado" data-delivery="false" data-livestock="true">
-          <div class="media-slot shimmer">FOTO</div>
-          <div class="sk-line sk-line--md shimmer"></div>
-          <div class="sk-line sk-line--sm shimmer"></div>
-          <div class="market-card-footer">
-            <span class="mono-badge">GANADO · BOVINOS</span>
-            <span class="mono">$0.00</span>
-          </div>
-        </article>
-        <article class="panel market-card" data-category="Animales" data-species="Borregos" data-condition="Usado" data-delivery="false" data-livestock="true">
-          <div class="media-slot shimmer">FOTO</div>
-          <div class="sk-line sk-line--md shimmer"></div>
-          <div class="sk-line sk-line--sm shimmer"></div>
-          <div class="market-card-footer">
-            <span class="mono-badge">GANADO · BORREGOS</span>
-            <span class="mono">$0.00</span>
-          </div>
-        </article>
-        <article class="panel market-card" data-category="Animales" data-species="Becerros" data-condition="Usado" data-delivery="false" data-livestock="true">
-          <div class="media-slot shimmer">FOTO</div>
-          <div class="sk-line sk-line--md shimmer"></div>
-          <div class="sk-line sk-line--sm shimmer"></div>
-          <div class="market-card-footer">
-            <span class="mono-badge">GANADO · BECERROS</span>
-            <span class="mono">$0.00</span>
-          </div>
-        </article>
+        <p class="result-line">Cargando anuncios…</p>
       </section>
     </div>
   </main>
@@ -468,6 +422,9 @@
               <option data-type="equipo">Mallas</option>
               <option data-type="equipo">Cercos</option>
               <option data-type="equipo">Botiquín</option>
+              <option data-type="equipo">Maquinaria</option>
+              <option data-type="equipo">Transporte</option>
+              <option data-type="equipo">Jaulas</option>
             </optgroup>
             <optgroup label="Ganado vivo">
               <option data-type="ganado">Gallinas</option>
@@ -476,6 +433,8 @@
               <option data-type="ganado">Vacas Lecheras</option>
               <option data-type="ganado">Becerros</option>
               <option data-type="ganado">Guajolotes</option>
+              <option data-type="ganado">Cabras</option>
+              <option data-type="ganado">Caballos</option>
             </optgroup>
           </select>
         </div>
@@ -490,6 +449,18 @@
             <input type="text" id="pubZone" class="filter-control" maxlength="60" placeholder="Ej. Atlixco">
           </div>
         </div>
+
+        <div class="filter-field">
+          <label class="filter-label" for="pubDesc">Descripción (opcional)</label>
+          <textarea id="pubDesc" class="filter-control" rows="3" maxlength="500" placeholder="Cuenta cómo está, por qué lo vendes y cuándo se puede ver."></textarea>
+        </div>
+
+        <div class="filter-field" id="pubConditionField">
+          <label class="filter-label" for="pubCondition">Condición</label>
+          <select id="pubCondition" class="filter-control"><option>Usado</option><option>Nuevo</option></select>
+        </div>
+
+        <label class="check-row"><input type="checkbox" id="pubDelivery"><span>Puedo entregarlo o enviarlo</span></label>
 
         <fieldset class="flow-fieldset">
           <legend class="filter-label">Fotos (al menos la principal)</legend>
@@ -718,9 +689,9 @@
     </div>
   </div>
 
-  <div class="floating-widget" aria-hidden="true"></div>
-
-  <script src="/assets/item-detail.js" defer></script>
-  <script src="/assets/publish-flow.js" defer></script>
+  <script src="/assets/item-detail.js?v=2" defer></script>
+  <script src="/assets/publish-flow.js?v=2" defer></script>
+  <script src="/assets/market.js" defer></script>
+  <script src="/assets/site-search.js" defer></script>
 </body>
 </html>

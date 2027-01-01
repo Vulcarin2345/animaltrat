@@ -1,0 +1,413 @@
+[
+ {
+  "id": "m01",
+  "author": "Lupita H.",
+  "avatar": "/assets/img/avatars/lupita-h.svg",
+  "municipio": "San Pedro Cholula",
+  "hours": 1,
+  "species": "Gallinas",
+  "image": "/assets/img/mk/escena-huevos.svg",
+  "alt": "Canasta con huevos",
+  "text": "Hoy las muchachas amanecieron trabajadoras: 38 huevos de 42 gallinas. Con el frío pensé que iban a bajar.",
+  "reactions": {
+   "🐄": 4,
+   "👍": 12,
+   "❤️": 9,
+   "😂": 0,
+   "😮": 1
+  },
+  "comments": [
+   {
+    "author": "Rosa V.",
+    "avatar": "/assets/img/avatars/rosa-v.svg",
+    "hours": 1,
+    "text": "¡Muy buena postura! ¿Les prende foco en la mañana?"
+   },
+   {
+    "author": "Lupita H.",
+    "avatar": "/assets/img/avatars/lupita-h.svg",
+    "hours": 1,
+    "text": "Sí, un par de horas antes de que amanezca."
+   }
+  ]
+ },
+ {
+  "id": "m02",
+  "author": "Don Chema P.",
+  "avatar": "/assets/img/avatars/don-chema-p.svg",
+  "municipio": "Huejotzingo",
+  "hours": 3,
+  "species": "Vacas Lecheras",
+  "image": "/assets/img/mk/vaca-3.svg",
+  "alt": "Vaca en el corral",
+  "text": "La Pinta ya se recuperó. Gracias a los que me dijeron que le revisara la cama: la tenía muy húmeda.",
+  "reactions": {
+   "🐄": 15,
+   "👍": 21,
+   "❤️": 8,
+   "😂": 0,
+   "😮": 0
+  },
+  "comments": [
+   {
+    "author": "Teresa L.",
+    "avatar": "/assets/img/avatars/teresa-l.svg",
+    "hours": 2,
+    "text": "Qué bueno, Don Chema. Cama seca y se evita medio problema."
+   }
+  ]
+ },
+ {
+  "id": "m03",
+  "author": "María G.",
+  "avatar": "/assets/img/avatars/maria-g.svg",
+  "municipio": "Tepeaca",
+  "hours": 5,
+  "species": "Borregos",
+  "image": "/assets/img/mk/pelibuey-3.svg",
+  "alt": "Borrego pelibuey",
+  "text": "Nacieron dos corderitos anoche, los dos mamando bien. La borrega es primeriza y salió muy buena madre.",
+  "reactions": {
+   "🐄": 7,
+   "👍": 18,
+   "❤️": 26,
+   "😂": 0,
+   "😮": 3
+  },
+  "comments": [
+   {
+    "author": "Efraín T.",
+    "avatar": "/assets/img/avatars/efrain-t.svg",
+    "hours": 4,
+    "text": "Felicidades. No olvide desinfectarles el ombligo."
+   }
+  ]
+ },
+ {
+  "id": "m04",
+  "author": "Aurelio N.",
+  "avatar": "/assets/img/avatars/aurelio-n.svg",
+  "municipio": "Atlixco",
+  "hours": 9,
+  "species": "Bovinos",
+  "image": "/assets/img/mk/escena-pacas.svg",
+  "alt": "Pacas de forraje apiladas",
+  "text": "Ya quedaron guardadas las pacas antes de enero. Tapadas y sobre tarimas, para que no agarren humedad del piso.",
+  "reactions": {
+   "🐄": 9,
+   "👍": 14,
+   "❤️": 2,
+   "😂": 0,
+   "😮": 0
+  },
+  "comments": []
+ },
+ {
+  "id": "m05",
+  "author": "Juan R.",
+  "avatar": "/assets/img/avatars/juan-r.svg",
+  "municipio": "Atlixco",
+  "hours": 14,
+  "species": "Becerros",
+  "image": "/assets/img/mk/becerro-3.svg",
+  "alt": "Becerro en el corral",
+  "text": "Este se cree perro: me sigue por todo el corral desde que le di biberón.",
+  "reactions": {
+   "🐄": 11,
+   "👍": 9,
+   "❤️": 19,
+   "😂": 23,
+   "😮": 1
+  },
+  "comments": [
+   {
+    "author": "Lupita H.",
+    "avatar": "/assets/img/avatars/lupita-h.svg",
+    "hours": 12,
+    "text": "Jajaja así se empieza y termina durmiendo en la cocina."
+   },
+   {
+    "author": "Juan R.",
+    "avatar": "/assets/img/avatars/juan-r.svg",
+    "hours": 11,
+    "text": "Ni lo diga, ya lo intentó."
+   }
+  ]
+ },
+ {
+  "id": "m06",
+  "author": "Rosa V.",
+  "avatar": "/assets/img/avatars/rosa-v.svg",
+  "municipio": "Izúcar de Matamoros",
+  "hours": 20,
+  "species": "Borregos",
+  "image": "/assets/img/mk/dorper-1.svg",
+  "alt": "Borrego dorper",
+  "text": "Pregunta: ¿cada cuánto revisan pezuñas en temporada seca? Yo lo hago cada dos meses y quisiera comparar.",
+  "reactions": {
+   "🐄": 2,
+   "👍": 6,
+   "❤️": 0,
+   "😂": 0,
+   "😮": 0
+  },
+  "comments": [
+   {
+    "author": "Rogelio M.",
+    "avatar": "/assets/img/avatars/rogelio-m.svg",
+    "hours": 18,
+    "text": "Yo igual, y en lluvias cada mes."
+   },
+   {
+    "author": "María G.",
+    "avatar": "/assets/img/avatars/maria-g.svg",
+    "hours": 17,
+    "text": "Aprovecho cuando desparasito, así se agarran una sola vez."
+   }
+  ]
+ },
+ {
+  "id": "m07",
+  "author": "Teresa L.",
+  "avatar": "/assets/img/avatars/teresa-l.svg",
+  "municipio": "San Martín Texmelucan",
+  "hours": 26,
+  "species": "Vacas Lecheras",
+  "image": "/assets/img/mk/ordenadora-3.svg",
+  "alt": "Ordeñadora portátil",
+  "text": "Estrenamos línea de ordeña. Extraño la ordeñadora chica, pero la espalda de mi esposo no.",
+  "reactions": {
+   "🐄": 6,
+   "👍": 17,
+   "❤️": 7,
+   "😂": 5,
+   "😮": 2
+  },
+  "comments": []
+ },
+ {
+  "id": "m08",
+  "author": "Gerardo F.",
+  "avatar": "/assets/img/avatars/gerardo-f.svg",
+  "municipio": "Tehuacán",
+  "hours": 31,
+  "species": "Cabras",
+  "image": "/assets/img/mk/cabra-3.svg",
+  "alt": "Cabra junto a la cerca",
+  "text": "La Canela aprendió a abrir la tranca. Ya van tres veces que amanece en la milpa del vecino.",
+  "reactions": {
+   "🐄": 3,
+   "👍": 8,
+   "❤️": 4,
+   "😂": 31,
+   "😮": 6
+  },
+  "comments": [
+   {
+    "author": "Hilario C.",
+    "avatar": "/assets/img/avatars/hilario-c.svg",
+    "hours": 28,
+    "text": "Póngale doble pasador, las chivas son ingenieras."
+   }
+  ]
+ },
+ {
+  "id": "m09",
+  "author": "Hilario C.",
+  "avatar": "/assets/img/avatars/hilario-c.svg",
+  "municipio": "Amozoc",
+  "hours": 40,
+  "species": "Bovinos",
+  "image": "/assets/img/mk/escena-lluvia.svg",
+  "alt": "Lluvia sobre el corral",
+  "text": "Cayó un aguacero fuera de temporada. Revisen drenajes del corral, a mí se me encharcó toda la entrada.",
+  "reactions": {
+   "🐄": 1,
+   "👍": 11,
+   "❤️": 0,
+   "😂": 0,
+   "😮": 8
+  },
+  "comments": []
+ },
+ {
+  "id": "m10",
+  "author": "Maribel S.",
+  "avatar": "/assets/img/avatars/maribel-s.svg",
+  "municipio": "San Andrés Cholula",
+  "hours": 48,
+  "species": "Caballos",
+  "image": "/assets/img/mk/caballo-3.svg",
+  "alt": "Caballo en el potrero",
+  "text": "Primera vez que mi hija lo monta sola. Paciencia de santo tiene este animal.",
+  "reactions": {
+   "🐄": 5,
+   "👍": 10,
+   "❤️": 34,
+   "😂": 0,
+   "😮": 2
+  },
+  "comments": [
+   {
+    "author": "Don Chema P.",
+    "avatar": "/assets/img/avatars/don-chema-p.svg",
+    "hours": 44,
+    "text": "Qué bonito. Que siempre use casco la niña."
+   }
+  ]
+ },
+ {
+  "id": "m11",
+  "author": "Rogelio M.",
+  "avatar": "/assets/img/avatars/rogelio-m.svg",
+  "municipio": "Tecamachalco",
+  "hours": 55,
+  "species": "Bovinos",
+  "image": "/assets/img/mk/bascula-3.svg",
+  "alt": "Báscula ganadera",
+  "text": "Pesaje del mes: promedio de 1.1 kg diarios en los toretes. Vamos bien con la ración nueva.",
+  "reactions": {
+   "🐄": 13,
+   "👍": 16,
+   "❤️": 1,
+   "😂": 0,
+   "😮": 4
+  },
+  "comments": [
+   {
+    "author": "Aurelio N.",
+    "avatar": "/assets/img/avatars/aurelio-n.svg",
+    "hours": 50,
+    "text": "Buen dato. ¿Cuánto silo les está dando?"
+   }
+  ]
+ },
+ {
+  "id": "m12",
+  "author": "Efraín T.",
+  "avatar": "/assets/img/avatars/efrain-t.svg",
+  "municipio": "Acatzingo",
+  "hours": 63,
+  "species": "Guajolotes",
+  "image": "/assets/img/mk/guajolote-3.svg",
+  "alt": "Guajolote esponjado",
+  "text": "El macho ya se siente dueño del patio. Nadie pasa sin su permiso.",
+  "reactions": {
+   "🐄": 2,
+   "👍": 7,
+   "❤️": 5,
+   "😂": 18,
+   "😮": 1
+  },
+  "comments": []
+ },
+ {
+  "id": "m13",
+  "author": "Don Chema P.",
+  "avatar": "/assets/img/avatars/don-chema-p.svg",
+  "municipio": "Huejotzingo",
+  "hours": 72,
+  "species": "Bovinos",
+  "image": "/assets/img/mk/escena-milpa.svg",
+  "alt": "Milpa al sol",
+  "text": "Terminamos la pizca. El rastrojo se va para las vacas, aquí no se tira nada.",
+  "reactions": {
+   "🐄": 8,
+   "👍": 22,
+   "❤️": 6,
+   "😂": 0,
+   "😮": 0
+  },
+  "comments": []
+ },
+ {
+  "id": "m14",
+  "author": "Lupita H.",
+  "avatar": "/assets/img/avatars/lupita-h.svg",
+  "municipio": "San Pedro Cholula",
+  "hours": 90,
+  "species": "Gallinas",
+  "image": null,
+  "alt": "",
+  "text": "Aviso para los del rumbo de Cholula: anda un tlacuache visitando gallineros. Cierren bien por la noche.",
+  "reactions": {
+   "🐄": 0,
+   "👍": 14,
+   "❤️": 0,
+   "😂": 3,
+   "😮": 12
+  },
+  "comments": [
+   {
+    "author": "Maribel S.",
+    "avatar": "/assets/img/avatars/maribel-s.svg",
+    "hours": 85,
+    "text": "Confirmado, anoche anduvo en mi patio."
+   }
+  ]
+ },
+ {
+  "id": "m15",
+  "author": "Juan R.",
+  "avatar": "/assets/img/avatars/juan-r.svg",
+  "municipio": "Atlixco",
+  "hours": 110,
+  "species": "Becerros",
+  "image": "/assets/img/mk/comedero-1.svg",
+  "alt": "Comedero",
+  "text": "Hice el comedero con un tambo partido a la mitad. Feo pero aguantador y casi regalado.",
+  "reactions": {
+   "🐄": 4,
+   "👍": 19,
+   "❤️": 2,
+   "😂": 4,
+   "😮": 1
+  },
+  "comments": []
+ },
+ {
+  "id": "m16",
+  "author": "María G.",
+  "avatar": "/assets/img/avatars/maria-g.svg",
+  "municipio": "Tepeaca",
+  "hours": 130,
+  "species": "Borregos",
+  "image": "/assets/img/mk/molino-1.svg",
+  "alt": "Molino de martillos",
+  "text": "¿Alguien por Tepeaca que arregle molinos? El mío está vibrando mucho y no quiero forzarlo.",
+  "reactions": {
+   "🐄": 0,
+   "👍": 5,
+   "❤️": 0,
+   "😂": 0,
+   "😮": 2
+  },
+  "comments": [
+   {
+    "author": "Rogelio M.",
+    "avatar": "/assets/img/avatars/rogelio-m.svg",
+    "hours": 120,
+    "text": "Revise los martillos, si uno está gastado se desbalancea. Apáguelo y desconéctelo antes de abrir."
+   }
+  ]
+ },
+ {
+  "id": "m17",
+  "author": "Aurelio N.",
+  "avatar": "/assets/img/avatars/aurelio-n.svg",
+  "municipio": "Atlixco",
+  "hours": 160,
+  "species": "Vacas Lecheras",
+  "image": "/assets/img/mk/bebedero-1.svg",
+  "alt": "Bebedero con flotador",
+  "text": "Puse flotador al bebedero y se acabó el lodazal. Debí hacerlo hace años.",
+  "reactions": {
+   "🐄": 10,
+   "👍": 27,
+   "❤️": 3,
+   "😂": 0,
+   "😮": 0
+  },
+  "comments": []
+ }
+]

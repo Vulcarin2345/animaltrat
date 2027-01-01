@@ -13,6 +13,10 @@
   Cache-Control: public, max-age=0, must-revalidate
 /foros
   Cache-Control: public, max-age=0, must-revalidate
+/foro
+  Cache-Control: public, max-age=0, must-revalidate
+/hilo
+  Cache-Control: public, max-age=0, must-revalidate
 /producto
   Cache-Control: public, max-age=0, must-revalidate
 /aviso-de-privacidad

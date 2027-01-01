@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/tienda.css">
 </head>
 <body data-page-mode="producto">
   <header class="site-header">
@@ -64,259 +65,52 @@
       <a href="/index.html" class="pdp-back-link">← Volver a Tienda</a>
 
       <div class="subbar-utils">
-        <button type="button" class="cart-pill" aria-label="Carrito de compras">
+        <a href="/carrito.html" class="cart-pill" data-cart-link aria-label="Ver carrito">
           <span aria-hidden="true">🛒</span>
           <span class="cart-count tabular" id="cartCounter">0</span>
-        </button>
+        </a>
       </div>
     </div>
   </div>
 
   <main class="page-main">
-    <div class="container pdp-stack">
-      <!-- 1. Solo el producto (arriba) -->
-      <section class="pdp-hero" aria-label="Ficha principal del producto">
-        <div class="pdp-gallery">
-          <div class="pdp-main-frame">
-            <div class="pdp-main-object shimmer" id="pdpMainFrame">VISTA 1 · 4:3 CONTAIN</div>
-          </div>
-          <div class="pdp-thumbs" id="pdpThumbs" aria-label="Miniaturas del producto">
-            <button type="button" class="pdp-thumb is-active" data-view="VISTA 1 · 4:3 CONTAIN">1</button>
-            <button type="button" class="pdp-thumb" data-view="VISTA 2 · DETALLE">2</button>
-            <button type="button" class="pdp-thumb" data-view="VISTA 3 · ESCALA">3</button>
-            <button type="button" class="pdp-thumb" data-view="VISTA 4 · EMPAQUE">4</button>
-          </div>
-        </div>
-
-        <div class="pdp-summary">
-          <div class="pdp-meta-row">
-            <span class="mono-badge" id="pdpCodeBadge">Cód. AT-XX-00</span>
-            <span class="mono-badge mono-badge--oak">DISPONIBLE</span>
-          </div>
-
-          <h1 class="pdp-title" id="pdpTitle">Plantilla de producto</h1>
-          <div class="sk-line sk-line--lg shimmer" aria-hidden="true"></div>
-          <div class="sk-line sk-line--md shimmer" aria-hidden="true"></div>
-
-          <div class="pdp-price-block">
-            <span class="pdp-price" id="pdpPrice">$0.00</span>
-            <span class="pdp-tax">IVA incl.</span>
-          </div>
-
-          <div class="pdp-buy-row">
-            <div class="pdp-qty" aria-label="Selector de cantidad">
-              <button type="button" class="pdp-qty-btn" id="qtyMinus" aria-label="Disminuir cantidad">−</button>
-              <span class="pdp-qty-val" id="qtyValue">1</span>
-              <button type="button" class="pdp-qty-btn" id="qtyPlus" aria-label="Aumentar cantidad">+</button>
-            </div>
-            <button type="button" class="pdp-add-btn" id="pdpAddBtn">Agregar al 🛒</button>
-          </div>
-
-          <div class="pdp-feedback" id="pdpFeedback" aria-live="polite"></div>
-        </div>
-      </section>
-
-      <!-- 2. Descripción muy completa y retroalimentada -->
-      <section class="pdp-section" aria-label="Descripción detallada">
-        <div class="section-head">
-          <h2 class="pdp-section-title">Descripción completa</h2>
-          <span class="mono-badge">DETALLE</span>
-        </div>
-
-        <div class="pdp-desc-grid">
-          <div class="pdp-desc-well">
-            <span class="detail-section-label">Explicación detallada</span>
-            <div class="sk-line shimmer"></div>
-            <div class="sk-line shimmer"></div>
-            <div class="sk-line sk-line--lg shimmer"></div>
-            <div class="sk-line shimmer"></div>
-            <div class="sk-line sk-line--md shimmer"></div>
-          </div>
-
-          <div class="pdp-desc-well">
-            <span class="detail-section-label">Qué incluye y puntos clave</span>
-            <ul class="pdp-list">
-              <li class="pdp-list-item">
-                <span class="pdp-bullet" aria-hidden="true"></span>
-                <span class="sk-line sk-line--lg shimmer" style="flex: 1;"></span>
-              </li>
-              <li class="pdp-list-item">
-                <span class="pdp-bullet" aria-hidden="true"></span>
-                <span class="sk-line sk-line--md shimmer" style="flex: 1;"></span>
-              </li>
-              <li class="pdp-list-item">
-                <span class="pdp-bullet" aria-hidden="true"></span>
-                <span class="sk-line sk-line--lg shimmer" style="flex: 1;"></span>
-              </li>
-              <li class="pdp-list-item">
-                <span class="pdp-bullet" aria-hidden="true"></span>
-                <span class="sk-line sk-line--sm shimmer" style="flex: 1;"></span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3. Características en lista a dos columnas -->
-      <section class="pdp-section" aria-label="Características">
-        <div class="section-head">
-          <h2 class="pdp-section-title">Características</h2>
-          <span class="mono-badge">ESPECIFICACIONES</span>
-        </div>
-
-        <div class="pdp-specs-grid">
-          <div class="pdp-spec-row">
-            <span class="pdp-spec-key">Código</span>
-            <span class="pdp-spec-val" id="pdpSpecCode">AT-XX-00</span>
-          </div>
-          <div class="pdp-spec-row">
-            <span class="pdp-spec-key">Material</span>
-            <span class="sk-line sk-line--sm shimmer" style="width: 110px;"></span>
-          </div>
-          <div class="pdp-spec-row">
-            <span class="pdp-spec-key">Capacidad</span>
-            <span class="sk-line sk-line--sm shimmer" style="width: 96px;"></span>
-          </div>
-          <div class="pdp-spec-row">
-            <span class="pdp-spec-key">Medidas</span>
-            <span class="sk-line sk-line--sm shimmer" style="width: 120px;"></span>
-          </div>
-          <div class="pdp-spec-row">
-            <span class="pdp-spec-key">Peso aproximado</span>
-            <span class="sk-line sk-line--sm shimmer" style="width: 88px;"></span>
-          </div>
-          <div class="pdp-spec-row">
-            <span class="pdp-spec-key">Presentación</span>
-            <span class="sk-line sk-line--sm shimmer" style="width: 108px;"></span>
-          </div>
-          <div class="pdp-spec-row">
-            <span class="pdp-spec-key">Aplicación</span>
-            <span class="sk-line sk-line--sm shimmer" style="width: 116px;"></span>
-          </div>
-          <div class="pdp-spec-row">
-            <span class="pdp-spec-key">Entrega</span>
-            <span class="pdp-spec-val">Sobre pedido</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. Uso y lo que dicen para usar -->
-      <section class="pdp-section" aria-label="Uso y experiencias de campo">
-        <div class="section-head">
-          <h2 class="pdp-section-title">Uso y lo que dicen para usar</h2>
-          <span class="mono-badge">CAMPO</span>
-        </div>
-
-        <div class="pdp-usage-grid">
-          <div class="pdp-desc-well">
-            <span class="detail-section-label">Guía de uso / instalación</span>
-            <ol class="pdp-steps-list">
-              <li class="pdp-step-item">
-                <span class="pdp-step-num">1</span>
-                <div class="pdp-step-body">
-                  <div class="sk-line sk-line--lg shimmer"></div>
-                  <div class="sk-line sk-line--md shimmer"></div>
-                </div>
-              </li>
-              <li class="pdp-step-item">
-                <span class="pdp-step-num">2</span>
-                <div class="pdp-step-body">
-                  <div class="sk-line sk-line--lg shimmer"></div>
-                  <div class="sk-line sk-line--sm shimmer"></div>
-                </div>
-              </li>
-              <li class="pdp-step-item">
-                <span class="pdp-step-num">3</span>
-                <div class="pdp-step-body">
-                  <div class="sk-line sk-line--md shimmer"></div>
-                  <div class="sk-line sk-line--sm shimmer"></div>
-                </div>
-              </li>
-            </ol>
-          </div>
-
-          <div class="pdp-desc-well">
-            <span class="detail-section-label">Lo que dicen para usar</span>
-            <div class="sk-line shimmer"></div>
-            <div class="sk-line sk-line--lg shimmer"></div>
-            <div class="sk-line sk-line--md shimmer"></div>
-            <div class="sk-line shimmer"></div>
-            <p class="pdp-vet-alert">Aviso: las experiencias compartidas por la comunidad son orientativas y no sustituyen el criterio de un médico veterinario cuando aplique.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- 5. Consejos (al final) -->
-      <section class="pdp-section" aria-label="Consejos prácticos">
-        <div class="section-head">
-          <h2 class="pdp-section-title">Consejos</h2>
-          <span class="mono-badge">CUIDADO Y RENDIMIENTO</span>
-        </div>
-
-        <div class="pdp-tips-grid">
-          <article class="pdp-tip-card">
-            <h3 class="pdp-tip-title">Limpieza y revisión</h3>
-            <div class="sk-line shimmer"></div>
-            <div class="sk-line sk-line--md shimmer"></div>
-          </article>
-          <article class="pdp-tip-card">
-            <h3 class="pdp-tip-title">Ubicación en corral</h3>
-            <div class="sk-line shimmer"></div>
-            <div class="sk-line sk-line--md shimmer"></div>
-          </article>
-          <article class="pdp-tip-card">
-            <h3 class="pdp-tip-title">Almacenamiento</h3>
-            <div class="sk-line shimmer"></div>
-            <div class="sk-line sk-line--md shimmer"></div>
-          </article>
-        </div>
-      </section>
+    <div class="container pdp-stack" id="pdpRoot" aria-busy="true">
+      <div class="pdp-skeleton shimmer" aria-label="Cargando producto"></div>
+      <noscript><p>Activa JavaScript para ver el producto.</p></noscript>
     </div>
   </main>
 
-  <div class="floating-widget" aria-hidden="true"></div>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h3 class="footer-heading">G · AnimalTrat+</h3>
+          <p>Insumos y equipo para la granja y el corral, pensados para productores de Puebla.</p>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-heading">Cobertura y entregas</h3>
+          <p>Municipios alrededor de Puebla: Cholula, Atlixco, Huejotzingo, Texmelucan, Tepeaca y más. Entrega sobre pedido en 1 a 5 días.</p>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-heading">Tu pedido</h3>
+          <p>Arma tu carrito y genera tu folio. El envío se calcula según tu municipio.</p>
+          <a href="/aviso-de-privacidad.html">Aviso de privacidad</a>
+        </div>
+      </div>
+      <div class="footer-conditions">
+        <span class="conditions-text">Condiciones comerciales: artículos sobre pedido · pago 100% previo al despacho.</span>
+        <span class="mono-badge">ALREDEDOR DE PUEBLA</span>
+      </div>
+    </div>
+  </footer>
 
-  <script>
-    const params = new URLSearchParams(window.location.search);
-    const rawCode = String(params.get('code') || 'AT-XX-00').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 14) || 'AT-XX-00';
-    const rawTitle = String(params.get('title') || 'Plantilla de producto').trim().slice(0, 80);
-    const rawPrice = String(params.get('price') || '$0.00').trim().slice(0, 20);
+  <a href="/carrito.html" class="floating-widget floating-cart" data-cart-link aria-label="Ver carrito">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg>
+    <span class="cart-count tabular" data-cart-count>0</span>
+  </a>
 
-    document.getElementById('pdpCodeBadge').textContent = `Cód. ${rawCode}`;
-    document.getElementById('pdpSpecCode').textContent = rawCode;
-    document.getElementById('pdpTitle').textContent = rawTitle;
-    document.getElementById('pdpPrice').textContent = rawPrice;
-    document.title = `AnimalTrat+ — ${rawTitle}`;
-
-    const mainFrame = document.getElementById('pdpMainFrame');
-    document.querySelectorAll('#pdpThumbs .pdp-thumb').forEach((thumb) => {
-      thumb.addEventListener('click', () => {
-        document.querySelectorAll('#pdpThumbs .pdp-thumb').forEach((t) => t.classList.remove('is-active'));
-        thumb.classList.add('is-active');
-        mainFrame.textContent = thumb.dataset.view || 'VISTA · 4:3 CONTAIN';
-      });
-    });
-
-    let qty = 1;
-    const qtyVal = document.getElementById('qtyValue');
-    const cartCounter = document.getElementById('cartCounter');
-    const feedback = document.getElementById('pdpFeedback');
-
-    document.getElementById('qtyMinus').addEventListener('click', () => {
-      qty = Math.max(1, qty - 1);
-      qtyVal.textContent = String(qty);
-    });
-
-    document.getElementById('qtyPlus').addEventListener('click', () => {
-      qty = Math.min(99, qty + 1);
-      qtyVal.textContent = String(qty);
-    });
-
-    document.getElementById('pdpAddBtn').addEventListener('click', () => {
-      const current = Number(cartCounter.textContent) || 0;
-      cartCounter.textContent = String(current + qty);
-      feedback.textContent = `Agregado al 🛒: ${qty} unidad(es) · Cód. ${rawCode}`;
-    });
-  </script>
+  <script src="/assets/cart.js" defer></script>
+  <script src="/assets/tienda.js" defer></script>
+  <script src="/assets/site-search.js" defer></script>
 </body>
 </html>

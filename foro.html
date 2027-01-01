@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AnimalTrat+ — Foro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/social.css">
+</head>
+<body data-forum="especie">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/index.html" class="brand" aria-label="G AnimalTrat+">
+        <span class="brand-seal" title="Ganadero">G</span>
+        <span class="brand-dot" aria-hidden="true">·</span>
+        <span class="brand-wordmark">Animal<span class="brand-trat">Trat+</span></span>
+      </a>
+
+      <div class="header-right">
+        <nav class="main-nav" aria-label="Navegación principal">
+          <a href="/index.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 9l1.5-5h15L21 9"/>
+              <path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/>
+              <path d="M5 12v8h14v-8"/>
+              <path d="M10 20v-5h4v5"/>
+            </svg>
+            <span>Tienda</span>
+          </a>
+
+          <a href="/marketplace.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V4h9l8.6 8.6a2 2 0 0 1 0 2.8Z"/>
+              <circle cx="8" cy="9" r="1.2" fill="currentColor" stroke="none"/>
+            </svg>
+            <span>Marketplace</span>
+          </a>
+
+          <a href="/desliza.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="3" width="16" height="8" rx="1.5"/>
+              <path d="M4 15h16"/>
+              <path d="M4 19h10"/>
+            </svg>
+            <span>Desliza</span>
+          </a>
+
+          <a href="/foros.html" class="nav-link is-active">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              <path d="M8 9h8M8 13h5"/>
+            </svg>
+            <span>Foros</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <a class="pdp-back-link" href="/foros.html">← Todos los foros</a>
+      <div id="speciesPage"><p class="result-line">Cargando…</p></div>
+    </div>
+  </main>
+
+  <script src="/assets/foros.js" defer></script>
+  <script src="/assets/site-search.js" defer></script>
+</body>
+</html>

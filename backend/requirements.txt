@@ -1,0 +1,12 @@
+fastapi==0.170.9
+starlette==1.11.2
+uvicorn[standard]==0.58.0
+SQLAlchemy==2.1.10
+pydantic==2.14.4
+PyJWT==2.15.1
+cryptography==51.0.1
+pillow==13.0.0
+python-multipart==0.0.37
+python-dotenv==1.2.5
+pytest==9.2.0
+httpx==0.29.0

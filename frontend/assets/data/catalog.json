@@ -1,0 +1,1895 @@
+[
+ {
+  "code": "AT-CM-01",
+  "slug": "comedero-tolva-10kg",
+  "name": "Comedero de tolva 10 kg",
+  "category": "Comederos",
+  "species": [
+   "Gallinas",
+   "Guajolotes"
+  ],
+  "price_mxn": 239,
+  "unit": "pieza",
+  "lead_days": [
+   1,
+   3
+  ],
+  "badge": "Más pedido",
+  "short": "Para unas 20 a 25 gallinas, con plato y tapa.",
+  "description": "Comedero de tolva de 10 kg para gallinero de traspatio o granja chica. Con una llenada suele alcanzar para un día o más, según el tamaño de la parvada.\n\nLa tolva guarda el alimento arriba y lo deja bajar poco a poco conforme las aves comen. Así se ensucia menos, se desperdicia menos y no hay que estar sirviendo a cada rato.",
+  "features": [
+   "Capacidad de 10 kg",
+   "Plato con división antidesperdicio",
+   "Tapa que protege del polvo",
+   "Asa para colgar",
+   "Se desarma para lavar",
+   "Ligero y resistente"
+  ],
+  "specs": {
+   "Material": "Polipropileno grueso",
+   "Capacidad": "10 kg de alimento",
+   "Medidas": "36 cm diámetro × 45 cm alto"
+  },
+  "usage": "Colócalo sobre piso parejo o cuélgalo de manera que el plato quede a la altura del lomo del ave. Llena la tolva, coloca la tapa y revisa una vez al día que el alimento baje sin atorarse.",
+  "tips": [
+   "Sube la altura conforme crecen las aves para que no escarben el alimento.",
+   "Guarda el bulto en lugar seco: el alimento húmedo se pega dentro de la tolva.",
+   "Lava el plato cada semana y déjalo secar al sol antes de llenarlo.",
+   "Pon un comedero más si ves aves que se quedan sin lugar."
+  ],
+  "images": [
+   "img/comedero-tolva-1.svg",
+   "img/comedero-tolva-2.svg",
+   "img/comedero-tolva-3.svg"
+  ]
+ },
+ {
+  "code": "AT-CM-02",
+  "slug": "comedero-tolva-lamina-25kg",
+  "name": "Comedero de tolva galvanizado 25 kg",
+  "category": "Comederos",
+  "species": [
+   "Gallinas",
+   "Guajolotes"
+  ],
+  "price_mxn": 589,
+  "unit": "pieza",
+  "lead_days": [
+   2,
+   4
+  ],
+  "badge": null,
+  "short": "Tolva grande de lámina para parvadas de 40 a 60 aves.",
+  "description": "Versión grande en lámina galvanizada para quien quiere rellenar con menos frecuencia. Aguanta picoteo, sol y uso diario.\n\nLa tolva guarda el alimento arriba y lo deja bajar poco a poco conforme las aves comen. Así se ensucia menos, se desperdicia menos y no hay que estar sirviendo a cada rato.",
+  "features": [
+   "Capacidad de 25 kg",
+   "Lámina galvanizada",
+   "Orilla doblada sin filos",
+   "Tapa de cierre firme",
+   "Regulador de salida",
+   "Asa reforzada para colgar"
+  ],
+  "specs": {
+   "Material": "Lámina galvanizada",
+   "Capacidad": "25 kg de alimento",
+   "Medidas": "48 cm diámetro × 68 cm alto"
+  },
+  "usage": "Colócalo sobre piso parejo o cuélgalo de manera que el plato quede a la altura del lomo del ave. Llena la tolva, coloca la tapa y revisa una vez al día que el alimento baje sin atorarse.",
+  "tips": [
+   "Sube la altura conforme crecen las aves para que no escarben el alimento.",
+   "Guarda el bulto en lugar seco: el alimento húmedo se pega dentro de la tolva.",
+   "Lava el plato cada semana y déjalo secar al sol antes de llenarlo.",
+   "Pon un comedero más si ves aves que se quedan sin lugar."
+  ],
+  "images": [
+   "img/comedero-tolva-1.svg",
+   "img/comedero-tolva-2.svg",
+   "img/comedero-tolva-3.svg"
+  ]
+ },
+ {
+  "code": "AT-CM-03",
+  "slug": "comedero-canaleta-aves-1m",
+  "name": "Comedero canaleta para aves 1 m",
+  "category": "Comederos",
+  "species": [
+   "Gallinas",
+   "Guajolotes"
+  ],
+  "price_mxn": 189,
+  "unit": "pieza",
+  "lead_days": [
+   1,
+   3
+  ],
+  "badge": null,
+  "short": "Canaleta de 1 metro con barra que evita que se suban.",
+  "description": "Comedero lineal para pollos y gallinas, con barra giratoria para que no se paren dentro.\n\nLa canaleta permite que varios animales coman al mismo tiempo, lo que reduce empujones. Es fácil de vaciar, barrer y mover cuando se limpia el corral.",
+  "features": [
+   "1 metro de largo",
+   "Barra antiposado",
+   "Patas firmes",
+   "Orillas suaves",
+   "Fácil de vaciar",
+   "Se pueden alinear varios"
+  ],
+  "specs": {
+   "Material": "Lámina galvanizada",
+   "Capacidad": "Aprox. 5 kg",
+   "Medidas": "100 × 12 × 15 cm"
+  },
+  "usage": "Ponla a lo largo de una pared o al centro del corral dejando paso por ambos lados. Sirve la ración repartida de punta a punta y retira sobras antes de volver a servir.",
+  "tips": [
+   "Calcula espacio para que todos alcancen a comer a la vez.",
+   "No la dejes bajo goteras ni junto al bebedero.",
+   "Revisa filos y soldaduras de vez en cuando.",
+   "Voltéala para secarla después de lavar."
+  ],
+  "images": [
+   "img/comedero-canaleta-1.svg",
+   "img/comedero-canaleta-2.svg",
+   "img/comedero-canaleta-3.svg"
+  ]
+ },
+ {
+  "code": "AT-CM-04",
+  "slug": "comedero-canaleta-borregos-150",
+  "name": "Comedero canaleta para borregos 1.5 m",
+  "category": "Comederos",
+  "species": [
+   "Borregos"
+  ],
+  "price_mxn": 869,
+  "unit": "pieza",
+  "lead_days": [
+   3,
+   5
+  ],
+  "badge": "Más pedido",
+  "short": "Pesebre bajo para 5 o 6 borregos a la vez.",
+  "description": "Pesebre alargado pensado para borregos, con altura cómoda y patas abiertas para que no se voltee.\n\nLa canaleta permite que varios animales coman al mismo tiempo, lo que reduce empujones. Es fácil de vaciar, barrer y mover cuando se limpia el corral.",
+  "features": [
+   "1.5 metros de largo",
+   "Lugar para 5 a 6 borregos",
+   "Patas con base ancha",
+   "Fondo con desagüe",
+   "Orilla redondeada",
+   "Estructura soldada",
+   "Pintura anticorrosiva"
+  ],
+  "specs": {
+   "Material": "Lámina y perfil de acero",
+   "Capacidad": "Aprox. 30 kg",
+   "Medidas": "150 × 35 × 45 cm"
+  },
+  "usage": "Ponla a lo largo de una pared o al centro del corral dejando paso por ambos lados. Sirve la ración repartida de punta a punta y retira sobras antes de volver a servir.",
+  "tips": [
+   "Calcula espacio para que todos alcancen a comer a la vez.",
+   "No la dejes bajo goteras ni junto al bebedero.",
+   "Revisa filos y soldaduras de vez en cuando.",
+   "Voltéala para secarla después de lavar."
+  ],
+  "images": [
+   "img/comedero-canaleta-1.svg",
+   "img/comedero-canaleta-2.svg",
+   "img/comedero-canaleta-3.svg"
+  ]
+ },
+ {
+  "code": "AT-CM-05",
+  "slug": "comedero-colgante-becerros-8l",
+  "name": "Comedero colgante para becerros 8 L",
+  "category": "Comederos",
+  "species": [
+   "Becerros",
+   "Borregos"
+  ],
+  "price_mxn": 169,
+  "unit": "pieza",
+  "lead_days": [
+   1,
+   3
+  ],
+  "badge": null,
+  "short": "Cubeta con ganchos para colgar del corral.",
+  "description": "Cubeta comedero de frente plano que se cuelga del barandal y queda firme.\n\nSe cuelga del corral o de un barandal, así el becerro no lo pisa ni lo voltea. Al descolgarse es muy sencillo lavarlo después de cada comida.",
+  "features": [
+   "Capacidad de 8 litros",
+   "Dos ganchos metálicos",
+   "Frente plano que pega al corral",
+   "Fácil de descolgar",
+   "Plástico resistente a golpes",
+   "Apilable"
+  ],
+  "specs": {
+   "Material": "Polietileno",
+   "Capacidad": "8 litros",
+   "Medidas": "32 × 24 × 24 cm"
+  },
+  "usage": "Cuélgalo a la altura del pecho del becerro, en un punto firme. Sirve porciones que se terminen en el día para que el alimento no se agrie.",
+  "tips": [
+   "Usa un comedero por becerro para saber cuánto come cada uno.",
+   "Lávalo a diario si sirves alimento húmedo.",
+   "Revisa que los ganchos no queden con puntas hacia el animal.",
+   "Si un becerro deja de comer, consulta a tu médico veterinario."
+  ],
+  "images": [
+   "img/comedero-becerro-1.svg",
+   "img/comedero-becerro-2.svg",
+   "img/comedero-becerro-3.svg"
+  ]
+ },
+ {
+  "code": "AT-CM-06",
+  "slug": "comedero-esquinero-becerros-25l",
+  "name": "Comedero esquinero para becerros 25 L",
+  "category": "Comederos",
+  "species": [
+   "Bovinos",
+   "Vacas Lecheras",
+   "Becerros"
+  ],
+  "price_mxn": 349,
+  "unit": "pieza",
+  "lead_days": [
+   2,
+   4
+  ],
+  "badge": "Nuevo",
+  "short": "Aprovecha la esquina del corral y aguanta empujones.",
+  "description": "Comedero de esquina que ocupa poco espacio y deja libre el paso en corraleta.\n\nAl ir en la esquina queda protegido por dos paredes y es más difícil que lo volteen. Varios se pueden poner en distintas corraletas.",
+  "features": [
+   "Capacidad de 25 litros",
+   "Forma de esquina",
+   "Barrenos para atornillar",
+   "Borde grueso",
+   "Interior liso",
+   "Se lava rápido"
+  ],
+  "specs": {
+   "Material": "Polietileno de alta densidad",
+   "Capacidad": "25 litros",
+   "Medidas": "55 × 55 × 28 cm"
+  },
+  "usage": "Atorníllalo a dos paredes o tablas firmes a la altura del pecho del animal y sirve porciones que se terminen en el día.",
+  "tips": [
+   "Cubre las cabezas de los tornillos.",
+   "Lávalo con regularidad y deja que escurra.",
+   "Retira sobras antes de volver a servir.",
+   "Revisa que siga firme cada semana."
+  ],
+  "images": [
+   "img/comedero-esquinero-1.svg",
+   "img/comedero-esquinero-2.svg",
+   "img/comedero-esquinero-3.svg"
+  ]
+ },
+ {
+  "code": "AT-BB-01",
+  "slug": "bebedero-campana-automatico",
+  "name": "Bebedero de campana automático",
+  "category": "Bebederos",
+  "species": [
+   "Gallinas",
+   "Guajolotes"
+  ],
+  "price_mxn": 159,
+  "unit": "pieza",
+  "lead_days": [
+   1,
+   3
+  ],
+  "badge": "Más pedido",
+  "short": "Se llena solo desde tinaco; para 40 a 50 aves.",
+  "description": "Bebedero colgante tipo campana con válvula de resorte. Basta conectarlo a la manguera para tener agua constante.\n\nSe llena solo conforme las aves beben, conectado a un tinaco o manguera con poca presión. El agua se mantiene más limpia que en una tina abierta.",
+  "features": [
+   "Llenado automático",
+   "Válvula con resorte ajustable",
+   "Incluye 2 m de manguera",
+   "Cordón para colgar",
+   "Canal de fácil limpieza",
+   "Lastre para que no se mueva"
+  ],
+  "specs": {
+   "Material": "Plástico resistente al sol",
+   "Capacidad": "Para 40 a 50 aves",
+   "Medidas": "36 cm diámetro"
+  },
+  "usage": "Cuélgalo de una viga, conecta la manguera y ajusta el resorte hasta que el canal tenga un nivel bajo y constante. La orilla debe quedar a la altura del lomo del ave.",
+  "tips": [
+   "Lava el canal diario; el agua limpia previene problemas en la parvada.",
+   "Usa un filtro si tu agua trae tierra.",
+   "En calor, procura que la manguera no quede al sol.",
+   "Revisa que no gotee para no humedecer la cama."
+  ],
+  "images": [
+   "img/bebedero-campana-1.svg",
+   "img/bebedero-campana-2.svg",
+   "img/bebedero-campana-3.svg"
+  ]
+ },
+ {
+  "code": "AT-BB-02",
+  "slug": "bebedero-galon-pollitos-4l",
+  "name": "Bebedero manual para pollitos 4 L",
+  "category": "Bebederos",
+  "species": [
+   "Gallinas",
+   "Guajolotes"
+  ],
+  "price_mxn": 69,
+  "unit": "pieza",
+  "lead_days": [
+   1,
+   2
+  ],
+  "badge": null,
+  "short": "Galón invertido con base; no requiere instalación.",
+  "description": "Bebedero de galón para pollitos y pavitos recién llegados. Se llena, se voltea y listo.\n\nEl agua baja sola del galón al canal conforme beben. El canal angosto evita que los pollitos se metan y se mojen.",
+  "features": [
+   "Capacidad de 4 litros",
+   "Base con canal angosto",
+   "Rosca segura",
+   "Asa superior",
+   "Sin instalación",
+   "Ligero"
+  ],
+  "specs": {
+   "Material": "Plástico",
+   "Capacidad": "4 litros",
+   "Medidas": "22 cm diámetro × 28 cm"
+  },
+  "usage": "Llena el galón, enrosca la base, voltéalo con cuidado y ponlo sobre una superficie nivelada, un poco levantado de la cama.",
+  "tips": [
+   "Cambia el agua a diario.",
+   "Levántalo conforme crecen para que no le echen cama.",
+   "Lava la base con cepillo.",
+   "Ten dos si la parvada es grande."
+  ],
+  "images": [
+   "img/bebedero-galon-1.svg",
+   "img/bebedero-galon-2.svg",
+   "img/bebedero-galon-3.svg"
+  ]
+ },
+ {
+  "code": "AT-BB-03",
+  "slug": "bebedero-niple-10pz",
+  "name": "Bebedero de niple, paquete de 10",
+  "category": "Bebederos",
+  "species": [
+   "Gallinas",
+   "Guajolotes"
+  ],
+  "price_mxn": 179,
+  "unit": "paquete",
+  "lead_days": [
+   1,
+   3
+  ],
+  "badge": null,
+  "short": "Diez niples con empaque para tubo o cubeta.",
+  "description": "Paquete para armar tu propia línea de agua: diez niples con rosca y empaque.\n\nCon niples el agua no queda expuesta, así que se ensucia mucho menos y la cama del gallinero se mantiene seca. Se instalan en tubo o cubeta.",
+  "features": [
+   "10 niples con empaque",
+   "Punta de acero inoxidable",
+   "Rosca estándar",
+   "Salida por toque",
+   "Incluye guía de armado",
+   "Sirve en tubo o cubeta"
+  ],
+  "specs": {
+   "Material": "Plástico y acero inoxidable",
+   "Capacidad": "1 niple por cada 8 a 10 aves",
+   "Medidas": "Rosca 1/8\""
+  },
+  "usage": "Fija los niples en el tubo o en la base de un recipiente, séllalos y cuélgalos apenas por arriba de la cabeza del ave. Toca un niple para que salga la primera gota y las aves aprendan.",
+  "tips": [
+   "Los primeros días deja otro bebedero mientras se acostumbran.",
+   "Purga la línea cada semana.",
+   "Tapa el recipiente para evitar lama.",
+   "Revisa niple por niple: uno tapado deja sin agua a un rincón."
+  ],
+  "images": [
+   "img/bebedero-niple-1.svg",
+   "img/bebedero-niple-2.svg",
+   "img/bebedero-niple-3.svg"
+  ]
+ },
+ {
+  "code": "AT-BB-04",
+  "slug": "bebedero-automatico-nivel-bovino",
+  "name": "Bebedero automático de nivel para bovinos",
+  "category": "Bebederos",
+  "species": [
+   "Bovinos",
+   "Vacas Lecheras",
+   "Becerros"
+  ],
+  "price_mxn": 749,
+  "unit": "pieza",
+  "lead_days": [
+   2,
+   4
+  ],
+  "badge": null,
+  "short": "Tazón con flotador que mantiene el agua al nivel.",
+  "description": "Bebedero de tazón para vacas y becerros en estabulado, con flotador protegido.\n\nEl flotador corta el agua cuando llega al nivel y la vuelve a abrir cuando el animal bebe. Ahorra acarreo y asegura agua disponible todo el día.",
+  "features": [
+   "Flotador ajustable",
+   "Tapa que protege la válvula",
+   "Tazón de borde redondeado",
+   "Barrenos para muro o poste",
+   "Conexión a manguera de 1/2\"",
+   "Tapón de vaciado"
+  ],
+  "specs": {
+   "Material": "Polietileno reforzado",
+   "Capacidad": "12 litros",
+   "Medidas": "45 × 35 × 22 cm"
+  },
+  "usage": "Atorníllalo a un muro o poste firme, conecta la entrada de agua y ajusta el flotador. Cubre la manguera para que los animales no la muerdan ni la jalen.",
+  "tips": [
+   "Talla el tazón al menos dos veces por semana.",
+   "Cierra la llave antes de desmontar.",
+   "Protege el flotador con su tapa.",
+   "En madrugadas frías revisa que la tubería no se haya tapado."
+  ],
+  "images": [
+   "img/bebedero-automatico-1.svg",
+   "img/bebedero-automatico-2.svg",
+   "img/bebedero-automatico-3.svg"
+  ]
+ },
+ {
+  "code": "AT-BB-05",
+  "slug": "bebedero-borregos-40l",
+  "name": "Bebedero para borregos con flotador 40 L",
+  "category": "Bebederos",
+  "species": [
+   "Borregos"
+  ],
+  "price_mxn": 689,
+  "unit": "pieza",
+  "lead_days": [
+   2,
+   4
+  ],
+  "badge": "Nuevo",
+  "short": "Tina baja para varios borregos, con llenado automático.",
+  "description": "Bebedero alargado de 40 litros con flotador incluido, cómodo para el rebaño.\n\nEs bajo y alargado, pensado para que beban varios borregos a la vez. Su borde redondeado reduce golpes y raspones.",
+  "features": [
+   "Capacidad de 40 litros",
+   "Flotador incluido",
+   "Borde sin filos",
+   "Tapón de desagüe",
+   "Patas estables",
+   "Resistente al sol"
+  ],
+  "specs": {
+   "Material": "Polietileno de alta densidad",
+   "Capacidad": "40 litros",
+   "Medidas": "100 × 40 × 35 cm"
+  },
+  "usage": "Colócalo en piso firme con buen drenaje, conecta el flotador a la toma de agua y comprueba que cierre bien antes de dejarlo.",
+  "tips": [
+   "Ubícalo a la sombra para que el agua no se caliente.",
+   "Vacíalo y cepíllalo cada semana.",
+   "Pon piedra o grava alrededor para evitar lodo.",
+   "Revisa el flotador si ves que se derrama."
+  ],
+  "images": [
+   "img/bebedero-borrego-1.svg",
+   "img/bebedero-borrego-2.svg",
+   "img/bebedero-borrego-3.svg"
+  ]
+ },
+ {
+  "code": "AT-BB-06",
+  "slug": "valvula-flotador-tinaco",
+  "name": "Flotador para bebedero o pila",
+  "category": "Bebederos",
+  "species": [
+   "Gallinas",
+   "Borregos",
+   "Bovinos",
+   "Vacas Lecheras",
+   "Becerros",
+   "Guajolotes"
+  ],
+  "price_mxn": 99,
+  "unit": "pieza",
+  "lead_days": [
+   1,
+   2
+  ],
+  "badge": null,
+  "short": "Convierte una tina en bebedero de llenado automático.",
+  "description": "Flotador de repuesto o para adaptar tinas y pilas que ya tienes.\n\nAl bajar el agua, la boya baja y abre el paso; cuando sube, lo cierra. Es una pieza sencilla para no estar llenando a mano.",
+  "features": [
+   "Entrada de 1/2\"",
+   "Corte de agua preciso",
+   "Brazo ajustable",
+   "Fácil de instalar",
+   "Sirve de repuesto",
+   "Tamaño compacto"
+  ],
+  "specs": {
+   "Material": "Latón y plástico",
+   "Capacidad": "Presión de uso doméstico",
+   "Medidas": "18 cm de largo"
+  },
+  "usage": "Fija la válvula en la orilla de la pila, conecta la manguera y dobla o ajusta el brazo hasta lograr el nivel que quieres. Protégela para que los animales no la golpeen.",
+  "tips": [
+   "Usa cinta selladora en la rosca.",
+   "Revisa el empaque si gotea.",
+   "Cierra la llave para darle mantenimiento.",
+   "Pon un filtro si el agua trae arena."
+  ],
+  "images": [
+   "img/flotador-1.svg",
+   "img/flotador-2.svg",
+   "img/flotador-3.svg"
+  ]
+ },
+ {
+  "code": "AT-BS-01",
+  "slug": "bascula-colgante-50kg",
+  "name": "Báscula colgante digital 50 kg",
+  "category": "Básculas",
+  "species": [
+   "Gallinas",
+   "Borregos",
+   "Bovinos",
+   "Vacas Lecheras",
+   "Becerros",
+   "Guajolotes"
+  ],
+  "price_mxn": 199,
+  "unit": "pieza",
+  "lead_days": [
+   1,
+   3
+  ],
+  "badge": "Más pedido",
+  "short": "Para costales, leche y animales chicos.",
+  "description": "Báscula de gancho portátil con pantalla iluminada.\n\nSu pantalla grande se lee sin esfuerzo y la función de tara descuenta el peso del costal o del arnés. Sirve para alimento, leche en cubeta, corderos y aves.",
+  "features": [
+   "Hasta 50 kg",
+   "Precisión de 10 g",
+   "Función tara",
+   "Pantalla iluminada",
+   "Apagado automático",
+   "Usa 2 pilas AAA"
+  ],
+  "specs": {
+   "Material": "Carcasa ABS y gancho de acero",
+   "Capacidad": "50 kg",
+   "Medidas": "14 × 9 × 4 cm"
+  },
+  "usage": "Cuélgala de un punto que aguante de sobra, enciende, pon en cero con el arnés o costal vacío y después cuelga la carga. Espera a que la lectura se estabilice.",
+  "tips": [
+   "No rebases su capacidad máxima.",
+   "Quita las pilas si no la usarás por semanas.",
+   "Guárdala en seco y sin polvo.",
+   "Anota los pesos en una libreta para comparar avance."
+  ],
+  "images": [
+   "img/bascula-colgante-1.svg",
+   "img/bascula-colgante-2.svg",
+   "img/bascula-colgante-3.svg"
+  ]
+ },
+ {
+  "code": "AT-BS-02",
+  "slug": "bascula-colgante-300kg",
+  "name": "Báscula colgante de gancho 300 kg",
+  "category": "Básculas",
+  "species": [
+   "Borregos",
+   "Bovinos",
+   "Vacas Lecheras",
+   "Becerros"
+  ],
+  "price_mxn": 1290,
+  "unit": "pieza",
+  "lead_days": [
+   3,
+   5
+  ],
+  "badge": null,
+  "short": "Gancho giratorio para pesar animales con arnés.",
+  "description": "Báscula de grúa para borregos, becerros y cargas pesadas.\n\nSu pantalla grande se lee sin esfuerzo y la función de tara descuenta el peso del costal o del arnés. Sirve para alimento, leche en cubeta, corderos y aves.",
+  "features": [
+   "Hasta 300 kg",
+   "Gancho giratorio",
+   "Números grandes",
+   "Batería recargable",
+   "Control remoto",
+   "Función de retener lectura",
+   "Carcasa metálica"
+  ],
+  "specs": {
+   "Material": "Aluminio y acero",
+   "Capacidad": "300 kg",
+   "Medidas": "26 × 19 × 12 cm"
+  },
+  "usage": "Cuélgala de un punto que aguante de sobra, enciende, pon en cero con el arnés o costal vacío y después cuelga la carga. Espera a que la lectura se estabilice.",
+  "tips": [
+   "No rebases su capacidad máxima.",
+   "Quita las pilas si no la usarás por semanas.",
+   "Guárdala en seco y sin polvo.",
+   "Anota los pesos en una libreta para comparar avance."
+  ],
+  "images": [
+   "img/bascula-colgante-1.svg",
+   "img/bascula-colgante-2.svg",
+   "img/bascula-colgante-3.svg"
+  ]
+ },
+ {
+  "code": "AT-BS-03",
+  "slug": "bascula-plataforma-300kg",
+  "name": "Báscula de plataforma 300 kg",
+  "category": "Básculas",
+  "species": [
+   "Borregos",
+   "Becerros",
+   "Gallinas",
+   "Guajolotes"
+  ],
+  "price_mxn": 2390,
+  "unit": "pieza",
+  "lead_days": [
+   3,
+   5
+  ],
+  "badge": null,
+  "short": "Plataforma de 45 × 60 cm con indicador en poste.",
+  "description": "Báscula de plataforma para bultos, cajas de huevo, corderos y becerros chicos.\n\nLa plataforma antiderrapante permite pesar costales, cajas o animales chicos con calma. El indicador va en un poste para leerlo de pie.",
+  "features": [
+   "Hasta 300 kg",
+   "Precisión de 50 g",
+   "Plataforma antiderrapante",
+   "Indicador en poste",
+   "Batería recargable",
+   "Función tara y cuenta piezas",
+   "Patas niveladoras"
+  ],
+  "specs": {
+   "Material": "Acero con placa antiderrapante",
+   "Capacidad": "300 kg",
+   "Medidas": "45 × 60 cm"
+  },
+  "usage": "Asienta la plataforma en piso nivelado, enciende sin carga, espera el cero y coloca lo que vas a pesar al centro.",
+  "tips": [
+   "Limpia el lodo de abajo para que no falsee la lectura.",
+   "No la laves a chorro sobre el indicador.",
+   "Carga la batería antes del día de pesaje.",
+   "Comprueba de vez en cuando con un peso conocido."
+  ],
+  "images": [
+   "img/bascula-plataforma-1.svg",
+   "img/bascula-plataforma-2.svg",
+   "img/bascula-plataforma-3.svg"
+  ]
+ },
+ {
+  "code": "AT-BS-04",
+  "slug": "cinta-pesaje-bovino",
+  "name": "Cinta de peso para bovinos",
+  "category": "Básculas",
+  "species": [
+   "Bovinos",
+   "Vacas Lecheras",
+   "Becerros"
+  ],
+  "price_mxn": 79,
+  "unit": "pieza",
+  "lead_days": [
+   1,
+   2
+  ],
+  "badge": null,
+  "short": "Estima el peso midiendo el contorno del pecho.",
+  "description": "Cinta flexible con escala doble: contorno en centímetros y peso estimado en kilos.\n\nEstima el peso a partir del contorno del pecho. No sustituye a una báscula, pero da una buena referencia cuando no hay forma de subir al animal.",
+  "features": [
+   "Escala en kg y cm",
+   "Material que no se estira",
+   "Se enrolla en estuche",
+   "Números grandes",
+   "Cabe en la bolsa",
+   "Fácil de limpiar"
+  ],
+  "specs": {
+   "Material": "Fibra de vidrio recubierta",
+   "Capacidad": "Estima hasta 900 kg",
+   "Medidas": "2.5 m de largo"
+  },
+  "usage": "Con el animal parado y tranquilo, rodea el pecho justo detrás de las patas delanteras, ajusta sin apretar y lee la marca. Es una estimación; para dosificar cualquier producto sigue la indicación de tu médico veterinario.",
+  "tips": [
+   "Mide siempre a la misma hora, de preferencia antes de comer.",
+   "Toma dos medidas y promedia.",
+   "Anota fecha y arete.",
+   "Acércate por un costado y sin gritos."
+  ],
+  "images": [
+   "img/cinta-pesaje-1.svg",
+   "img/cinta-pesaje-2.svg",
+   "img/cinta-pesaje-3.svg"
+  ]
+ },
+ {
+  "code": "AT-ML-01",
+  "slug": "malla-gallinera-1-5x30",
+  "name": "Malla gallinera 1.5 × 30 m",
+  "category": "Mallas",
+  "species": [
+   "Gallinas",
+   "Guajolotes"
+  ],
+  "price_mxn": 699,
+  "unit": "rollo",
+  "lead_days": [
+   2,
+   4
+  ],
+  "badge": "Más pedido",
+  "short": "Rollo hexagonal galvanizado para gallinero.",
+  "description": "Rollo de malla hexagonal de una pulgada para cercar gallineros y proteger huertos.\n\nEl hexágono pequeño mantiene dentro a las gallinas y pone una barrera a perros y tlacuaches. Es flexible y fácil de cortar con pinzas.",
+  "features": [
+   "Rollo de 30 metros",
+   "Altura de 1.5 m",
+   "Abertura de 1 pulgada",
+   "Galvanizada",
+   "Se corta con pinza",
+   "Flexible para esquinas"
+  ],
+  "specs": {
+   "Material": "Alambre galvanizado",
+   "Capacidad": "45 m² por rollo",
+   "Medidas": "1.5 × 30 m"
+  },
+  "usage": "Planta postes cada 2 metros, desenrolla la malla tensándola y engrápala o amárrala. Entierra o dobla la orilla de abajo para que no escarben por debajo.",
+  "tips": [
+   "Usa guantes: las puntas cortadas pican.",
+   "Dobla las puntas hacia afuera del corral.",
+   "Revisa la parte baja después de las lluvias.",
+   "Deja una puerta ancha para entrar con carretilla."
+  ],
+  "images": [
+   "img/malla-gallinera-1.svg",
+   "img/malla-gallinera-2.svg",
+   "img/malla-gallinera-3.svg"
+  ]
+ },
+ {
+  "code": "AT-ML-02",
+  "slug": "malla-borreguera-1x100",
+  "name": "Malla borreguera 1 × 100 m",
+  "category": "Mallas",
+  "species": [
+   "Borregos"
+  ],
+  "price_mxn": 2790,
+  "unit": "rollo",
+  "lead_days": [
+   3,
+   5
+  ],
+  "badge": null,
+  "short": "Cerca anudada para potrero de borregos.",
+  "description": "Rollo de 100 metros de malla anudada para delimitar potreros.\n\nLa cuadrícula anudada aguanta empujones y se adapta a terreno disparejo. Es la opción práctica para potreros y corrales de borrego.",
+  "features": [
+   "Rollo de 100 metros",
+   "Altura de 1 m",
+   "Nudo fijo que no se corre",
+   "Galvanizada",
+   "Cuadros más cerrados abajo",
+   "Se adapta al terreno"
+  ],
+  "specs": {
+   "Material": "Acero galvanizado",
+   "Capacidad": "100 m lineales",
+   "Medidas": "1 × 100 m"
+  },
+  "usage": "Fija bien los postes de esquina, amarra un extremo, tensa por tramos y sujeta la malla a cada poste sin ahorcarla, para que conserve algo de juego.",
+  "tips": [
+   "Invierte en esquinas firmes: de ahí depende la tensión.",
+   "Recorre la cerca cada semana.",
+   "No dejes objetos junto a la malla que sirvan de escalón.",
+   "Ten a la mano alambre para reparaciones rápidas."
+  ],
+  "images": [
+   "img/malla-borreguera-1.svg",
+   "img/malla-borreguera-2.svg",
+   "img/malla-borreguera-3.svg"
+  ]
+ },
+ {
+  "code": "AT-ML-03",
+  "slug": "malla-sombra-70-4x10",
+  "name": "Malla sombra 70 % de 4 × 10 m",
+  "category": "Mallas",
+  "species": [
+   "Gallinas",
+   "Borregos",
+   "Bovinos",
+   "Vacas Lecheras",
+   "Becerros",
+   "Guajolotes"
+  ],
+  "price_mxn": 549,
+  "unit": "pieza",
+  "lead_days": [
+   2,
+   4
+  ],
+  "badge": null,
+  "short": "Sombra para corrales, comederos y bebederos.",
+  "description": "Malla sombra confeccionada con orilla reforzada, lista para amarrar.\n\nBaja la temperatura del corral y protege comederos del sol directo, sin encerrar el aire. Con sombra los animales comen y descansan mejor.",
+  "features": [
+   "Bloquea cerca del 70 % del sol",
+   "Orilla reforzada",
+   "Ojillos cada metro",
+   "Tratamiento contra rayos UV",
+   "Deja pasar el aire",
+   "No se deshila fácil"
+  ],
+  "specs": {
+   "Material": "Polietileno tejido",
+   "Capacidad": "40 m² de sombra",
+   "Medidas": "4 × 10 m"
+  },
+  "usage": "Instálala tensa a buena altura, con amarres en las cuatro esquinas y a lo largo de la orilla, dejando una ligera caída para que escurra el agua.",
+  "tips": [
+   "Oriéntala según el sol de la tarde.",
+   "Aflójala o retírala en temporada de vientos fuertes.",
+   "Usa cuerda resistente al sol.",
+   "Con calor fuerte, refuerza el agua fresca."
+  ],
+  "images": [
+   "img/malla-sombra-1.svg",
+   "img/malla-sombra-2.svg",
+   "img/malla-sombra-3.svg"
+  ]
+ },
+ {
+  "code": "AT-ML-04",
+  "slug": "malla-sombra-90-4x6",
+  "name": "Malla sombra 90 % de 4 × 6 m",
+  "category": "Mallas",
+  "species": [
+   "Borregos",
+   "Becerros",
+   "Vacas Lecheras"
+  ],
+  "price_mxn": 459,
+  "unit": "pieza",
+  "lead_days": [
+   2,
+   4
+  ],
+  "badge": "Nuevo",
+  "short": "Sombra más densa para becerreras y echaderos.",
+  "description": "Malla de mayor densidad para los lugares donde el sol pega más fuerte.\n\nBaja la temperatura del corral y protege comederos del sol directo, sin encerrar el aire. Con sombra los animales comen y descansan mejor.",
+  "features": [
+   "Bloquea cerca del 90 % del sol",
+   "Orilla reforzada",
+   "Ojillos metálicos",
+   "Tratamiento UV",
+   "Lavable",
+   "Incluye 8 amarres"
+  ],
+  "specs": {
+   "Material": "Polietileno tejido",
+   "Capacidad": "24 m² de sombra",
+   "Medidas": "4 × 6 m"
+  },
+  "usage": "Instálala tensa a buena altura, con amarres en las cuatro esquinas y a lo largo de la orilla, dejando una ligera caída para que escurra el agua.",
+  "tips": [
+   "Oriéntala según el sol de la tarde.",
+   "Aflójala o retírala en temporada de vientos fuertes.",
+   "Usa cuerda resistente al sol.",
+   "Con calor fuerte, refuerza el agua fresca."
+  ],
+  "images": [
+   "img/malla-sombra-1.svg",
+   "img/malla-sombra-2.svg",
+   "img/malla-sombra-3.svg"
+  ]
+ },
+ {
+  "code": "AT-CR-01",
+  "slug": "energizador-solar-cerco-10km",
+  "name": "Energizador solar para cerco 10 km",
+  "category": "Cercos",
+  "species": [
+   "Borregos",
+   "Bovinos",
+   "Vacas Lecheras",
+   "Becerros"
+  ],
+  "price_mxn": 2190,
+  "unit": "pieza",
+  "lead_days": [
+   3,
+   5
+  ],
+  "badge": "Más pedido",
+  "short": "Panel y batería integrados para potrero sin luz.",
+  "description": "Energizador solar compacto para cercar potreros alejados de la corriente.\n\nDa pulsos breves que enseñan al animal a respetar la cerca. Con panel y batería funciona en potreros donde no llega la luz.",
+  "features": [
+   "Alcance de hasta 10 km de línea",
+   "Panel solar integrado",
+   "Batería recargable",
+   "Luz indicadora de pulso",
+   "Resistente a la lluvia",
+   "Incluye cables de conexión",
+   "Se monta en poste"
+  ],
+  "specs": {
+   "Material": "Carcasa plástica con protección UV",
+   "Capacidad": "Hasta 10 km de línea",
+   "Medidas": "32 × 24 × 18 cm"
+  },
+  "usage": "Móntalo mirando al sur, conecta la salida a la línea y la tierra a sus varillas bien enterradas. Coloca letreros de cerca electrificada y nunca lo conectes a la corriente doméstica de forma directa.",
+  "tips": [
+   "Limpia el panel cada dos semanas.",
+   "Corta la maleza que toque la línea.",
+   "Una buena tierra es la mitad del trabajo.",
+   "Apágalo antes de hacer reparaciones y mantén alejados a los niños."
+  ],
+  "images": [
+   "img/energizador-solar-1.svg",
+   "img/energizador-solar-2.svg",
+   "img/energizador-solar-3.svg"
+  ]
+ },
+ {
+  "code": "AT-CR-02",
+  "slug": "hilo-electroplastico-500m",
+  "name": "Hilo electroplástico 500 m",
+  "category": "Cercos",
+  "species": [
+   "Borregos",
+   "Bovinos",
+   "Vacas Lecheras",
+   "Becerros"
+  ],
+  "price_mxn": 389,
+  "unit": "carrete",
+  "lead_days": [
+   1,
+   3
+  ],
+  "badge": null,
+  "short": "Línea ligera para cerco móvil.",
+  "description": "Carrete de hilo con filamentos de acero inoxidable para rotación de potreros.\n\nLleva hilos metálicos que conducen el pulso y colores que el animal distingue. Se mueve fácil para rotar potreros.",
+  "features": [
+   "500 metros",
+   "6 filamentos conductores",
+   "Color muy visible",
+   "Ligero",
+   "Resistente al sol",
+   "Fácil de empalmar"
+  ],
+  "specs": {
+   "Material": "Polietileno y acero inoxidable",
+   "Capacidad": "500 m",
+   "Medidas": "2.5 mm de grosor"
+  },
+  "usage": "Tiende la línea sobre aisladores, une los empalmes con nudo firme y conéctala al energizador con el equipo apagado.",
+  "tips": [
+   "Evita que toque ramas o postes metálicos.",
+   "Enróllala pareja al moverla.",
+   "Revisa empalmes con un probador.",
+   "Marca los cruces de paso con algo visible."
+  ],
+  "images": [
+   "img/cinta-cerco-1.svg",
+   "img/cinta-cerco-2.svg",
+   "img/cinta-cerco-3.svg"
+  ]
+ },
+ {
+  "code": "AT-CR-03",
+  "slug": "cinta-electroplastica-200m",
+  "name": "Cinta electroplástica 200 m",
+  "category": "Cercos",
+  "species": [
+   "Bovinos",
+   "Vacas Lecheras",
+   "Becerros"
+  ],
+  "price_mxn": 329,
+  "unit": "carrete",
+  "lead_days": [
+   1,
+   3
+  ],
+  "badge": null,
+  "short": "Cinta ancha que el ganado ve a distancia.",
+  "description": "Cinta conductora de 2 cm, más visible que el hilo, ideal para animales nuevos.\n\nLleva hilos metálicos que conducen el pulso y colores que el animal distingue. Se mueve fácil para rotar potreros.",
+  "features": [
+   "200 metros",
+   "2 cm de ancho",
+   "Alta visibilidad",
+   "5 conductores",
+   "Tratamiento UV",
+   "Se corta con tijera"
+  ],
+  "specs": {
+   "Material": "Polietileno y acero inoxidable",
+   "Capacidad": "200 m",
+   "Medidas": "20 mm de ancho"
+  },
+  "usage": "Tiende la línea sobre aisladores, une los empalmes con nudo firme y conéctala al energizador con el equipo apagado.",
+  "tips": [
+   "Evita que toque ramas o postes metálicos.",
+   "Enróllala pareja al moverla.",
+   "Revisa empalmes con un probador.",
+   "Marca los cruces de paso con algo visible."
+  ],
+  "images": [
+   "img/cinta-cerco-1.svg",
+   "img/cinta-cerco-2.svg",
+   "img/cinta-cerco-3.svg"
+  ]
+ },
+ {
+  "code": "AT-CR-04",
+  "slug": "aisladores-poste-50pz",
+  "name": "Aisladores para poste, paquete de 50",
+  "category": "Cercos",
+  "species": [
+   "Borregos",
+   "Bovinos",
+   "Vacas Lecheras",
+   "Becerros"
+  ],
+  "price_mxn": 149,
+  "unit": "paquete",
+  "lead_days": [
+   1,
+   2
+  ],
+  "badge": null,
+  "short": "Aisladores de atornillar para hilo o cinta.",
+  "description": "Paquete de 50 aisladores para poste de madera.\n\nSepara la línea del poste para que el pulso no se fugue. Es una pieza chica, pero de ella depende que todo el cerco funcione.",
+  "features": [
+   "50 piezas",
+   "Rosca para madera",
+   "Sirve para hilo, cordón o cinta",
+   "Resistente al sol",
+   "Color visible",
+   "Instalación a mano o con llave"
+  ],
+  "specs": {
+   "Material": "Polietileno UV",
+   "Capacidad": "50 piezas",
+   "Medidas": "9 cm de largo"
+  },
+  "usage": "Atornilla o encaja cada aislador a la altura deseada, pasa la línea por la ranura y comprueba que no roce el poste.",
+  "tips": [
+   "Compra algunos de repuesto.",
+   "Coloca a la misma altura para que la línea quede pareja.",
+   "Cambia los que estén rajados.",
+   "En esquinas usa aisladores reforzados."
+  ],
+  "images": [
+   "img/aislador-1.svg",
+   "img/aislador-2.svg",
+   "img/aislador-3.svg"
+  ]
+ },
+ {
+  "code": "AT-CR-05",
+  "slug": "postes-plasticos-105-10pz",
+  "name": "Postes plásticos de 1.05 m, paquete de 10",
+  "category": "Cercos",
+  "species": [
+   "Borregos",
+   "Bovinos",
+   "Vacas Lecheras",
+   "Becerros"
+  ],
+  "price_mxn": 459,
+  "unit": "paquete",
+  "lead_days": [
+   2,
+   4
+  ],
+  "badge": null,
+  "short": "Postes ligeros con pisón y varias alturas.",
+  "description": "Diez postes listos para clavar y armar un potrero móvil.\n\nSe clava con el pie o con mazo y permite armar o mover un potrero en poco rato. Trae puntos para varias alturas de línea.",
+  "features": [
+   "10 postes",
+   "Punta metálica",
+   "Pisón para clavar con el pie",
+   "Varias alturas de línea",
+   "Ligeros",
+   "No requieren aisladores"
+  ],
+  "specs": {
+   "Material": "Polipropileno y acero",
+   "Capacidad": "10 piezas",
+   "Medidas": "105 cm de alto"
+  },
+  "usage": "Clava los postes cada 4 a 6 metros en tramos rectos, más juntos en lomas y vueltas, y coloca la línea a la altura según el animal.",
+  "tips": [
+   "Humedece el suelo si está muy duro.",
+   "No golpees directo sin proteger la cabeza del poste.",
+   "Guárdalos acostados y a la sombra.",
+   "Refuerza las esquinas con poste más grueso."
+  ],
+  "images": [
+   "img/poste-cerco-1.svg",
+   "img/poste-cerco-2.svg",
+   "img/poste-cerco-3.svg"
+  ]
+ },
+ {
+  "code": "AT-BQ-01",
+  "slug": "jeringa-automatica-30ml",
+  "name": "Jeringa automática 30 ml",
+  "category": "Botiquín",
+  "species": [
+   "Borregos",
+   "Bovinos",
+   "Vacas Lecheras",
+   "Becerros"
+  ],
+  "price_mxn": 329,
+  "unit": "pieza",
+  "lead_days": [
+   1,
+   3
+  ],
+  "badge": null,
+  "short": "Dosificador de repetición con mango tipo pistola.",
+  "description": "Jeringa de repetición ajustable para trabajar con varios animales seguidos.\n\nSe rellena sola y entrega la misma cantidad cada vez que se aprieta el mango, lo que ahorra tiempo cuando hay varios animales. La cantidad y el producto los debe indicar tu médico veterinario.",
+  "features": [
+   "Volumen ajustable",
+   "Cuerpo con graduación visible",
+   "Mango cómodo",
+   "Desarmable para lavar",
+   "Empaques de repuesto",
+   "Rosca para aguja estándar"
+  ],
+  "specs": {
+   "Material": "Metal cromado y vidrio",
+   "Capacidad": "30 ml",
+   "Medidas": "28 cm de largo"
+  },
+  "usage": "Ajusta el volumen que te indicó tu médico veterinario, purga el aire y usa aguja limpia. Esta herramienta no sustituye el diagnóstico ni la receta del veterinario.",
+  "tips": [
+   "Lava y seca todas las piezas después de usar.",
+   "Usa aguja nueva o desinfectada según te indiquen.",
+   "Desecha agujas en un envase rígido cerrado.",
+   "Guarda empaques de repuesto."
+  ],
+  "images": [
+   "img/jeringa-1.svg",
+   "img/jeringa-2.svg",
+   "img/jeringa-3.svg"
+  ]
+ },
+ {
+  "code": "AT-BQ-02",
+  "slug": "aplicador-oral-100ml",
+  "name": "Aplicador oral 100 ml",
+  "category": "Botiquín",
+  "species": [
+   "Borregos",
+   "Bovinos",
+   "Vacas Lecheras",
+   "Becerros"
+  ],
+  "price_mxn": 289,
+  "unit": "pieza",
+  "lead_days": [
+   1,
+   3
+  ],
+  "badge": null,
+  "short": "Pistola con cánula para líquidos por la boca.",
+  "description": "Aplicador de repetición para administrar líquidos por vía oral.\n\nLa cánula larga y de punta redondeada permite dar líquidos con menos desperdicio. El producto y la cantidad los define tu médico veterinario.",
+  "features": [
+   "Graduación clara",
+   "Cánula metálica de punta redonda",
+   "Ajuste de volumen",
+   "Manguera de alimentación",
+   "Desarmable",
+   "Empaques incluidos"
+  ],
+  "specs": {
+   "Material": "Plástico y acero",
+   "Capacidad": "100 ml",
+   "Medidas": "32 cm de largo"
+  },
+  "usage": "Sujeta al animal con calma, cabeza en posición natural, introduce la punta por un lado de la boca y aprieta despacio para que trague. Sigue siempre la indicación veterinaria.",
+  "tips": [
+   "Nunca levantes demasiado la cabeza: puede atragantarse.",
+   "Enjuaga con agua caliente al terminar.",
+   "Marca un aplicador por tipo de producto.",
+   "Anota qué animal ya pasó."
+  ],
+  "images": [
+   "img/aplicador-oral-1.svg",
+   "img/aplicador-oral-2.svg",
+   "img/aplicador-oral-3.svg"
+  ]
+ },
+ {
+  "code": "AT-BQ-03",
+  "slug": "termometro-digital-veterinario",
+  "name": "Termómetro digital para uso veterinario",
+  "category": "Botiquín",
+  "species": [
+   "Gallinas",
+   "Borregos",
+   "Bovinos",
+   "Vacas Lecheras",
+   "Becerros",
+   "Guajolotes"
+  ],
+  "price_mxn": 95,
+  "unit": "pieza",
+  "lead_days": [
+   1,
+   2
+  ],
+  "badge": "Más pedido",
+  "short": "Lectura en segundos con aviso sonoro.",
+  "description": "Termómetro digital básico que no debe faltar en el botiquín del corral.\n\nDa una lectura rápida y clara. Conocer la temperatura ayuda a describirle mejor el caso a tu médico veterinario.",
+  "features": [
+   "Lectura en segundos",
+   "Aviso sonoro",
+   "Pantalla grande",
+   "Punta flexible",
+   "Resistente a salpicaduras",
+   "Incluye estuche"
+  ],
+  "specs": {
+   "Material": "Plástico y punta metálica",
+   "Capacidad": "32 a 44 °C",
+   "Medidas": "13 cm de largo"
+  },
+  "usage": "Desinfecta la punta, introdúcela con cuidado por vía rectal, espera el aviso sonoro y anota la lectura. La interpretación corresponde a tu médico veterinario.",
+  "tips": [
+   "Sujeta bien al animal antes de empezar.",
+   "Limpia con alcohol antes y después.",
+   "Lleva registro con fecha y hora.",
+   "Revisa la pila cada temporada."
+  ],
+  "images": [
+   "img/termometro-1.svg",
+   "img/termometro-2.svg",
+   "img/termometro-3.svg"
+  ]
+ },
+ {
+  "code": "AT-BQ-04",
+  "slug": "aretadora-universal",
+  "name": "Pinza aretadora universal",
+  "category": "Botiquín",
+  "species": [
+   "Borregos",
+   "Bovinos",
+   "Vacas Lecheras",
+   "Becerros"
+  ],
+  "price_mxn": 219,
+  "unit": "pieza",
+  "lead_days": [
+   1,
+   3
+  ],
+  "badge": null,
+  "short": "Para aretes de identificación de dos piezas.",
+  "description": "Pinza para colocar aretes en borregos y bovinos.\n\nColoca aretes de identificación de dos piezas en un solo movimiento. Identificar a cada animal facilita llevar registros de peso, partos y cuidados.",
+  "features": [
+   "Resorte de retorno",
+   "Punzón reemplazable",
+   "Mangos antideslizantes",
+   "Seguro para guardar",
+   "Compatible con aretes comunes",
+   "Incluye punzón extra"
+  ],
+  "specs": {
+   "Material": "Aleación de aluminio",
+   "Capacidad": "Arete de dos piezas",
+   "Medidas": "24 cm de largo"
+  },
+  "usage": "Monta el arete en la pinza, desinfecta, ubica el centro de la oreja evitando las venas y cierra con firmeza. Si es tu primera vez, pide apoyo a alguien con experiencia o a tu veterinario.",
+  "tips": [
+   "Desinfecta pinza y arete.",
+   "Evita aretar en días de mucho calor y moscas.",
+   "Revisa la oreja los días siguientes.",
+   "Usa numeración corrida."
+  ],
+  "images": [
+   "img/aretadora-1.svg",
+   "img/aretadora-2.svg",
+   "img/aretadora-3.svg"
+  ]
+ },
+ {
+  "code": "AT-BQ-05",
+  "slug": "tijera-pezunas",
+  "name": "Tijera para pezuñas",
+  "category": "Botiquín",
+  "species": [
+   "Borregos",
+   "Bovinos"
+  ],
+  "price_mxn": 249,
+  "unit": "pieza",
+  "lead_days": [
+   1,
+   3
+  ],
+  "badge": null,
+  "short": "Hoja afilada y resorte para recorte de cascos.",
+  "description": "Tijera de mano para el recorte de pezuña en borregos y cabras o retoques en bovinos chicos.\n\nSu hoja con filo y mango cómodo permite recortar el exceso de pezuña con control. Un casco cuidado ayuda a que el animal camine bien.",
+  "features": [
+   "Hojas de acero templado",
+   "Punta fina",
+   "Resorte de apertura",
+   "Mango antiderrapante",
+   "Seguro de cierre",
+   "Filo que se puede reafilar"
+  ],
+  "specs": {
+   "Material": "Acero al carbono",
+   "Capacidad": "Uso manual",
+   "Medidas": "21 cm de largo"
+  },
+  "usage": "Limpia la pezuña, recorta poco a poco el borde sobrante y detente si ves tejido rosado. Si hay cojera, herida o mal olor, consulta a tu médico veterinario.",
+  "tips": [
+   "Recorta cuando la pezuña esté algo húmeda: es más suave.",
+   "Afila y aceita la hoja.",
+   "Desinfecta entre animal y animal.",
+   "Trabaja con ayudante para sujetar sin estrés."
+  ],
+  "images": [
+   "img/tijera-pezuna-1.svg",
+   "img/tijera-pezuna-2.svg",
+   "img/tijera-pezuna-3.svg"
+  ]
+ },
+ {
+  "code": "AT-BQ-06",
+  "slug": "equipo-sutura-estuche",
+  "name": "Equipo de sutura en estuche",
+  "category": "Botiquín",
+  "species": [
+   "Gallinas",
+   "Borregos",
+   "Bovinos",
+   "Vacas Lecheras",
+   "Becerros",
+   "Guajolotes"
+  ],
+  "price_mxn": 379,
+  "unit": "juego",
+  "lead_days": [
+   2,
+   4
+  ],
+  "badge": null,
+  "short": "Instrumental básico para manos capacitadas.",
+  "description": "Estuche con pinzas, tijeras, portaagujas y agujas curvas.\n\nReúne en un estuche los instrumentos básicos para que tu veterinario los tenga a mano en una visita o para curaciones bajo su guía.",
+  "features": [
+   "Portaagujas",
+   "Tijera recta",
+   "Pinza de disección",
+   "Pinza de mosquito",
+   "Agujas curvas surtidas",
+   "Mango de bisturí sin hoja",
+   "Estuche con cierre"
+  ],
+  "specs": {
+   "Material": "Acero inoxidable",
+   "Capacidad": "7 tipos de piezas",
+   "Medidas": "20 × 10 × 4 cm"
+  },
+  "usage": "El equipo es para uso de un médico veterinario o bajo su indicación directa. No sustituye la atención profesional ante una herida.",
+  "tips": [
+   "Mantén el estuche cerrado y limpio.",
+   "Esteriliza los instrumentos después de usarlos.",
+   "No reutilices material desechable.",
+   "Ten el teléfono de tu veterinario junto al botiquín."
+  ],
+  "images": [
+   "img/sutura-1.svg",
+   "img/sutura-2.svg",
+   "img/sutura-3.svg"
+  ]
+ },
+ {
+  "code": "AT-PS-01",
+  "slug": "nido-ponedor-3-huecos",
+  "name": "Nido ponedor de 3 huecos",
+  "category": "Postura",
+  "species": [
+   "Gallinas"
+  ],
+  "price_mxn": 749,
+  "unit": "pieza",
+  "lead_days": [
+   3,
+   5
+  ],
+  "badge": "Más pedido",
+  "short": "Para 12 a 15 gallinas, con percha al frente.",
+  "description": "Nidal metálico de tres compartimentos, firme y fácil de limpiar.\n\nUn nido oscuro y cómodo invita a poner dentro y no en el piso. El huevo sale más limpio y se rompe menos.",
+  "features": [
+   "3 compartimentos",
+   "Percha frontal",
+   "Techo inclinado",
+   "Piso desmontable",
+   "Se cuelga o se apoya",
+   "Sin filos"
+  ],
+  "specs": {
+   "Material": "Lámina galvanizada",
+   "Capacidad": "12 a 15 gallinas",
+   "Medidas": "100 × 40 × 50 cm"
+  },
+  "usage": "Instálalo en la zona más tranquila del gallinero, a poca altura, y pon una cama de paja o viruta limpia. Recoge huevo por la mañana y por la tarde.",
+  "tips": [
+   "Calcula un nido por cada 4 o 5 gallinas.",
+   "Cambia la cama cada semana.",
+   "No dejes que duerman dentro del nido.",
+   "Colócalo antes de que empiecen a poner."
+  ],
+  "images": [
+   "img/nido-ponedor-1.svg",
+   "img/nido-ponedor-2.svg",
+   "img/nido-ponedor-3.svg"
+  ]
+ },
+ {
+  "code": "AT-PS-02",
+  "slug": "nido-ponedor-individual",
+  "name": "Nido ponedor individual de plástico",
+  "category": "Postura",
+  "species": [
+   "Gallinas"
+  ],
+  "price_mxn": 189,
+  "unit": "pieza",
+  "lead_days": [
+   1,
+   3
+  ],
+  "badge": null,
+  "short": "Un nido lavable para gallinero pequeño.",
+  "description": "Nido individual ligero para quien tiene pocas gallinas.\n\nUn nido oscuro y cómodo invita a poner dentro y no en el piso. El huevo sale más limpio y se rompe menos.",
+  "features": [
+   "Para 4 a 5 gallinas",
+   "Fondo ventilado",
+   "Fácil de lavar",
+   "Barrenos para fijar",
+   "Apilable",
+   "Ligero"
+  ],
+  "specs": {
+   "Material": "Polipropileno",
+   "Capacidad": "1 gallina a la vez",
+   "Medidas": "32 × 38 × 34 cm"
+  },
+  "usage": "Instálalo en la zona más tranquila del gallinero, a poca altura, y pon una cama de paja o viruta limpia. Recoge huevo por la mañana y por la tarde.",
+  "tips": [
+   "Calcula un nido por cada 4 o 5 gallinas.",
+   "Cambia la cama cada semana.",
+   "No dejes que duerman dentro del nido.",
+   "Colócalo antes de que empiecen a poner."
+  ],
+  "images": [
+   "img/nido-individual-1.svg",
+   "img/nido-individual-2.svg",
+   "img/nido-individual-3.svg"
+  ]
+ },
+ {
+  "code": "AT-PS-03",
+  "slug": "criadora-lampara-campana",
+  "name": "Criadora: campana con portalámpara",
+  "category": "Postura",
+  "species": [
+   "Gallinas",
+   "Guajolotes"
+  ],
+  "price_mxn": 269,
+  "unit": "juego",
+  "lead_days": [
+   1,
+   3
+  ],
+  "badge": null,
+  "short": "Calor dirigido para pollitos y pavitos.",
+  "description": "Campana metálica con portalámpara de cerámica y cable, para el ruedo de crianza. El foco se elige según el clima.\n\nEl calor parejo es clave en las primeras semanas. La campana dirige el calor hacia abajo y protege el foco.",
+  "features": [
+   "Portalámpara de cerámica",
+   "Rejilla protectora",
+   "Cable de 2 m",
+   "Cadena para regular altura",
+   "Campana que concentra el calor",
+   "Interruptor en el cable"
+  ],
+  "specs": {
+   "Material": "Aluminio y cerámica",
+   "Capacidad": "50 a 80 pollitos",
+   "Medidas": "30 cm diámetro"
+  },
+  "usage": "Cuélgala con cadena, nunca del cable, sobre un ruedo con cama seca. Sube la lámpara si los pollitos se alejan y bájala si se amontonan debajo. Mantén lejos paja suelta y materiales que ardan.",
+  "tips": [
+   "Observa a los pollitos: ellos te dicen si hay calor de más o de menos.",
+   "Usa un contacto en buen estado.",
+   "Ten un foco de repuesto.",
+   "Evita corrientes de aire en el ruedo."
+  ],
+  "images": [
+   "img/criadora-1.svg",
+   "img/criadora-2.svg",
+   "img/criadora-3.svg"
+  ]
+ },
+ {
+  "code": "AT-PS-04",
+  "slug": "incubadora-48-huevos",
+  "name": "Incubadora automática de 48 huevos",
+  "category": "Postura",
+  "species": [
+   "Gallinas",
+   "Guajolotes"
+  ],
+  "price_mxn": 1890,
+  "unit": "pieza",
+  "lead_days": [
+   3,
+   5
+  ],
+  "badge": "Nuevo",
+  "short": "Volteo automático y control digital de temperatura.",
+  "description": "Incubadora de 48 huevos de gallina con pantalla digital.\n\nMantiene temperatura y humedad y voltea los huevos para que no tengas que estar al pendiente a cada hora. La ventanilla deja revisar sin abrir.",
+  "features": [
+   "48 huevos de gallina",
+   "Volteo automático",
+   "Control digital de temperatura",
+   "Depósito de agua externo",
+   "Ventana de observación",
+   "Alarma de temperatura",
+   "Ovoscopio integrado"
+  ],
+  "specs": {
+   "Material": "Plástico ABS",
+   "Capacidad": "48 huevos",
+   "Medidas": "55 × 35 × 25 cm"
+  },
+  "usage": "Enciéndela vacía unas horas antes, coloca huevos fértiles limpios con la punta hacia abajo, llena el depósito de agua y deja de voltear los últimos tres días.",
+  "tips": [
+   "Ponla lejos del sol y de corrientes de aire.",
+   "Abre lo menos posible.",
+   "Anota la fecha de inicio.",
+   "Desinfecta y seca antes de guardarla."
+  ],
+  "images": [
+   "img/incubadora-1.svg",
+   "img/incubadora-2.svg",
+   "img/incubadora-3.svg"
+  ]
+ },
+ {
+  "code": "AT-OR-01",
+  "slug": "cubeta-ordena-inox-12l",
+  "name": "Cubeta de ordeña inoxidable 12 L",
+  "category": "Ordeña",
+  "species": [
+   "Vacas Lecheras"
+  ],
+  "price_mxn": 649,
+  "unit": "pieza",
+  "lead_days": [
+   2,
+   4
+  ],
+  "badge": "Más pedido",
+  "short": "Acero inoxidable con asa firme.",
+  "description": "Cubeta de 12 litros para la ordeña diaria.\n\nEl acero inoxidable se lava bien y no guarda olores. Su boca amplia y asa firme hacen cómoda la ordeña a mano.",
+  "features": [
+   "Acero inoxidable",
+   "12 litros",
+   "Asa reforzada",
+   "Base que no se voltea fácil",
+   "Interior liso",
+   "Marcas de medida"
+  ],
+  "specs": {
+   "Material": "Acero inoxidable",
+   "Capacidad": "12 litros",
+   "Medidas": "30 cm diámetro × 28 cm"
+  },
+  "usage": "Lava y enjuaga antes de ordeñar, limpia las ubres, ordeña y tapa la cubeta para llevar la leche a colar cuanto antes.",
+  "tips": [
+   "Usa la cubeta solo para leche.",
+   "Enjuaga primero con agua fría y luego lava con caliente.",
+   "Sécala boca abajo.",
+   "No uses fibras que rayen el acero."
+  ],
+  "images": [
+   "img/cubeta-ordena-1.svg",
+   "img/cubeta-ordena-2.svg",
+   "img/cubeta-ordena-3.svg"
+  ]
+ },
+ {
+  "code": "AT-OR-02",
+  "slug": "colador-leche-inox",
+  "name": "Colador de leche con filtros",
+  "category": "Ordeña",
+  "species": [
+   "Vacas Lecheras",
+   "Borregos"
+  ],
+  "price_mxn": 329,
+  "unit": "juego",
+  "lead_days": [
+   1,
+   3
+  ],
+  "badge": null,
+  "short": "Embudo colador para bote, con 50 filtros.",
+  "description": "Colador tipo embudo que se asienta sobre el bote lechero.\n\nRetiene pelos, paja y basuritas antes de que la leche llegue al bote. Es un paso sencillo que mejora la calidad.",
+  "features": [
+   "Embudo amplio",
+   "Malla fina",
+   "Aro sujetafiltro",
+   "Incluye 50 filtros",
+   "Acero inoxidable",
+   "Boca para bote"
+  ],
+  "specs": {
+   "Material": "Acero inoxidable",
+   "Capacidad": "5 litros",
+   "Medidas": "28 cm diámetro"
+  },
+  "usage": "Coloca el filtro, asienta el colador sobre el bote y vacía la leche despacio. Colar no sustituye hervir o pasteurizar la leche antes de consumirla.",
+  "tips": [
+   "Cambia el filtro en cada ordeña.",
+   "Lava la malla por los dos lados.",
+   "Guárdalo cubierto.",
+   "Revisa que la malla no esté rota."
+  ],
+  "images": [
+   "img/colador-leche-1.svg",
+   "img/colador-leche-2.svg",
+   "img/colador-leche-3.svg"
+  ]
+ },
+ {
+  "code": "AT-OR-03",
+  "slug": "aplicador-sellador-pezones",
+  "name": "Aplicador para sellado de pezones",
+  "category": "Ordeña",
+  "species": [
+   "Vacas Lecheras"
+  ],
+  "price_mxn": 89,
+  "unit": "pieza",
+  "lead_days": [
+   1,
+   2
+  ],
+  "badge": null,
+  "short": "Frasco con vaso antiderrame.",
+  "description": "Aplicador manual para el cuidado de pezones al terminar la ordeña. Se vende vacío.\n\nEl vaso permite sumergir cada pezón después de ordeñar sin contaminar el frasco. El producto que se use lo recomienda tu médico veterinario.",
+  "features": [
+   "Vaso antirretorno",
+   "Se usa con una mano",
+   "Frasco de 300 ml",
+   "Rosca segura",
+   "Fácil de lavar",
+   "Se vende vacío"
+  ],
+  "specs": {
+   "Material": "Plástico flexible",
+   "Capacidad": "300 ml",
+   "Medidas": "22 cm de alto"
+  },
+  "usage": "Llena el frasco, aprieta para subir el líquido al vaso y sumerge cada pezón. Sigue la indicación de tu médico veterinario sobre el producto.",
+  "tips": [
+   "Desecha el sobrante del vaso.",
+   "Lava el aplicador a diario.",
+   "Deja a la vaca de pie un rato después de ordeñar.",
+   "Ante una ubre caliente o dura, llama al veterinario."
+  ],
+  "images": [
+   "img/sellador-ubres-1.svg",
+   "img/sellador-ubres-2.svg",
+   "img/sellador-ubres-3.svg"
+  ]
+ },
+ {
+  "code": "AT-MN-01",
+  "slug": "cabezal-bovino-ajustable",
+  "name": "Bozal cabezal ajustable para bovino",
+  "category": "Manejo",
+  "species": [
+   "Bovinos",
+   "Vacas Lecheras",
+   "Becerros"
+  ],
+  "price_mxn": 149,
+  "unit": "pieza",
+  "lead_days": [
+   1,
+   3
+  ],
+  "badge": null,
+  "short": "Cuerda suave para guiar y amarrar.",
+  "description": "Cabezal de cuerda ajustable para becerros grandes y vacas.\n\nBien ajustado permite guiar y sujetar sin lastimar. El anillo bajo la quijada es para amarrar o conducir.",
+  "features": [
+   "Cuerda gruesa suave",
+   "Talla ajustable",
+   "Argolla metálica",
+   "Incluye reata de 2 m",
+   "Lavable",
+   "No lastima si se ajusta bien"
+  ],
+  "specs": {
+   "Material": "Polipropileno trenzado",
+   "Capacidad": "Animales de 200 a 600 kg",
+   "Medidas": "Reata de 2 m"
+  },
+  "usage": "Pasa primero la parte de la nariz, luego por detrás de las orejas y ajusta dejando que quepan dos dedos. No lo dejes puesto sin vigilancia.",
+  "tips": [
+   "Elige la talla según la cabeza del animal.",
+   "Revisa que no marque la piel.",
+   "Lávalo y sécalo a la sombra.",
+   "Amarra siempre con nudo de fácil liberación."
+  ],
+  "images": [
+   "img/cabezal-1.svg",
+   "img/cabezal-2.svg",
+   "img/cabezal-3.svg"
+  ]
+ },
+ {
+  "code": "AT-MN-02",
+  "slug": "cencerro-mediano",
+  "name": "Cencerro mediano con collar",
+  "category": "Manejo",
+  "species": [
+   "Bovinos",
+   "Vacas Lecheras",
+   "Borregos"
+  ],
+  "price_mxn": 179,
+  "unit": "pieza",
+  "lead_days": [
+   1,
+   3
+  ],
+  "badge": null,
+  "short": "Sonido claro para ubicar el hato.",
+  "description": "Cencerro de lámina con collar ajustable.\n\nSu sonido ayuda a ubicar al animal guía del hato en el monte o cuando cae la tarde.",
+  "features": [
+   "Sonido claro",
+   "Collar ajustable",
+   "Hebilla metálica",
+   "Badajo firme",
+   "Acabado anticorrosión",
+   "Peso cómodo"
+  ],
+  "specs": {
+   "Material": "Lámina de acero y nylon",
+   "Capacidad": "Tamaño mediano",
+   "Medidas": "12 cm de alto"
+  },
+  "usage": "Colócalo en el animal que suele encabezar el grupo, con un collar ancho que permita meter la mano entre el collar y el cuello.",
+  "tips": [
+   "Revisa el collar cada semana.",
+   "Uno o dos por hato son suficientes.",
+   "Aprieta bien el badajo.",
+   "Quítalo si ves rozaduras."
+  ],
+  "images": [
+   "img/cencerro-1.svg",
+   "img/cencerro-2.svg",
+   "img/cencerro-3.svg"
+  ]
+ },
+ {
+  "code": "AT-MN-03",
+  "slug": "crayon-marcador-3pz",
+  "name": "Crayón marcador para ganado, 3 colores",
+  "category": "Manejo",
+  "species": [
+   "Borregos",
+   "Bovinos",
+   "Vacas Lecheras",
+   "Becerros"
+  ],
+  "price_mxn": 99,
+  "unit": "paquete",
+  "lead_days": [
+   1,
+   2
+  ],
+  "badge": "Más pedido",
+  "short": "Rojo, azul y verde para identificar grupos.",
+  "description": "Paquete de tres barras para marcar sobre pelo o lana.\n\nMarca sobre pelo o lana con color visible, útil para separar grupos o señalar quién ya fue revisado. Se va borrando solo.",
+  "features": [
+   "3 colores",
+   "Barra gruesa",
+   "Se aplica con una mano",
+   "Visible a distancia",
+   "Se desvanece con los días",
+   "Con tapa"
+  ],
+  "specs": {
+   "Material": "Cera y pigmento",
+   "Capacidad": "3 piezas",
+   "Medidas": "12 cm cada barra"
+  },
+  "usage": "Limpia de lodo la zona y frota con firmeza sobre el lomo o la grupa. Vuelve a marcar cuando se vea tenue.",
+  "tips": [
+   "Define un color para cada cosa y anótalo.",
+   "Guárdalos a la sombra para que no se ablanden.",
+   "No marques cerca de ojos ni heridas.",
+   "Ten uno en la bolsa el día de pesaje."
+  ],
+  "images": [
+   "img/crayon-marcador-1.svg",
+   "img/crayon-marcador-2.svg",
+   "img/crayon-marcador-3.svg"
+  ]
+ },
+ {
+  "code": "AT-MN-04",
+  "slug": "mamila-becerro-3l",
+  "name": "Mamila para becerro 3 L",
+  "category": "Manejo",
+  "species": [
+   "Becerros"
+  ],
+  "price_mxn": 139,
+  "unit": "pieza",
+  "lead_days": [
+   1,
+   3
+  ],
+  "badge": null,
+  "short": "Botella graduada con tetina y asa.",
+  "description": "Mamila de 3 litros para criar becerros con orden.\n\nPermite dar leche o sustituto de forma ordenada, con medidas visibles. La tetina favorece que el becerro succione con calma.",
+  "features": [
+   "3 litros",
+   "Medidas marcadas",
+   "Tetina de hule",
+   "Rosca ancha para lavar",
+   "Asa lateral",
+   "Tetina reemplazable"
+  ],
+  "specs": {
+   "Material": "Polietileno y hule",
+   "Capacidad": "3 litros",
+   "Medidas": "38 cm de alto"
+  },
+  "usage": "Lava, llena con la leche tibia y ofrécela con la tetina a la altura natural del becerro. Las cantidades y horarios los indica tu médico veterinario.",
+  "tips": [
+   "Lava inmediatamente después de cada toma.",
+   "Cambia la tetina cuando se agrande el orificio.",
+   "Una mamila por becerro si hay enfermos.",
+   "Sirve siempre a temperatura parecida."
+  ],
+  "images": [
+   "img/mamila-becerro-1.svg",
+   "img/mamila-becerro-2.svg",
+   "img/mamila-becerro-3.svg"
+  ]
+ }
+]

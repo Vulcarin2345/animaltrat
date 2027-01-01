@@ -1,0 +1,903 @@
+[
+ {
+  "id": 1,
+  "code": "AT-MK-01",
+  "title": "Becerro Suizo-cebú destetado",
+  "kind": "ganado",
+  "category": "Animales",
+  "species": "Becerros",
+  "price_mxn": 14800,
+  "negotiable": true,
+  "municipio": "Atlixco",
+  "approxKm": 27,
+  "postedHours": 3,
+  "condition": null,
+  "delivery": true,
+  "description": [
+   "Becerro entero, destetado y ya comiendo rastrojo con alimento. Es manso, se deja arrear sin problema.",
+   "Lo vendo porque necesito espacio en el corral. Puede venir a verlo y pesarlo en báscula antes de cerrar trato."
+  ],
+  "seller": {
+   "name": "Juan R.",
+   "municipio": "Atlixco",
+   "memberSince": 2022,
+   "verified": true,
+   "rating": 4.9,
+   "deals": 23,
+   "avatar": "/assets/img/avatars/juan-r.svg"
+  },
+  "images": [
+   "/assets/img/mk/becerro-1.svg",
+   "/assets/img/mk/becerro-2.svg",
+   "/assets/img/mk/becerro-3.svg"
+  ],
+  "scaleImage": "/assets/img/mk/becerro-4.svg",
+  "hasVideo": true,
+  "age": "8 meses",
+  "weight": "185 kg aprox.",
+  "breed": "Suizo Americano x Cebú",
+  "health": "Desparasitado en noviembre; bacterina triple aplicada.",
+  "arete": "Arete SINIIGA colocado; se entrega con su documentación"
+ },
+ {
+  "id": 2,
+  "code": "AT-MK-02",
+  "title": "Vaquilla Holstein de registro familiar",
+  "kind": "ganado",
+  "category": "Animales",
+  "species": "Vacas Lecheras",
+  "price_mxn": 28500,
+  "negotiable": true,
+  "municipio": "San Martín Texmelucan",
+  "approxKm": 34,
+  "postedHours": 20,
+  "condition": null,
+  "delivery": false,
+  "description": [
+   "Vaquilla hija de vaca que da buena leche en nuestro establo. Aún no está cargada.",
+   "Criada a corral con alfalfa y silo. Se puede ver a la mamá el día de la visita."
+  ],
+  "seller": {
+   "name": "Teresa L.",
+   "municipio": "San Martín Texmelucan",
+   "memberSince": 2021,
+   "verified": true,
+   "rating": 4.9,
+   "deals": 29,
+   "avatar": "/assets/img/avatars/teresa-l.svg"
+  },
+  "images": [
+   "/assets/img/mk/vaquilla-1.svg",
+   "/assets/img/mk/vaquilla-2.svg",
+   "/assets/img/mk/vaquilla-3.svg"
+  ],
+  "scaleImage": "/assets/img/mk/vaquilla-4.svg",
+  "hasVideo": true,
+  "age": "15 meses",
+  "weight": "340 kg aprox.",
+  "breed": "Holstein",
+  "health": "Vacunas al corriente; prueba de TB y brucela del año.",
+  "arete": "Arete SINIIGA colocado; se entrega con su documentación"
+ },
+ {
+  "id": 3,
+  "code": "AT-MK-03",
+  "title": "Vaca Suiza en producción, segundo parto",
+  "kind": "ganado",
+  "category": "Animales",
+  "species": "Vacas Lecheras",
+  "price_mxn": 36000,
+  "negotiable": true,
+  "municipio": "Huejotzingo",
+  "approxKm": 24,
+  "postedHours": 52,
+  "condition": null,
+  "delivery": false,
+  "description": [
+   "Está dando alrededor de 16 litros al día en dos ordeñas, con su ración actual.",
+   "Acostumbrada a ordeña manual y mecánica. Venga a la ordeña de la mañana para que la vea trabajar."
+  ],
+  "seller": {
+   "name": "Don Chema P.",
+   "municipio": "Huejotzingo",
+   "memberSince": 2022,
+   "verified": true,
+   "rating": 4.9,
+   "deals": 41,
+   "avatar": "/assets/img/avatars/don-chema-p.svg"
+  },
+  "images": [
+   "/assets/img/mk/vaca-1.svg",
+   "/assets/img/mk/vaca-2.svg",
+   "/assets/img/mk/vaca-3.svg"
+  ],
+  "scaleImage": "/assets/img/mk/vaca-4.svg",
+  "hasVideo": true,
+  "age": "4 años",
+  "weight": "520 kg aprox.",
+  "breed": "Suizo Americano",
+  "health": "Vacunada y desparasitada; ubre sana, sin mastitis reciente.",
+  "arete": "Arete SINIIGA colocado; se entrega con su documentación"
+ },
+ {
+  "id": 4,
+  "code": "AT-MK-04",
+  "title": "Toretes de engorda, par parejo",
+  "kind": "ganado",
+  "category": "Animales",
+  "species": "Bovinos",
+  "price_mxn": 39800,
+  "negotiable": false,
+  "municipio": "Tecamachalco",
+  "approxKm": 61,
+  "postedHours": 30,
+  "condition": null,
+  "delivery": false,
+  "description": [
+   "El precio es por los dos animales. Vienen parejos y ya adaptados a dieta de corral.",
+   "No los separo. Se cargan en mi corral; hay embarcadero."
+  ],
+  "seller": {
+   "name": "Rogelio M.",
+   "municipio": "Tecamachalco",
+   "memberSince": 2021,
+   "verified": true,
+   "rating": 4.7,
+   "deals": 34,
+   "avatar": "/assets/img/avatars/rogelio-m.svg"
+  },
+  "images": [
+   "/assets/img/mk/toro-1.svg",
+   "/assets/img/mk/toro-2.svg",
+   "/assets/img/mk/toro-3.svg"
+  ],
+  "scaleImage": "/assets/img/mk/toro-4.svg",
+  "hasVideo": true,
+  "age": "14 meses",
+  "weight": "330 kg cada uno",
+  "breed": "Cebú x Charolais",
+  "health": "Desparasitados e implantados; bacterina aplicada.",
+  "arete": "Arete SINIIGA colocado; se entrega con su documentación"
+ },
+ {
+  "id": 5,
+  "code": "AT-MK-05",
+  "title": "Lote de 6 borregos Pelibuey",
+  "kind": "ganado",
+  "category": "Animales",
+  "species": "Borregos",
+  "price_mxn": 15600,
+  "negotiable": true,
+  "municipio": "Tepeaca",
+  "approxKm": 38,
+  "postedHours": 8,
+  "condition": null,
+  "delivery": false,
+  "description": [
+   "Cinco machos y una hembra, criados juntos. Buenos para engorda o para barbacoa.",
+   "Precio por el lote completo. Si quiere menos piezas, platicamos."
+  ],
+  "seller": {
+   "name": "María G.",
+   "municipio": "Tepeaca",
+   "memberSince": 2023,
+   "verified": true,
+   "rating": 4.8,
+   "deals": 11,
+   "avatar": "/assets/img/avatars/maria-g.svg"
+  },
+  "images": [
+   "/assets/img/mk/pelibuey-1.svg",
+   "/assets/img/mk/pelibuey-2.svg",
+   "/assets/img/mk/pelibuey-3.svg"
+  ],
+  "scaleImage": "/assets/img/mk/pelibuey-4.svg",
+  "hasVideo": true,
+  "age": "6 meses",
+  "weight": "32 kg cada uno",
+  "breed": "Pelibuey",
+  "health": "Desparasitados hace un mes; sin problemas de pezuñas."
+ },
+ {
+  "id": 6,
+  "code": "AT-MK-06",
+  "title": "Semental Dorper con buena conformación",
+  "kind": "ganado",
+  "category": "Animales",
+  "species": "Borregos",
+  "price_mxn": 9500,
+  "negotiable": true,
+  "municipio": "Izúcar de Matamoros",
+  "approxKm": 68,
+  "postedHours": 70,
+  "condition": null,
+  "delivery": true,
+  "description": [
+   "Semental probado, con crías en mi rebaño que se pueden ver.",
+   "Lo cambio para no cruzar con sus hijas. Es tranquilo para manejarlo."
+  ],
+  "seller": {
+   "name": "Rosa V.",
+   "municipio": "Izúcar de Matamoros",
+   "memberSince": 2022,
+   "verified": true,
+   "rating": 4.8,
+   "deals": 17,
+   "avatar": "/assets/img/avatars/rosa-v.svg"
+  },
+  "images": [
+   "/assets/img/mk/dorper-1.svg",
+   "/assets/img/mk/dorper-2.svg",
+   "/assets/img/mk/dorper-3.svg"
+  ],
+  "scaleImage": "/assets/img/mk/dorper-4.svg",
+  "hasVideo": true,
+  "age": "18 meses",
+  "weight": "78 kg aprox.",
+  "breed": "Dorper",
+  "health": "Vacunado contra clostridios; desparasitado en diciembre."
+ },
+ {
+  "id": 7,
+  "code": "AT-MK-07",
+  "title": "Borregas Pelibuey paridas con cría",
+  "kind": "ganado",
+  "category": "Animales",
+  "species": "Borregos",
+  "price_mxn": 4200,
+  "negotiable": false,
+  "municipio": "Acatzingo",
+  "approxKm": 49,
+  "postedHours": 96,
+  "condition": null,
+  "delivery": false,
+  "description": [
+   "Precio por borrega con su cría. Tengo tres disponibles.",
+   "Buenas madres, sacan adelante al cordero sin biberón."
+  ],
+  "seller": {
+   "name": "Efraín T.",
+   "municipio": "Acatzingo",
+   "memberSince": 2023,
+   "verified": false,
+   "rating": 4.3,
+   "deals": 5,
+   "avatar": "/assets/img/avatars/efrain-t.svg"
+  },
+  "images": [
+   "/assets/img/mk/pelibuey-1.svg",
+   "/assets/img/mk/pelibuey-2.svg",
+   "/assets/img/mk/pelibuey-3.svg"
+  ],
+  "scaleImage": "/assets/img/mk/pelibuey-4.svg",
+  "hasVideo": true,
+  "age": "2 años",
+  "weight": "45 kg aprox.",
+  "breed": "Pelibuey criolla",
+  "health": "Desparasitadas; crías de 3 semanas sanas."
+ },
+ {
+  "id": 8,
+  "code": "AT-MK-08",
+  "title": "Gallinas ponedoras Rhode Island (10 piezas)",
+  "kind": "ganado",
+  "category": "Animales",
+  "species": "Gallinas",
+  "price_mxn": 1900,
+  "negotiable": false,
+  "municipio": "San Pedro Cholula",
+  "approxKm": 11,
+  "postedHours": 5,
+  "condition": null,
+  "delivery": true,
+  "description": [
+   "Ya empezaron a poner. Son de patio, comen alimento de postura y maíz quebrado.",
+   "Lleve sus jaulas o huacales. Precio por las diez."
+  ],
+  "seller": {
+   "name": "Lupita H.",
+   "municipio": "San Pedro Cholula",
+   "memberSince": 2024,
+   "verified": true,
+   "rating": 5.0,
+   "deals": 8,
+   "avatar": "/assets/img/avatars/lupita-h.svg"
+  },
+  "images": [
+   "/assets/img/mk/gallina-1.svg",
+   "/assets/img/mk/gallina-2.svg",
+   "/assets/img/mk/gallina-3.svg"
+  ],
+  "scaleImage": "/assets/img/mk/gallina-4.svg",
+  "hasVideo": true,
+  "age": "22 semanas",
+  "weight": "1.8 kg cada una",
+  "breed": "Rhode Island Red",
+  "health": "Vacunadas contra Newcastle; sin tratamientos en curso."
+ },
+ {
+  "id": 9,
+  "code": "AT-MK-09",
+  "title": "Gallinas de rancho ya poniendo",
+  "kind": "ganado",
+  "category": "Animales",
+  "species": "Gallinas",
+  "price_mxn": 160,
+  "negotiable": false,
+  "municipio": "Amozoc",
+  "approxKm": 16,
+  "postedHours": 44,
+  "condition": null,
+  "delivery": false,
+  "description": [
+   "Precio por cada una. Hay como quince, usted escoge.",
+   "Se entregan por la tarde, cuando ya se recogieron al gallinero."
+  ],
+  "seller": {
+   "name": "Hilario C.",
+   "municipio": "Amozoc",
+   "memberSince": 2025,
+   "verified": false,
+   "rating": 4.5,
+   "deals": 2,
+   "avatar": "/assets/img/avatars/hilario-c.svg"
+  },
+  "images": [
+   "/assets/img/mk/gallina-1.svg",
+   "/assets/img/mk/gallina-2.svg",
+   "/assets/img/mk/gallina-3.svg"
+  ],
+  "scaleImage": "/assets/img/mk/gallina-4.svg",
+  "hasVideo": true,
+  "age": "7 meses",
+  "weight": "2 kg aprox.",
+  "breed": "Criolla",
+  "health": "Sanas y activas, sin vacunas registradas."
+ },
+ {
+  "id": 10,
+  "code": "AT-MK-10",
+  "title": "Guajolotes criollos para pie de cría",
+  "kind": "ganado",
+  "category": "Animales",
+  "species": "Guajolotes",
+  "price_mxn": 950,
+  "negotiable": true,
+  "municipio": "Huejotzingo",
+  "approxKm": 23,
+  "postedHours": 27,
+  "condition": null,
+  "delivery": false,
+  "description": [
+   "Tengo machos y hembras. Precio por pieza.",
+   "Criados en libertad con maíz y hierba. Muy buenos para reproducción o para el mole de la fiesta."
+  ],
+  "seller": {
+   "name": "Don Chema P.",
+   "municipio": "Huejotzingo",
+   "memberSince": 2022,
+   "verified": true,
+   "rating": 4.9,
+   "deals": 41,
+   "avatar": "/assets/img/avatars/don-chema-p.svg"
+  },
+  "images": [
+   "/assets/img/mk/guajolote-1.svg",
+   "/assets/img/mk/guajolote-2.svg",
+   "/assets/img/mk/guajolote-3.svg"
+  ],
+  "scaleImage": "/assets/img/mk/guajolote-4.svg",
+  "hasVideo": true,
+  "age": "9 meses",
+  "weight": "6 a 8 kg",
+  "breed": "Criollo poblano",
+  "health": "Desparasitados; vacunados contra viruela aviar."
+ },
+ {
+  "id": 11,
+  "code": "AT-MK-11",
+  "title": "Cabra lechera Alpina con cabrito",
+  "kind": "ganado",
+  "category": "Animales",
+  "species": "Cabras",
+  "price_mxn": 5800,
+  "negotiable": true,
+  "municipio": "Tehuacán",
+  "approxKm": 118,
+  "postedHours": 60,
+  "condition": null,
+  "delivery": true,
+  "description": [
+   "Da cerca de litro y medio diario además de amamantar a su cría.",
+   "Mansa, acostumbrada a que la ordeñen niños y adultos."
+  ],
+  "seller": {
+   "name": "Gerardo F.",
+   "municipio": "Tehuacán",
+   "memberSince": 2023,
+   "verified": true,
+   "rating": 4.6,
+   "deals": 13,
+   "avatar": "/assets/img/avatars/gerardo-f.svg"
+  },
+  "images": [
+   "/assets/img/mk/cabra-1.svg",
+   "/assets/img/mk/cabra-2.svg",
+   "/assets/img/mk/cabra-3.svg"
+  ],
+  "scaleImage": "/assets/img/mk/cabra-4.svg",
+  "hasVideo": true,
+  "age": "3 años",
+  "weight": "48 kg aprox.",
+  "breed": "Alpina cruzada",
+  "health": "Desparasitada; prueba de brucela negativa."
+ },
+ {
+  "id": 12,
+  "code": "AT-MK-12",
+  "title": "Chivas criollas de agostadero",
+  "kind": "ganado",
+  "category": "Animales",
+  "species": "Cabras",
+  "price_mxn": 2300,
+  "negotiable": true,
+  "municipio": "Tehuacán",
+  "approxKm": 121,
+  "postedHours": 140,
+  "condition": null,
+  "delivery": false,
+  "description": [
+   "Precio por cabeza. Andan en cerro, muy rústicas.",
+   "Vendo varias porque se me junta el trabajo. Se apartan con anticipo."
+  ],
+  "seller": {
+   "name": "Gerardo F.",
+   "municipio": "Tehuacán",
+   "memberSince": 2023,
+   "verified": true,
+   "rating": 4.6,
+   "deals": 13,
+   "avatar": "/assets/img/avatars/gerardo-f.svg"
+  },
+  "images": [
+   "/assets/img/mk/cabra-1.svg",
+   "/assets/img/mk/cabra-2.svg",
+   "/assets/img/mk/cabra-3.svg"
+  ],
+  "scaleImage": "/assets/img/mk/cabra-4.svg",
+  "hasVideo": true,
+  "age": "1 a 2 años",
+  "weight": "35 kg aprox.",
+  "breed": "Criolla",
+  "health": "Desparasitadas hace dos meses."
+ },
+ {
+  "id": 13,
+  "code": "AT-MK-13",
+  "title": "Caballo cuarto de milla, manso para trabajo",
+  "kind": "ganado",
+  "category": "Animales",
+  "species": "Caballos",
+  "price_mxn": 32000,
+  "negotiable": true,
+  "municipio": "San Andrés Cholula",
+  "approxKm": 13,
+  "postedHours": 33,
+  "condition": null,
+  "delivery": false,
+  "description": [
+   "Caballo de trabajo, jala arado ligero y se monta sin problema.",
+   "Castrado, noble con la gente. Se vende con cabezada; la silla se trata aparte."
+  ],
+  "seller": {
+   "name": "Maribel S.",
+   "municipio": "San Andrés Cholula",
+   "memberSince": 2024,
+   "verified": false,
+   "rating": 4.4,
+   "deals": 3,
+   "avatar": "/assets/img/avatars/maribel-s.svg"
+  },
+  "images": [
+   "/assets/img/mk/caballo-1.svg",
+   "/assets/img/mk/caballo-2.svg",
+   "/assets/img/mk/caballo-3.svg"
+  ],
+  "scaleImage": "/assets/img/mk/caballo-4.svg",
+  "hasVideo": true,
+  "age": "7 años",
+  "weight": "450 kg aprox.",
+  "breed": "Cuarto de milla criollo",
+  "health": "Herrado reciente; vacunado contra encefalitis y tétanos."
+ },
+ {
+  "id": 14,
+  "code": "AT-MK-14",
+  "title": "Becerra cruzada lista para crecer",
+  "kind": "ganado",
+  "category": "Animales",
+  "species": "Becerros",
+  "price_mxn": 11200,
+  "negotiable": true,
+  "municipio": "Acatzingo",
+  "approxKm": 47,
+  "postedHours": 120,
+  "condition": null,
+  "delivery": false,
+  "description": [
+   "Becerra sana, ya destetada, buena para reemplazo.",
+   "Se puede apartar con anticipo y recoger la siguiente semana."
+  ],
+  "seller": {
+   "name": "Efraín T.",
+   "municipio": "Acatzingo",
+   "memberSince": 2023,
+   "verified": false,
+   "rating": 4.3,
+   "deals": 5,
+   "avatar": "/assets/img/avatars/efrain-t.svg"
+  },
+  "images": [
+   "/assets/img/mk/becerro-1.svg",
+   "/assets/img/mk/becerro-2.svg",
+   "/assets/img/mk/becerro-3.svg"
+  ],
+  "scaleImage": "/assets/img/mk/becerro-4.svg",
+  "hasVideo": true,
+  "age": "6 meses",
+  "weight": "140 kg aprox.",
+  "breed": "Holstein x Suizo",
+  "health": "Bacterina aplicada y desparasitada.",
+  "arete": "Arete SINIIGA colocado; se entrega con su documentación"
+ },
+ {
+  "id": 15,
+  "code": "AT-MK-15",
+  "title": "Báscula ganadera de jaula 1,500 kg",
+  "kind": "equipo",
+  "category": "Básculas",
+  "species": "Bovinos",
+  "price_mxn": 18500,
+  "negotiable": true,
+  "municipio": "Atlixco",
+  "approxKm": 29,
+  "postedHours": 18,
+  "condition": "Usado",
+  "delivery": false,
+  "description": [
+   "Plataforma con jaula e indicador digital. Pesa bien, la uso para vender mis toretes.",
+   "Tiene óxido superficial en la base, nada estructural. Se puede probar con pesas antes de llevarla."
+  ],
+  "seller": {
+   "name": "Aurelio N.",
+   "municipio": "Atlixco",
+   "memberSince": 2021,
+   "verified": true,
+   "rating": 4.8,
+   "deals": 52,
+   "avatar": "/assets/img/avatars/aurelio-n.svg"
+  },
+  "images": [
+   "/assets/img/mk/bascula-1.svg",
+   "/assets/img/mk/bascula-2.svg",
+   "/assets/img/mk/bascula-3.svg"
+  ],
+  "scaleImage": "/assets/img/mk/bascula-4.svg",
+  "hasVideo": false
+ },
+ {
+  "id": 16,
+  "code": "AT-MK-16",
+  "title": "Remolque ganadero 2 ejes para 6 cabezas",
+  "kind": "equipo",
+  "category": "Transporte",
+  "species": "Bovinos",
+  "price_mxn": 68000,
+  "negotiable": true,
+  "municipio": "Tecamachalco",
+  "approxKm": 64,
+  "postedHours": 75,
+  "condition": "Usado",
+  "delivery": false,
+  "description": [
+   "Redilas altas, piso de lámina antiderrapante y llantas a media vida.",
+   "Papeles del remolque en regla. Puede venir con su camioneta a engancharlo."
+  ],
+  "seller": {
+   "name": "Rogelio M.",
+   "municipio": "Tecamachalco",
+   "memberSince": 2021,
+   "verified": true,
+   "rating": 4.7,
+   "deals": 34,
+   "avatar": "/assets/img/avatars/rogelio-m.svg"
+  },
+  "images": [
+   "/assets/img/mk/remolque-1.svg",
+   "/assets/img/mk/remolque-2.svg",
+   "/assets/img/mk/remolque-3.svg"
+  ],
+  "scaleImage": "/assets/img/mk/remolque-4.svg",
+  "hasVideo": false
+ },
+ {
+  "id": 17,
+  "code": "AT-MK-17",
+  "title": "Ordeñadora portátil de una cubeta",
+  "kind": "equipo",
+  "category": "Maquinaria",
+  "species": "Vacas Lecheras",
+  "price_mxn": 14900,
+  "negotiable": true,
+  "municipio": "San Martín Texmelucan",
+  "approxKm": 33,
+  "postedHours": 6,
+  "condition": "Usado",
+  "delivery": true,
+  "description": [
+   "Motor eléctrico, cubeta de acero y pezoneras cambiadas hace poco.",
+   "La usé con cuatro vacas. La vendo porque puse línea fija."
+  ],
+  "seller": {
+   "name": "Teresa L.",
+   "municipio": "San Martín Texmelucan",
+   "memberSince": 2021,
+   "verified": true,
+   "rating": 4.9,
+   "deals": 29,
+   "avatar": "/assets/img/avatars/teresa-l.svg"
+  },
+  "images": [
+   "/assets/img/mk/ordenadora-1.svg",
+   "/assets/img/mk/ordenadora-2.svg",
+   "/assets/img/mk/ordenadora-3.svg"
+  ],
+  "scaleImage": "/assets/img/mk/ordenadora-4.svg",
+  "hasVideo": false
+ },
+ {
+  "id": 18,
+  "code": "AT-MK-18",
+  "title": "Molino de martillos con motor de 7.5 HP",
+  "kind": "equipo",
+  "category": "Maquinaria",
+  "species": "Bovinos",
+  "price_mxn": 16800,
+  "negotiable": true,
+  "municipio": "Tepeaca",
+  "approxKm": 41,
+  "postedHours": 100,
+  "condition": "Usado",
+  "delivery": false,
+  "description": [
+   "Muele mazorca, rastrojo y grano. Incluye dos cribas.",
+   "Motor monofásico. Se entrega funcionando; traiga gente para cargarlo."
+  ],
+  "seller": {
+   "name": "María G.",
+   "municipio": "Tepeaca",
+   "memberSince": 2023,
+   "verified": true,
+   "rating": 4.8,
+   "deals": 11,
+   "avatar": "/assets/img/avatars/maria-g.svg"
+  },
+  "images": [
+   "/assets/img/mk/molino-1.svg",
+   "/assets/img/mk/molino-2.svg",
+   "/assets/img/mk/molino-3.svg"
+  ],
+  "scaleImage": "/assets/img/mk/molino-4.svg",
+  "hasVideo": false
+ },
+ {
+  "id": 19,
+  "code": "AT-MK-19",
+  "title": "Bebedero tipo pila con flotador, 400 litros",
+  "kind": "equipo",
+  "category": "Bebederos",
+  "species": "Bovinos",
+  "price_mxn": 2400,
+  "negotiable": false,
+  "municipio": "Amozoc",
+  "approxKm": 15,
+  "postedHours": 15,
+  "condition": "Nuevo",
+  "delivery": true,
+  "description": [
+   "Pila de lámina galvanizada con flotador para que no se tire el agua.",
+   "Sobró de una obra, sin uso. Aguanta ganado mayor si se fija bien."
+  ],
+  "seller": {
+   "name": "Hilario C.",
+   "municipio": "Amozoc",
+   "memberSince": 2025,
+   "verified": false,
+   "rating": 4.5,
+   "deals": 2,
+   "avatar": "/assets/img/avatars/hilario-c.svg"
+  },
+  "images": [
+   "/assets/img/mk/bebedero-1.svg",
+   "/assets/img/mk/bebedero-2.svg",
+   "/assets/img/mk/bebedero-3.svg"
+  ],
+  "scaleImage": "/assets/img/mk/bebedero-4.svg",
+  "hasVideo": false
+ },
+ {
+  "id": 20,
+  "code": "AT-MK-20",
+  "title": "Comederos tolva para aves (lote de 8)",
+  "kind": "equipo",
+  "category": "Comederos",
+  "species": "Gallinas",
+  "price_mxn": 1200,
+  "negotiable": false,
+  "municipio": "San Pedro Cholula",
+  "approxKm": 10,
+  "postedHours": 50,
+  "condition": "Usado",
+  "delivery": true,
+  "description": [
+   "Tolvas de 10 kg con plato. Lavadas y desinfectadas.",
+   "Precio por las ocho. Dos tienen el asa reparada con alambre."
+  ],
+  "seller": {
+   "name": "Lupita H.",
+   "municipio": "San Pedro Cholula",
+   "memberSince": 2024,
+   "verified": true,
+   "rating": 5.0,
+   "deals": 8,
+   "avatar": "/assets/img/avatars/lupita-h.svg"
+  },
+  "images": [
+   "/assets/img/mk/comedero-1.svg",
+   "/assets/img/mk/comedero-2.svg",
+   "/assets/img/mk/comedero-3.svg"
+  ],
+  "scaleImage": "/assets/img/mk/comedero-4.svg",
+  "hasVideo": false
+ },
+ {
+  "id": 21,
+  "code": "AT-MK-21",
+  "title": "Cerco eléctrico: energizador y 500 m de hilo",
+  "kind": "equipo",
+  "category": "Cercos",
+  "species": "Vacas Lecheras",
+  "price_mxn": 3600,
+  "negotiable": true,
+  "municipio": "Huejotzingo",
+  "approxKm": 22,
+  "postedHours": 130,
+  "condition": "Usado",
+  "delivery": true,
+  "description": [
+   "Energizador de corriente, hilo, aisladores y manijas para puerta.",
+   "Lo quité porque ya hice barda. Funciona; se prueba aquí mismo."
+  ],
+  "seller": {
+   "name": "Don Chema P.",
+   "municipio": "Huejotzingo",
+   "memberSince": 2022,
+   "verified": true,
+   "rating": 4.9,
+   "deals": 41,
+   "avatar": "/assets/img/avatars/don-chema-p.svg"
+  },
+  "images": [
+   "/assets/img/mk/cerco-1.svg",
+   "/assets/img/mk/cerco-2.svg",
+   "/assets/img/mk/cerco-3.svg"
+  ],
+  "scaleImage": "/assets/img/mk/cerco-4.svg",
+  "hasVideo": false
+ },
+ {
+  "id": 22,
+  "code": "AT-MK-22",
+  "title": "Jaulas para gallinas ponedoras, 3 módulos",
+  "kind": "equipo",
+  "category": "Jaulas",
+  "species": "Gallinas",
+  "price_mxn": 2100,
+  "negotiable": true,
+  "municipio": "San Andrés Cholula",
+  "approxKm": 14,
+  "postedHours": 88,
+  "condition": "Usado",
+  "delivery": false,
+  "description": [
+   "Módulos de alambre galvanizado con charola y canal para huevo.",
+   "Caben 12 gallinas en total. Faltan dos chupones del bebedero."
+  ],
+  "seller": {
+   "name": "Maribel S.",
+   "municipio": "San Andrés Cholula",
+   "memberSince": 2024,
+   "verified": false,
+   "rating": 4.4,
+   "deals": 3,
+   "avatar": "/assets/img/avatars/maribel-s.svg"
+  },
+  "images": [
+   "/assets/img/mk/jaula-1.svg",
+   "/assets/img/mk/jaula-2.svg",
+   "/assets/img/mk/jaula-3.svg"
+  ],
+  "scaleImage": "/assets/img/mk/jaula-4.svg",
+  "hasVideo": false
+ },
+ {
+  "id": 23,
+  "code": "AT-MK-23",
+  "title": "Báscula colgante de 300 kg para corderos",
+  "kind": "equipo",
+  "category": "Básculas",
+  "species": "Borregos",
+  "price_mxn": 1450,
+  "negotiable": false,
+  "municipio": "Izúcar de Matamoros",
+  "approxKm": 70,
+  "postedHours": 200,
+  "condition": "Nuevo",
+  "delivery": true,
+  "description": [
+   "Báscula digital de gancho con pilas incluidas.",
+   "La compré doble. Viene en su caja."
+  ],
+  "seller": {
+   "name": "Rosa V.",
+   "municipio": "Izúcar de Matamoros",
+   "memberSince": 2022,
+   "verified": true,
+   "rating": 4.8,
+   "deals": 17,
+   "avatar": "/assets/img/avatars/rosa-v.svg"
+  },
+  "images": [
+   "/assets/img/mk/bascula-1.svg",
+   "/assets/img/mk/bascula-2.svg",
+   "/assets/img/mk/bascula-3.svg"
+  ],
+  "scaleImage": "/assets/img/mk/bascula-4.svg",
+  "hasVideo": false
+ },
+ {
+  "id": 24,
+  "code": "AT-MK-24",
+  "title": "Comedero de canal para borregos, 3 metros",
+  "kind": "equipo",
+  "category": "Comederos",
+  "species": "Borregos",
+  "price_mxn": 850,
+  "negotiable": true,
+  "municipio": "Tecamachalco",
+  "approxKm": 58,
+  "postedHours": 36,
+  "condition": "Usado",
+  "delivery": false,
+  "description": [
+   "Canal de lámina gruesa con patas; comen unos diez borregos.",
+   "Tengo cuatro iguales. Precio por pieza."
+  ],
+  "seller": {
+   "name": "Rogelio M.",
+   "municipio": "Tecamachalco",
+   "memberSince": 2021,
+   "verified": true,
+   "rating": 4.7,
+   "deals": 34,
+   "avatar": "/assets/img/avatars/rogelio-m.svg"
+  },
+  "images": [
+   "/assets/img/mk/comedero-1.svg",
+   "/assets/img/mk/comedero-2.svg",
+   "/assets/img/mk/comedero-3.svg"
+  ],
+  "scaleImage": "/assets/img/mk/comedero-4.svg",
+  "hasVideo": false
+ }
+]

@@ -73,13 +73,13 @@
     return img;
   }
 
-  // Reduce la selfie a 320 px (y de paso quita metadatos como el GPS).
-  function shrinkSelfie(file) {
+  // Reduce la imagen (selfie a 320 px) y de paso quita metadatos como el GPS.
+  function shrinkImage(file, max = 320) {
     return new Promise((resolve, reject) => {
       const url = URL.createObjectURL(file);
       const img = new Image();
       img.onload = () => {
-        const scale = Math.min(1, 320 / Math.max(img.naturalWidth, img.naturalHeight));
+        const scale = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
         const canvas = document.createElement('canvas');
         canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
         canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
@@ -103,7 +103,7 @@
   async function saveSelfie(file, statusEl) {
     if (!file) return;
     try {
-      seller.selfie = await shrinkSelfie(file);
+      seller.selfie = await shrinkImage(file);
     } catch {
       setStatusLine(statusEl, 'No pudimos abrir esa foto. Prueba con otra, por favor.', 'alert');
       return;
@@ -161,6 +161,7 @@
   function updateType() {
     const livestock = currentType() === 'ganado';
     $('pubVideoBlock').hidden = !livestock;
+    $('pubConditionField').hidden = livestock;
     const card = $('pubSellerCard');
     card.hidden = !(seller.status === 'suspendido' || (livestock && !canSellLivestock()));
     $('pubSellerText').textContent = statusText();
@@ -353,13 +354,63 @@
     if (e.target === videoInput) handleVideo();
     else updateType();
   });
-  form.addEventListener('submit', (e) => {
+  // Arma el anuncio de demostración que se muestra en la cuadrícula (solo en este equipo).
+  async function buildListing() {
+    const livestock = currentType() === 'ganado';
+    const value = category.selectedOptions[0].textContent.trim();
+    const zone = $('pubZone').value.trim();
+    const images = [];
+    for (const input of photoInputs) {
+      const file = input.files?.[0];
+      if (file) images.push(await shrinkImage(file, 640));
+    }
+    const name = 'Tú';
+    return {
+      title: $('pubTitle').value.trim(),
+      kind: livestock ? 'ganado' : 'equipo',
+      category: livestock ? 'Animales' : value,
+      species: livestock ? value : '',
+      price_mxn: Number($('pubPrice').value),
+      negotiable: true,
+      municipio: zone,
+      condition: livestock ? null : $('pubCondition').value,
+      delivery: $('pubDelivery').checked,
+      description: [$('pubDesc').value.trim() || 'Sin descripción todavía.'],
+      images,
+      scaleImage: '',
+      hasVideo: livestock,
+      seller: {
+        name,
+        municipio: zone,
+        memberSince: read('at_seller_since') || String(new Date().getFullYear()),
+        verified: seller.status === 'verificado',
+        rating: 0,
+        deals: 0,
+        avatar: seller.selfie || '/assets/img/avatars/tu.svg'
+      }
+    };
+  }
+
+  let publishing = false;
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (missingItems().length) return;
+    if (publishing || missingItems().length) return;
+    publishing = true;
+    submit.disabled = true;
+    let result;
+    try {
+      result = window.AnimalTratMarket.publish(await buildListing());
+    } catch {
+      publishing = false;
+      updatePublishState();
+      setStatusLine($('publishStatus'), 'No pudimos abrir una de tus fotos. Prueba con otra, por favor.', 'alert');
+      return;
+    }
+    publishing = false;
     clearMedia();
     form.reset();
     updateType();
-    setStatusLine($('publishStatus'), '¡Gracias! Tu anuncio quedaría en revisión antes de publicarse. (Demostración: todavía no se envía nada.)', 'ok');
+    setStatusLine($('publishStatus'), `¡Listo! Tu anuncio ${result.code} ya aparece en la lista${result.stored ? '' : ' (no cupo en la memoria: se borrará al salir)'}. Es una demostración: solo tú lo ves.`, 'ok');
   });
 
   pickWith('pubVideoBtn', 'pubVideoInput');

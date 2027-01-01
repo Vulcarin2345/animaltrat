@@ -1,0 +1,815 @@
+[
+ {
+  "name": "Gallinas",
+  "slug": "gallinas",
+  "symbol": "/assets/img/mk/gallina-1.svg",
+  "intro": "Postura, crianza de pollitas, gallineros de traspatio y todo lo que pasa en el corral de las aves.",
+  "guide": [
+   {
+    "title": "Alimentación",
+    "items": [
+     "Alimento según la etapa: iniciación, crecimiento y postura.",
+     "En postura necesitan calcio: concha molida o alimento de postura.",
+     "Sobras de verdura sí, pero sin comida salada, descompuesta ni con moho."
+    ]
+   },
+   {
+    "title": "Agua",
+    "items": [
+     "Agua limpia y fresca todo el día; sin agua dejan de poner.",
+     "Lave los bebederos a diario y póngalos a la sombra."
+    ]
+   },
+   {
+    "title": "Instalaciones",
+    "items": [
+     "Gallinero seco, ventilado y sin corrientes directas de aire.",
+     "Perchas para dormir y un nidal por cada 4 o 5 gallinas.",
+     "Malla y piso firme contra perros, tlacuaches y coyotes."
+    ]
+   },
+   {
+    "title": "Calendario sanitario general",
+    "items": [
+     "Pregunte a su veterinario por la vacunación contra Newcastle y viruela aviar en su zona.",
+     "Revise piojillo y ácaros cada mes.",
+     "Aves nuevas: sepárelas al menos dos semanas antes de juntarlas.",
+     "Muertes repentinas de varias aves se avisan de inmediato a sanidad animal (SENASICA)."
+    ]
+   }
+  ],
+  "threads": [
+   {
+    "id": "gallinas-1",
+    "title": "Bajó la postura con el frío, ¿es normal?",
+    "author": "Lupita H.",
+    "avatar": "/assets/img/avatars/lupita-h.svg",
+    "hours": 5,
+    "body": "De 12 gallinas me están poniendo 6. Comen bien y se ven activas. ¿Es el frío o las horas de luz?",
+    "replies": [
+     {
+      "author": "Rosa V.",
+      "avatar": "/assets/img/avatars/rosa-v.svg",
+      "hours": 4,
+      "text": "Es sobre todo la luz. En invierno los días son cortos y bajan solas."
+     },
+     {
+      "author": "Don Chema P.",
+      "avatar": "/assets/img/avatars/don-chema-p.svg",
+      "hours": 3,
+      "text": "Revise también si no andan pelechando. Si están cambiando pluma, paran un tiempo."
+     }
+    ]
+   },
+   {
+    "id": "gallinas-2",
+    "title": "¿Cómo evitan que el tlacuache entre al gallinero?",
+    "author": "Maribel S.",
+    "avatar": "/assets/img/avatars/maribel-s.svg",
+    "hours": 30,
+    "body": "Ya se llevó dos pollitas. Tengo malla de gallinero normal.",
+    "replies": [
+     {
+      "author": "Hilario C.",
+      "avatar": "/assets/img/avatars/hilario-c.svg",
+      "hours": 28,
+      "text": "Malla más cerrada y enterrada unos 30 cm. Y cierre la puerta antes de que oscurezca."
+     },
+     {
+      "author": "Juan R.",
+      "avatar": "/assets/img/avatars/juan-r.svg",
+      "hours": 20,
+      "text": "Los huecos del techo también cuentan, ahí se me metían a mí."
+     },
+     {
+      "author": "Lupita H.",
+      "avatar": "/assets/img/avatars/lupita-h.svg",
+      "hours": 18,
+      "text": "Yo puse lámina abajo para que no trepe."
+     }
+    ]
+   },
+   {
+    "id": "gallinas-3",
+    "title": "Gallina echada en el nido que no quiere salir",
+    "author": "Efraín T.",
+    "avatar": "/assets/img/avatars/efrain-t.svg",
+    "hours": 52,
+    "body": "Lleva una semana clueca y no tengo huevo fértil. ¿Qué hago?",
+    "replies": [
+     {
+      "author": "Teresa L.",
+      "avatar": "/assets/img/avatars/teresa-l.svg",
+      "hours": 49,
+      "text": "Sáquela varias veces al día y tape el nido un rato. Ponga su agua lejos del nidal."
+     }
+    ]
+   },
+   {
+    "id": "gallinas-4",
+    "title": "Rhode Island o criolla para traspatio",
+    "author": "Gerardo F.",
+    "avatar": "/assets/img/avatars/gerardo-f.svg",
+    "hours": 96,
+    "body": "Quiero empezar con diez. ¿Cuál aguanta mejor y pone más?",
+    "replies": [
+     {
+      "author": "Rosa V.",
+      "avatar": "/assets/img/avatars/rosa-v.svg",
+      "hours": 90,
+      "text": "Rhode pone más. La criolla aguanta más y se busca comida sola."
+     },
+     {
+      "author": "Don Chema P.",
+      "avatar": "/assets/img/avatars/don-chema-p.svg",
+      "hours": 80,
+      "text": "Yo tengo revueltas, así no me falla todo al mismo tiempo."
+     }
+    ]
+   },
+   {
+    "id": "gallinas-5",
+    "title": "Receta de cama para gallinero sin mal olor",
+    "author": "Hilario C.",
+    "avatar": "/assets/img/avatars/hilario-c.svg",
+    "hours": 150,
+    "body": "¿Qué usan en el piso? A mí se me hace lodo.",
+    "replies": [
+     {
+      "author": "Lupita H.",
+      "avatar": "/assets/img/avatars/lupita-h.svg",
+      "hours": 140,
+      "text": "Viruta o paja seca, y la remuevo cada tercer día. Si se moja, se cambia."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Borregos",
+  "slug": "borregos",
+  "symbol": "/assets/img/mk/pelibuey-1.svg",
+  "intro": "Pelibuey, Dorper, Katahdin y criollos: empadre, partos, engorda y pastoreo.",
+  "guide": [
+   {
+    "title": "Alimentación",
+    "items": [
+     "La base es forraje: pasto, rastrojo, alfalfa o avena seca.",
+     "El grano se sube poco a poco; los cambios bruscos les caen mal.",
+     "Sales minerales para ovinos (las de bovino pueden traer demasiado cobre)."
+    ]
+   },
+   {
+    "title": "Agua",
+    "items": [
+     "Agua limpia a libre acceso, más en borregas que están amamantando.",
+     "Bebederos donde no les entre estiércol."
+    ]
+   },
+   {
+    "title": "Instalaciones",
+    "items": [
+     "Corral seco, con sombra y techo donde pegue la lluvia.",
+     "Comedero que no permita meter las patas.",
+     "Espacio aparte para pariciones."
+    ]
+   },
+   {
+    "title": "Calendario sanitario general",
+    "items": [
+     "Desparasitación según análisis y temporada, indicada por su veterinario.",
+     "Vacuna contra clostridios: consulte el calendario para su rebaño.",
+     "Revise pezuñas cada uno o dos meses, más en lluvias.",
+     "Animales nuevos en cuarentena antes de entrar al rebaño."
+    ]
+   }
+  ],
+  "threads": [
+   {
+    "id": "borregos-1",
+    "title": "Borrega que rechaza a su cría",
+    "author": "María G.",
+    "avatar": "/assets/img/avatars/maria-g.svg",
+    "hours": 7,
+    "body": "Parió dos y a uno no lo deja mamar. Nació ayer.",
+    "replies": [
+     {
+      "author": "Rosa V.",
+      "avatar": "/assets/img/avatars/rosa-v.svg",
+      "hours": 6,
+      "text": "Asegure que el cordero tome calostro ya. Encierre a la borrega con los dos en un espacio chico."
+     },
+     {
+      "author": "Rogelio M.",
+      "avatar": "/assets/img/avatars/rogelio-m.svg",
+      "hours": 5,
+      "text": "Si no lo acepta, biberón. Y que la vea el veterinario por si tiene la ubre adolorida."
+     }
+    ]
+   },
+   {
+    "id": "borregos-2",
+    "title": "¿Cuánto pesa su Pelibuey a los 6 meses?",
+    "author": "Efraín T.",
+    "avatar": "/assets/img/avatars/efrain-t.svg",
+    "hours": 34,
+    "body": "Los míos andan en 28 kg. ¿Vamos bien o les falta ración?",
+    "replies": [
+     {
+      "author": "María G.",
+      "avatar": "/assets/img/avatars/maria-g.svg",
+      "hours": 30,
+      "text": "Los míos en 32, con alfalfa y un poco de grano."
+     },
+     {
+      "author": "Aurelio N.",
+      "avatar": "/assets/img/avatars/aurelio-n.svg",
+      "hours": 26,
+      "text": "28 está decente si andan puro pastoreo."
+     }
+    ]
+   },
+   {
+    "id": "borregos-3",
+    "title": "Empadre para tener corderos en diciembre",
+    "author": "Rosa V.",
+    "avatar": "/assets/img/avatars/rosa-v.svg",
+    "hours": 70,
+    "body": "Quiero vender para las fiestas. ¿Cuándo meto al semental?",
+    "replies": [
+     {
+      "author": "Rogelio M.",
+      "avatar": "/assets/img/avatars/rogelio-m.svg",
+      "hours": 65,
+      "text": "La gestación es de unos cinco meses, así que para vender en diciembre el empadre va desde el año anterior, según el peso que quiera."
+     }
+    ]
+   },
+   {
+    "id": "borregos-4",
+    "title": "Cojera en tres animales del mismo corral",
+    "author": "Aurelio N.",
+    "avatar": "/assets/img/avatars/aurelio-n.svg",
+    "hours": 100,
+    "body": "Después de las lluvias empezaron a cojear.",
+    "replies": [
+     {
+      "author": "Don Chema P.",
+      "avatar": "/assets/img/avatars/don-chema-p.svg",
+      "hours": 96,
+      "text": "Seque el corral y revise entre las pezuñas. Si huele feo, llame al veterinario."
+     },
+     {
+      "author": "María G.",
+      "avatar": "/assets/img/avatars/maria-g.svg",
+      "hours": 90,
+      "text": "A mí me ayudó poner grava donde está el bebedero."
+     }
+    ]
+   },
+   {
+    "id": "borregos-5",
+    "title": "Dorper puro o cruza con Pelibuey",
+    "author": "Gerardo F.",
+    "avatar": "/assets/img/avatars/gerardo-f.svg",
+    "hours": 170,
+    "body": "¿Vale la pena pagar un semental Dorper?",
+    "replies": [
+     {
+      "author": "Rosa V.",
+      "avatar": "/assets/img/avatars/rosa-v.svg",
+      "hours": 160,
+      "text": "La cruza sale muy bien para carne y sigue aguantando el calor."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Bovinos",
+  "slug": "bovinos",
+  "symbol": "/assets/img/mk/toro-1.svg",
+  "intro": "Engorda, doble propósito, sementales y manejo del hato de carne.",
+  "guide": [
+   {
+    "title": "Alimentación",
+    "items": [
+     "Forraje como base: pasto, rastrojo, silo o pacas.",
+     "El concentrado se introduce de forma gradual.",
+     "Sales minerales todo el año."
+    ]
+   },
+   {
+    "title": "Agua",
+    "items": [
+     "Un bovino adulto puede tomar 50 litros al día o más con calor.",
+     "Bebederos limpios y con buen desagüe."
+    ]
+   },
+   {
+    "title": "Instalaciones",
+    "items": [
+     "Sombra, piso con pendiente para que no se encharque.",
+     "Manga o embarcadero firme para manejarlos sin golpes.",
+     "Comedero con espacio para todos."
+    ]
+   },
+   {
+    "title": "Calendario sanitario general",
+    "items": [
+     "Arete SINIIGA y guía de movilización para comprar o vender.",
+     "Pruebas de tuberculosis y brucelosis según la campaña vigente.",
+     "Vacunación y desparasitación según el plan de su veterinario.",
+     "Vigile garrapata, sobre todo en tierra caliente."
+    ]
+   }
+  ],
+  "threads": [
+   {
+    "id": "bovinos-1",
+    "title": "¿Qué papeles pido para comprar un torete?",
+    "author": "Juan R.",
+    "avatar": "/assets/img/avatars/juan-r.svg",
+    "hours": 10,
+    "body": "Es mi primera compra y no quiero problemas.",
+    "replies": [
+     {
+      "author": "Rogelio M.",
+      "avatar": "/assets/img/avatars/rogelio-m.svg",
+      "hours": 9,
+      "text": "Arete SINIIGA, guía de movilización y constancia de pruebas. Sin eso no lo suba a la camioneta."
+     },
+     {
+      "author": "Teresa L.",
+      "avatar": "/assets/img/avatars/teresa-l.svg",
+      "hours": 8,
+      "text": "Y anote el número del arete y compárelo con los papeles."
+     }
+    ]
+   },
+   {
+    "id": "bovinos-2",
+    "title": "Rastrojo de maíz: ¿cómo lo aprovechan?",
+    "author": "Don Chema P.",
+    "avatar": "/assets/img/avatars/don-chema-p.svg",
+    "hours": 28,
+    "body": "Tengo mucho de la cosecha.",
+    "replies": [
+     {
+      "author": "Aurelio N.",
+      "avatar": "/assets/img/avatars/aurelio-n.svg",
+      "hours": 25,
+      "text": "Molido se desperdicia mucho menos."
+     },
+     {
+      "author": "María G.",
+      "avatar": "/assets/img/avatars/maria-g.svg",
+      "hours": 20,
+      "text": "Lo revuelvo con alfalfa para que se lo coman parejo."
+     }
+    ]
+   },
+   {
+    "id": "bovinos-3",
+    "title": "Ganancia de peso en toretes de corral",
+    "author": "Rogelio M.",
+    "avatar": "/assets/img/avatars/rogelio-m.svg",
+    "hours": 60,
+    "body": "Ando en 1.1 kg diarios. ¿Ustedes?",
+    "replies": [
+     {
+      "author": "Aurelio N.",
+      "avatar": "/assets/img/avatars/aurelio-n.svg",
+      "hours": 55,
+      "text": "1.2 en los mejores. Depende mucho del animal."
+     }
+    ]
+   },
+   {
+    "id": "bovinos-4",
+    "title": "Garrapata en tierra caliente",
+    "author": "Gerardo F.",
+    "avatar": "/assets/img/avatars/gerardo-f.svg",
+    "hours": 110,
+    "body": "¿Cada cuánto bañan?",
+    "replies": [
+     {
+      "author": "Rosa V.",
+      "avatar": "/assets/img/avatars/rosa-v.svg",
+      "hours": 100,
+      "text": "Depende de la temporada. Pida al veterinario que rote el producto para que no se haga resistente."
+     }
+    ]
+   },
+   {
+    "id": "bovinos-5",
+    "title": "Cerco eléctrico, ¿les ha funcionado?",
+    "author": "Hilario C.",
+    "avatar": "/assets/img/avatars/hilario-c.svg",
+    "hours": 190,
+    "body": "Quiero dividir el potrero.",
+    "replies": [
+     {
+      "author": "Don Chema P.",
+      "avatar": "/assets/img/avatars/don-chema-p.svg",
+      "hours": 180,
+      "text": "Muy bien, pero enseñe primero a los animales en corral y mantenga el hilo sin monte."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Vacas Lecheras",
+  "slug": "vacas-lecheras",
+  "symbol": "/assets/img/mk/vaca-1.svg",
+  "intro": "Ordeña, calidad de leche, ubre sana, partos y alimentación para producción.",
+  "guide": [
+   {
+    "title": "Alimentación",
+    "items": [
+     "La ración va de acuerdo con la etapa y la producción de cada vaca.",
+     "Buen forraje primero; el concentrado complementa.",
+     "Cambios de dieta poco a poco, en una o dos semanas."
+    ]
+   },
+   {
+    "title": "Agua",
+    "items": [
+     "El agua es leche: una vaca en producción puede tomar 80 litros al día o más.",
+     "Ofrezca agua justo después de ordeñar."
+    ]
+   },
+   {
+    "title": "Instalaciones",
+    "items": [
+     "Echadero seco y cómodo.",
+     "Sala o lugar de ordeña limpio y con piso que no resbale.",
+     "Ventilación y sombra para el calor."
+    ]
+   },
+   {
+    "title": "Calendario sanitario general",
+    "items": [
+     "Revise mastitis con prueba de California con regularidad.",
+     "Pruebas de tuberculosis y brucelosis según la campaña.",
+     "Secado y parto: planéelos con su veterinario.",
+     "No venda leche de vacas en tratamiento; respete el tiempo de retiro que indique el veterinario."
+    ]
+   }
+  ],
+  "threads": [
+   {
+    "id": "vacas-lecheras-1",
+    "title": "Grumos en la leche de un cuarto",
+    "author": "Teresa L.",
+    "avatar": "/assets/img/avatars/teresa-l.svg",
+    "hours": 4,
+    "body": "Salió con grumitos en la ordeña de hoy y la ubre está algo caliente.",
+    "replies": [
+     {
+      "author": "Don Chema P.",
+      "avatar": "/assets/img/avatars/don-chema-p.svg",
+      "hours": 3,
+      "text": "Eso suena a mastitis. No mezcle esa leche y llame hoy a su veterinario."
+     },
+     {
+      "author": "Aurelio N.",
+      "avatar": "/assets/img/avatars/aurelio-n.svg",
+      "hours": 2,
+      "text": "Ordeñe esa vaca al final para no pasar la infección a las demás."
+     }
+    ]
+   },
+   {
+    "id": "vacas-lecheras-2",
+    "title": "Rutina de ordeña que les funciona",
+    "author": "Don Chema P.",
+    "avatar": "/assets/img/avatars/don-chema-p.svg",
+    "hours": 40,
+    "body": "Comparto la mía: despunte, limpieza, secado, ordeña y sellado.",
+    "replies": [
+     {
+      "author": "Teresa L.",
+      "avatar": "/assets/img/avatars/teresa-l.svg",
+      "hours": 36,
+      "text": "El secado con toalla de papel hace mucha diferencia."
+     },
+     {
+      "author": "Lupita H.",
+      "avatar": "/assets/img/avatars/lupita-h.svg",
+      "hours": 30,
+      "text": "Gracias, no hacía el despunte."
+     }
+    ]
+   },
+   {
+    "id": "vacas-lecheras-3",
+    "title": "¿Cuántos litros les dan sus Suizas?",
+    "author": "Aurelio N.",
+    "avatar": "/assets/img/avatars/aurelio-n.svg",
+    "hours": 75,
+    "body": "Segundo parto, 15 litros diarios.",
+    "replies": [
+     {
+      "author": "Don Chema P.",
+      "avatar": "/assets/img/avatars/don-chema-p.svg",
+      "hours": 70,
+      "text": "16 a 18 con buena alfalfa."
+     }
+    ]
+   },
+   {
+    "id": "vacas-lecheras-4",
+    "title": "Vaca que no quiere comer después de parir",
+    "author": "Juan R.",
+    "avatar": "/assets/img/avatars/juan-r.svg",
+    "hours": 120,
+    "body": "Parió anoche y hoy casi no comió.",
+    "replies": [
+     {
+      "author": "Teresa L.",
+      "avatar": "/assets/img/avatars/teresa-l.svg",
+      "hours": 118,
+      "text": "No espere: recién parida puede ser cosa seria. Veterinario el mismo día."
+     }
+    ]
+   },
+   {
+    "id": "vacas-lecheras-5",
+    "title": "Ordeñadora portátil usada, ¿qué reviso?",
+    "author": "María G.",
+    "avatar": "/assets/img/avatars/maria-g.svg",
+    "hours": 200,
+    "body": "Me ofrecen una.",
+    "replies": [
+     {
+      "author": "Teresa L.",
+      "avatar": "/assets/img/avatars/teresa-l.svg",
+      "hours": 190,
+      "text": "Pezoneras, mangueras sin grietas y que el vacío se mantenga. Pida verla trabajando."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Becerros",
+  "slug": "becerros",
+  "symbol": "/assets/img/mk/becerro-1.svg",
+  "intro": "Calostro, destete, crecimiento y cuidados de los más chicos del hato.",
+  "guide": [
+   {
+    "title": "Alimentación",
+    "items": [
+     "Calostro en las primeras horas de vida: es su principal defensa.",
+     "Leche en horarios fijos y utensilios limpios.",
+     "Ofrezca iniciador y forraje tierno desde las primeras semanas."
+    ]
+   },
+   {
+    "title": "Agua",
+    "items": [
+     "Agua limpia además de la leche.",
+     "Cubetas lavadas todos los días."
+    ]
+   },
+   {
+    "title": "Instalaciones",
+    "items": [
+     "Becerrera seca, con cama limpia y protegida del aire.",
+     "Separados por tamaño para que todos coman."
+    ]
+   },
+   {
+    "title": "Calendario sanitario general",
+    "items": [
+     "Desinfecte el ombligo al nacer.",
+     "Diarrea o tos: consulte pronto, se deshidratan rápido.",
+     "Vacunación y desparasitación según el plan de su veterinario.",
+     "Aretado SINIIGA dentro del plazo que marca el programa."
+    ]
+   }
+  ],
+  "threads": [
+   {
+    "id": "becerros-1",
+    "title": "Diarrea en becerro de tres semanas",
+    "author": "Efraín T.",
+    "avatar": "/assets/img/avatars/efrain-t.svg",
+    "hours": 6,
+    "body": "Sigue tomando leche pero está decaído.",
+    "replies": [
+     {
+      "author": "Rogelio M.",
+      "avatar": "/assets/img/avatars/rogelio-m.svg",
+      "hours": 5,
+      "text": "Decaído ya es para veterinario hoy. Mientras, que no le falte agua limpia."
+     },
+     {
+      "author": "Juan R.",
+      "avatar": "/assets/img/avatars/juan-r.svg",
+      "hours": 4,
+      "text": "Revise que la cubeta esté bien lavada."
+     }
+    ]
+   },
+   {
+    "id": "becerros-2",
+    "title": "¿A qué edad destetan?",
+    "author": "Juan R.",
+    "avatar": "/assets/img/avatars/juan-r.svg",
+    "hours": 26,
+    "body": "El mío tiene dos meses y come rastrojo.",
+    "replies": [
+     {
+      "author": "Teresa L.",
+      "avatar": "/assets/img/avatars/teresa-l.svg",
+      "hours": 22,
+      "text": "Yo veo que coma suficiente iniciador, no solo la edad."
+     },
+     {
+      "author": "Don Chema P.",
+      "avatar": "/assets/img/avatars/don-chema-p.svg",
+      "hours": 18,
+      "text": "Entre dos y tres meses en lechería; con la vaca, más tarde."
+     }
+    ]
+   },
+   {
+    "id": "becerros-3",
+    "title": "Biberón o cubeta",
+    "author": "Maribel S.",
+    "avatar": "/assets/img/avatars/maribel-s.svg",
+    "hours": 66,
+    "body": "Primera vez que crío uno.",
+    "replies": [
+     {
+      "author": "Lupita H.",
+      "avatar": "/assets/img/avatars/lupita-h.svg",
+      "hours": 60,
+      "text": "Biberón al principio, se atraganta menos."
+     }
+    ]
+   },
+   {
+    "id": "becerros-4",
+    "title": "Cama para que no pasen frío",
+    "author": "Rosa V.",
+    "avatar": "/assets/img/avatars/rosa-v.svg",
+    "hours": 130,
+    "body": "En la madrugada baja mucho la temperatura.",
+    "replies": [
+     {
+      "author": "Don Chema P.",
+      "avatar": "/assets/img/avatars/don-chema-p.svg",
+      "hours": 125,
+      "text": "Paja abundante y seca, y que no les pegue el aire directo."
+     }
+    ]
+   },
+   {
+    "id": "becerros-5",
+    "title": "Peso a los seis meses",
+    "author": "Gerardo F.",
+    "avatar": "/assets/img/avatars/gerardo-f.svg",
+    "hours": 210,
+    "body": "¿Cuánto es buen peso para una cruza?",
+    "replies": [
+     {
+      "author": "Aurelio N.",
+      "avatar": "/assets/img/avatars/aurelio-n.svg",
+      "hours": 200,
+      "text": "Entre 140 y 180 kg según la cruza y la leche que haya tomado."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Guajolotes",
+  "slug": "guajolotes",
+  "symbol": "/assets/img/mk/guajolote-1.svg",
+  "intro": "Pie de cría, incubación, engorda para fiestas y manejo de los pípilos.",
+  "guide": [
+   {
+    "title": "Alimentación",
+    "items": [
+     "Los pípilos necesitan alimento alto en proteína.",
+     "Maíz, hierba tierna y alimento según la edad.",
+     "Evite alimento con moho: son muy sensibles."
+    ]
+   },
+   {
+    "title": "Agua",
+    "items": [
+     "Agua limpia siempre; para pípilos, bebederos donde no puedan ahogarse."
+    ]
+   },
+   {
+    "title": "Instalaciones",
+    "items": [
+     "Espacio amplio y seco; los pípilos no deben mojarse.",
+     "Perchas resistentes y bajas para los pesados."
+    ]
+   },
+   {
+    "title": "Calendario sanitario general",
+    "items": [
+     "Vacunación contra viruela aviar y Newcastle según la zona.",
+     "Conviene separarlos de las gallinas: comparten enfermedades.",
+     "Revise parásitos externos cada mes.",
+     "Varias muertes juntas se avisan a sanidad animal (SENASICA)."
+    ]
+   }
+  ],
+  "threads": [
+   {
+    "id": "guajolotes-1",
+    "title": "Pípilos que se mueren en la primera semana",
+    "author": "Hilario C.",
+    "avatar": "/assets/img/avatars/hilario-c.svg",
+    "hours": 12,
+    "body": "Nacieron doce y ya van tres.",
+    "replies": [
+     {
+      "author": "Don Chema P.",
+      "avatar": "/assets/img/avatars/don-chema-p.svg",
+      "hours": 10,
+      "text": "Calor y piso seco es lo primero. Que no se mojen por nada."
+     },
+     {
+      "author": "Rosa V.",
+      "avatar": "/assets/img/avatars/rosa-v.svg",
+      "hours": 8,
+      "text": "Y que el veterinario revise uno, mejor no adivinar."
+     }
+    ]
+   },
+   {
+    "id": "guajolotes-2",
+    "title": "¿Cuándo apartarlos para diciembre?",
+    "author": "Efraín T.",
+    "avatar": "/assets/img/avatars/efrain-t.svg",
+    "hours": 45,
+    "body": "Quiero vender para las fiestas.",
+    "replies": [
+     {
+      "author": "Don Chema P.",
+      "avatar": "/assets/img/avatars/don-chema-p.svg",
+      "hours": 40,
+      "text": "Empiece los pípilos en primavera, así llegan con buen peso."
+     }
+    ]
+   },
+   {
+    "id": "guajolotes-3",
+    "title": "Juntos con gallinas, ¿sí o no?",
+    "author": "Lupita H.",
+    "avatar": "/assets/img/avatars/lupita-h.svg",
+    "hours": 90,
+    "body": "Tengo poco espacio.",
+    "replies": [
+     {
+      "author": "Gerardo F.",
+      "avatar": "/assets/img/avatars/gerardo-f.svg",
+      "hours": 85,
+      "text": "Mejor separados si se puede, sobre todo de chicos."
+     }
+    ]
+   },
+   {
+    "id": "guajolotes-4",
+    "title": "Guajolota que abandona el nido",
+    "author": "Maribel S.",
+    "avatar": "/assets/img/avatars/maribel-s.svg",
+    "hours": 140,
+    "body": "Se levanta mucho.",
+    "replies": [
+     {
+      "author": "Rosa V.",
+      "avatar": "/assets/img/avatars/rosa-v.svg",
+      "hours": 130,
+      "text": "Dele un lugar oscuro y tranquilo, con comida cerca."
+     }
+    ]
+   },
+   {
+    "id": "guajolotes-5",
+    "title": "Precio por kilo en su municipio",
+    "author": "Gerardo F.",
+    "avatar": "/assets/img/avatars/gerardo-f.svg",
+    "hours": 220,
+    "body": "Para no regalar los míos.",
+    "replies": [
+     {
+      "author": "Don Chema P.",
+      "avatar": "/assets/img/avatars/don-chema-p.svg",
+      "hours": 210,
+      "text": "En Huejotzingo varía por temporada. Pregunte en el tianguis la semana antes de vender."
+     }
+    ]
+   }
+  ]
+ }
+]
