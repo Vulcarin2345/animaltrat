@@ -17,8 +17,62 @@ const MIME_TYPES = {
   '.ico': 'image/x-icon'
 };
 
+const ALLOWED_RADII = [5, 15, 30, 60, 100];
+
+function sanitizeRadius(raw) {
+  const num = Number(raw);
+  if (!Number.isFinite(num) || num <= 0) return 30;
+  const clamped = Math.min(100, Math.max(5, Math.round(num)));
+  return ALLOWED_RADII.reduce((prev, curr) =>
+    Math.abs(curr - clamped) < Math.abs(prev - clamped) ? curr : prev
+  );
+}
+
+function sanitizeZoneLabel(raw) {
+  const cleaned = String(raw || '').trim().replace(/[^\p{L}\p{N}\s,.-]/gu, '').slice(0, 60);
+  return cleaned || 'San Pedro Cholula';
+}
+
+const NEARBY_STUBS = [
+  { code: 'AT-CM-01', title: 'Plantilla comedero tolva', approxKm: 4, price: '$0.00', zone: 'San Pedro Cholula' },
+  { code: 'AT-BB-02', title: 'Plantilla bebedero campana', approxKm: 12, price: '$0.00', zone: 'San Andrés Cholula' },
+  { code: 'AT-BS-03', title: 'Plantilla báscula colgante', approxKm: 24, price: '$0.00', zone: 'Atlixco' },
+  { code: 'AT-CR-05', title: 'Plantilla energizador cerco', approxKm: 42, price: '$0.00', zone: 'Tepeaca' },
+  { code: 'AT-ML-04', title: 'Plantilla rollo malla sombra', approxKm: 75, price: '$0.00', zone: 'Izúcar de Matamoros' }
+];
+
 const server = http.createServer((req, res) => {
-  const urlPath = (req.url || '/').split('?')[0];
+  const reqUrl = new URL(req.url || '/', `http://localhost:${PORT}`);
+  const urlPath = reqUrl.pathname;
+
+  if (urlPath === '/api/nearby') {
+    const radiusKm = sanitizeRadius(reqUrl.searchParams.get('radius'));
+    const zone = sanitizeZoneLabel(reqUrl.searchParams.get('zone'));
+    const items = NEARBY_STUBS
+      .filter((item) => item.approxKm <= radiusKm)
+      .slice(0, 4)
+      .map((item) => ({
+        code: item.code,
+        title: item.title,
+        approxKm: item.approxKm,
+        distanceLabel: `~${item.approxKm} km aprox.`,
+        price: item.price,
+        zone: item.zone
+      }));
+
+    res.writeHead(200, {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-cache'
+    });
+    res.end(JSON.stringify({
+      radiusKm,
+      zone,
+      privacy: 'approximate-zone-only',
+      items
+    }));
+    return;
+  }
+
   let relPath = urlPath === '/' ? 'frontend/index.html' : urlPath.replace(/^\/+/, '');
   if (relPath === 'index.html') {
     relPath = 'frontend/index.html';
