@@ -396,27 +396,25 @@
     });
   }
 
-  // Enlazar tarjetas de Tienda
+  // Enlazar tarjetas de Tienda hacia página dedicada producto.html
   document.querySelectorAll('.product-card').forEach((card, index) => {
     const codeText = (card.querySelector('.product-code')?.textContent || 'Cód. AT-XX-00').replace(/^Cód\.\s*/i, '');
     const priceText = card.querySelector('.product-price')?.textContent || '$0.00';
-    const item = {
-      code: codeText,
-      title: `Plantilla producto ${index + 1}`,
-      price: priceText,
-      approxKm: 8 + (index % 4) * 7,
-      mode: 'tienda'
+    const titleText = `Plantilla producto ${index + 1}`;
+    const goToProduct = () => {
+      const qs = new URLSearchParams({ code: codeText, title: titleText, price: priceText });
+      window.location.href = `/producto.html?${qs.toString()}`;
     };
 
     card.addEventListener('click', (e) => {
       if (e.target.closest('button')) return;
-      openItemDetail(item);
+      goToProduct();
     });
 
     card.querySelectorAll('.btn').forEach((btn) => {
       const label = (btn.textContent || '').trim().toLowerCase();
       if (label === 'ver') {
-        btn.addEventListener('click', () => openItemDetail(item));
+        btn.addEventListener('click', goToProduct);
       } else if (label === 'agregar') {
         btn.addEventListener('click', () => {
           const counter = document.getElementById('cartCounter');

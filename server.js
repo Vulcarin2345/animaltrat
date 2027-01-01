@@ -76,6 +76,8 @@ const server = http.createServer((req, res) => {
   let relPath = urlPath === '/' ? 'frontend/index.html' : urlPath.replace(/^\/+/, '');
   if (relPath === 'index.html') {
     relPath = 'frontend/index.html';
+  } else if (relPath === 'producto.html' || relPath === 'producto') {
+    relPath = 'frontend/producto.html';
   } else if (relPath === 'muro.html' || relPath === 'muro') {
     relPath = 'desliza.html';
   } else if (relPath.startsWith('assets/')) {
