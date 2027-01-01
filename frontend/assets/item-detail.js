@@ -79,7 +79,7 @@
             <!-- 4 acciones con símbolo arriba y texto abajo (reemplaza bloque ZONA) -->
             <div class="detail-action-grid" role="group" aria-label="Acciones de la publicación">
               <button type="button" class="detail-action-btn is-alert" id="actionAlertBtn">
-                <svg class="detail-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg class="detail-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
                   <line x1="12" y1="9" x2="12" y2="13"/>
                   <line x1="12" y1="17" x2="12.01" y2="17"/>
@@ -88,7 +88,7 @@
               </button>
 
               <button type="button" class="detail-action-btn" id="actionOfferBtn">
-                <svg class="detail-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg class="detail-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
                   <path d="M12 7v6M9.5 9.5c0-1 1-1.5 2.5-1.5s2.5.5 2.5 1.5-1 1.5-2.5 1.5-2.5.5-2.5 1.5 1 1.5 2.5 1.5 2.5-.5 2.5-1.5"/>
                 </svg>
@@ -96,7 +96,7 @@
               </button>
 
               <button type="button" class="detail-action-btn" id="actionShareBtn">
-                <svg class="detail-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg class="detail-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <circle cx="18" cy="5" r="3"/>
                   <circle cx="6" cy="12" r="3"/>
                   <circle cx="18" cy="19" r="3"/>
@@ -107,7 +107,7 @@
               </button>
 
               <button type="button" class="detail-action-btn" id="actionSaveBtn">
-                <svg class="detail-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg class="detail-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
                 </svg>
                 <span id="actionSaveLabel">Guardar</span>
@@ -134,6 +134,7 @@
               <div class="detail-vendor-meta">
                 <span class="detail-vendor-name" id="detailVendorName">Productor verificado (plantilla)</span>
                 <span class="detail-vendor-sub" id="detailVendorSub">Referencia general · Sin domicilio público</span>
+                <span class="mono-badge mono-badge--oak vendor-badge" id="detailVendorBadge" hidden>Vendedor verificado</span>
               </div>
             </div>
           </div>
@@ -168,7 +169,12 @@
 
   // Controles del modal de detalle
   const detailMainFrame = document.getElementById('detailMainFrame');
-  const detailThumbs = document.querySelectorAll('#detailThumbs .detail-thumb');
+  const detailThumbsBox = document.getElementById('detailThumbs');
+  const detailThumbs = detailThumbsBox.querySelectorAll('.detail-thumb');
+  const detailVendorAvatar = document.getElementById('detailVendorAvatar');
+  const detailVendorName = document.getElementById('detailVendorName');
+  const detailVendorSub = document.getElementById('detailVendorSub');
+  const detailVendorBadge = document.getElementById('detailVendorBadge');
   const detailModeBadge = document.getElementById('detailModeBadge');
   const detailItemPrice = document.getElementById('detailItemPrice');
   const detailItemTitle = document.getElementById('detailItemTitle');
@@ -221,9 +227,21 @@
     if (drawerSavedLabel) drawerSavedLabel.textContent = 'Guardados';
   }
 
+  // Se guarda la promesa para no crear dos mapas si se pide otra vez mientras carga.
+  const pendingMaps = {};
+  function createMapOnce(key, container, options) {
+    if (!pendingMaps[key]) {
+      pendingMaps[key] = window.AnimalTratMaps.createRadiusMap(container, options).then((ctrl) => {
+        if (!ctrl) delete pendingMaps[key];
+        return ctrl;
+      });
+    }
+    return pendingMaps[key];
+  }
+
   async function ensureDrawerMap() {
     if (!drawerMiniMapEl || drawerMapCtrl || !window.AnimalTratMaps) return;
-    drawerMapCtrl = await window.AnimalTratMaps.createRadiusMap(drawerMiniMapEl, {
+    drawerMapCtrl = await createMapOnce('drawer', drawerMiniMapEl, {
       center: state.center,
       radiusKm: state.radiusKm,
       zoom: 10,
@@ -237,7 +255,7 @@
 
   async function ensureBigMap() {
     if (!bigMapCanvas || bigMapCtrl || !window.AnimalTratMaps) return;
-    bigMapCtrl = await window.AnimalTratMaps.createRadiusMap(bigMapCanvas, {
+    bigMapCtrl = await createMapOnce('big', bigMapCanvas, {
       center: state.center,
       radiusKm: state.radiusKm,
       zoom: 10,
@@ -249,18 +267,19 @@
     });
   }
 
+  let detailCenter = null;
   async function ensureDetailMiniMap(centerPos) {
     if (!detailMiniMapEl || !window.AnimalTratMaps) return;
-    if (!detailMapCtrl) {
-      detailMapCtrl = await window.AnimalTratMaps.createRadiusMap(detailMiniMapEl, {
-        center: centerPos,
-        radiusKm: 10,
-        zoom: 11,
-        showInitialPin: true,
-        pinTitle: 'Ubicación aproximada'
-      });
-    } else {
-      detailMapCtrl.setCenter(centerPos, true, 'Ubicación aproximada');
+    detailCenter = centerPos;
+    detailMapCtrl = await createMapOnce('detail', detailMiniMapEl, {
+      center: centerPos,
+      radiusKm: 10,
+      zoom: 11,
+      showInitialPin: true,
+      pinTitle: 'Ubicación aproximada'
+    });
+    if (detailMapCtrl) {
+      detailMapCtrl.setCenter(detailCenter, true, 'Ubicación aproximada');
       detailMapCtrl.setRadiusKm(10);
     }
   }
@@ -300,36 +319,64 @@
     );
   }
 
+  let nearbyRequest = null;
+
+  function textElement(tag, className, text) {
+    const el = document.createElement(tag);
+    el.className = className;
+    el.textContent = text;
+    return el;
+  }
+
+  function nearbyMessage(text) {
+    const box = document.createElement('div');
+    box.className = 'nearby-card nearby-card--wide';
+    box.appendChild(textElement('span', 'nearby-card-meta', text));
+    return box;
+  }
+
+  function nearbySkeleton() {
+    const box = document.createElement('div');
+    box.className = 'nearby-card';
+    box.setAttribute('aria-hidden', 'true');
+    ['nearby-card-media shimmer', 'sk-line sk-line--md shimmer', 'sk-line sk-line--sm shimmer'].forEach((cls) => {
+      box.appendChild(textElement('div', cls, ''));
+    });
+    return box;
+  }
+
   async function loadNearbyItems() {
     const safeRadius = sanitizeRadius(state.radiusKm);
     const safeZone = sanitizeZoneText(state.zoneLabel);
-    detailNearbyStrip.innerHTML = '';
+    nearbyRequest?.abort();
+    const request = new AbortController();
+    nearbyRequest = request;
+    // Lo anterior se queda a la vista hasta que llegue lo nuevo.
+    if (!detailNearbyStrip.querySelector('button')) {
+      detailNearbyStrip.replaceChildren(...Array.from({ length: 4 }, nearbySkeleton));
+    }
 
     try {
-      const res = await fetch(`/api/nearby?radius=${encodeURIComponent(safeRadius)}&zone=${encodeURIComponent(safeZone)}`);
+      const res = await fetch(`/api/nearby?radius=${encodeURIComponent(safeRadius)}&zone=${encodeURIComponent(safeZone)}`, { signal: request.signal });
       if (!res.ok) throw new Error('nearby unavailable');
       const data = await res.json();
       const items = Array.isArray(data.items) ? data.items : [];
 
       if (!items.length) {
-        const empty = document.createElement('div');
-        empty.className = 'nearby-card';
-        empty.style.gridColumn = '1 / -1';
-        empty.innerHTML = '<span class="nearby-card-meta">Sin plantillas en este radio. Ajusta el control en km desde el menú ☰.</span>';
-        detailNearbyStrip.appendChild(empty);
+        detailNearbyStrip.replaceChildren(nearbyMessage('Sin plantillas en este radio. Ajusta el control en km desde el menú ☰.'));
         return;
       }
 
-      items.forEach((item) => {
+      detailNearbyStrip.replaceChildren(...items.map((item) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'nearby-card';
-        btn.innerHTML = `
-          <div class="nearby-card-media">4:3</div>
-          <span class="nearby-card-title">${item.title}</span>
-          <span class="nearby-card-meta">Cód. ${item.code} · ${item.distanceLabel}</span>
-          <span class="nearby-card-meta">${item.price} IVA incl.</span>
-        `;
+        btn.append(
+          textElement('div', 'nearby-card-media', '4:3'),
+          textElement('span', 'nearby-card-title', item.title),
+          textElement('span', 'nearby-card-meta', `Cód. ${item.code} · ${item.distanceLabel}`),
+          textElement('span', 'nearby-card-meta', `${item.price} IVA incl.`)
+        );
         btn.addEventListener('click', () => {
           openItemDetail({
             code: item.code,
@@ -337,17 +384,15 @@
             price: item.price,
             approxKm: item.approxKm,
             zone: item.zone,
-            mode: MODE
+            mode: MODE,
+            isLivestock: item.isLivestock
           });
         });
-        detailNearbyStrip.appendChild(btn);
-      });
-    } catch {
-      const fallback = document.createElement('div');
-      fallback.className = 'nearby-card';
-      fallback.style.gridColumn = '1 / -1';
-      fallback.innerHTML = '<span class="nearby-card-meta">Vista previa local de cercanía por radio aproximado.</span>';
-      detailNearbyStrip.appendChild(fallback);
+        return btn;
+      }));
+    } catch (err) {
+      if (err?.name === 'AbortError') return;
+      detailNearbyStrip.replaceChildren(nearbyMessage('Vista previa local de cercanía por radio aproximado.'));
     }
   }
 
@@ -378,6 +423,92 @@
     bigMapBackdrop.classList.remove('is-open');
   }
 
+  const PLAY_ICON_SVG = '<svg class="thumb-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+
+  function selectThumb(thumb) {
+    detailThumbsBox.querySelectorAll('.detail-thumb').forEach((t) => t.classList.toggle('is-active', t === thumb));
+  }
+
+  function resetMainFrame(label) {
+    const video = detailMainFrame.querySelector('video');
+    if (video) {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+    }
+    detailMainFrame.classList.remove('is-video');
+    detailMainFrame.textContent = label;
+  }
+
+  // Vista 5: el video solo se carga cuando la persona toca "Ver video".
+  function showSellerVideo(item) {
+    resetMainFrame('');
+    detailMainFrame.classList.add('is-video');
+
+    const play = document.createElement('button');
+    play.type = 'button';
+    play.className = 'video-placeholder';
+    play.innerHTML = PLAY_ICON_SVG;
+    const label = document.createElement('span');
+    label.textContent = 'Ver video del vendedor';
+    play.appendChild(label);
+
+    play.addEventListener('click', () => {
+      if (!item.videoSrc) {
+        label.textContent = 'Este anuncio de plantilla todavía no tiene video.';
+        return;
+      }
+      const video = document.createElement('video');
+      video.preload = 'none';
+      video.playsInline = true;
+      video.controls = true;
+      video.setAttribute('controlslist', 'nodownload');
+      video.setAttribute('disablepictureinpicture', '');
+      if (item.poster) video.poster = item.poster;
+      video.src = item.videoSrc;
+      detailMainFrame.replaceChildren(video);
+    });
+    detailMainFrame.appendChild(play);
+  }
+
+  function syncVideoThumb(isLivestock) {
+    detailThumbsBox.querySelector('.detail-thumb--video')?.remove();
+    detailThumbsBox.classList.toggle('has-video', isLivestock);
+    if (!isLivestock) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'detail-thumb detail-thumb--video';
+    btn.setAttribute('aria-label', 'Vista 5: video del vendedor');
+    btn.innerHTML = `${PLAY_ICON_SVG}<span>VIDEO DEL VENDEDOR</span>`;
+    btn.addEventListener('click', () => {
+      selectThumb(btn);
+      showSellerVideo(state.activeItem);
+    });
+    detailThumbsBox.appendChild(btn);
+  }
+
+  function syncVendorCard(item) {
+    const seller = window.AnimalTratSeller?.get();
+    const preview = Boolean(item.isLivestock && seller?.selfie);
+    const verified = Boolean(item.isLivestock && (!preview || seller.status === 'verificado'));
+
+    detailVendorAvatar.textContent = 'M';
+    if (preview) {
+      const img = document.createElement('img');
+      img.src = seller.selfie;
+      img.alt = '';
+      img.decoding = 'async';
+      detailVendorAvatar.replaceChildren(img);
+    }
+    detailVendorName.textContent = preview
+      ? 'Tu perfil (vista previa)'
+      : (item.isLivestock ? 'Vendedor de plantilla' : 'Productor verificado (plantilla)');
+    detailVendorSub.textContent = item.isLivestock
+      ? `${preview ? seller.zone : item.zone} · Miembro desde ${preview ? seller.since : '2026'}`
+      : 'Referencia general · Sin domicilio público';
+    detailVendorBadge.hidden = !verified;
+  }
+
   function openItemDetail(item) {
     toggleMarketMenu(false);
     state.activeItem = {
@@ -386,7 +517,10 @@
       price: item.price || '$0.00',
       approxKm: sanitizeRadius(item.approxKm || 12),
       zone: sanitizeZoneText(item.zone || 'Puebla'),
-      mode: item.mode || MODE
+      mode: item.mode || MODE,
+      isLivestock: Boolean(item.isLivestock),
+      videoSrc: item.videoSrc || '',
+      poster: item.poster || ''
     };
 
     detailModeBadge.textContent = state.activeItem.mode === 'marketplace' ? 'MARKETPLACE' : 'TIENDA';
@@ -396,8 +530,10 @@
     detailImportantMeta.textContent = `Referencia aproximada: ~${state.activeItem.approxKm} km · ${state.activeItem.zone} (sin dirección exacta).`;
     detailCtaFeedback.textContent = '';
 
-    detailThumbs.forEach((t, idx) => t.classList.toggle('is-active', idx === 0));
-    detailMainFrame.textContent = 'VISTA 1 · 4:3';
+    syncVideoThumb(state.activeItem.isLivestock);
+    selectThumb(detailThumbs[0]);
+    resetMainFrame('VISTA 1 · 4:3');
+    syncVendorCard(state.activeItem);
 
     syncSavedUI();
     syncRadiusUI(state.radiusKm);
@@ -412,6 +548,7 @@
   }
 
   function closeItemDetail() {
+    resetMainFrame('VISTA 1 · 4:3');
     detailBackdrop.classList.remove('is-open');
   }
 
@@ -629,8 +766,6 @@
   const closeProfileModal = document.getElementById('closeProfileModal');
   const cancelProfileModal = document.getElementById('cancelProfileModal');
   const saveProfileBtn = document.getElementById('saveProfileBtn');
-  const profilePhotoInput = document.getElementById('profilePhotoInput');
-  const profileAvatarPreview = document.getElementById('profileAvatarPreview');
   const profileGlobalZone = document.getElementById('profileGlobalZone');
   const profileStatus = document.getElementById('profileStatus');
 
@@ -647,22 +782,6 @@
     profileModal.addEventListener('click', (e) => {
       if (e.target === profileModal) closeProf();
     });
-
-    if (profilePhotoInput && profileAvatarPreview) {
-      profilePhotoInput.addEventListener('change', () => {
-        const file = profilePhotoInput.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          profileAvatarPreview.innerHTML = '';
-          const img = document.createElement('img');
-          img.src = String(reader.result);
-          img.alt = 'Vista previa de foto de perfil';
-          profileAvatarPreview.appendChild(img);
-        };
-        reader.readAsDataURL(file);
-      });
-    }
 
     if (saveProfileBtn) {
       saveProfileBtn.addEventListener('click', () => {
@@ -731,9 +850,8 @@
   });
   detailThumbs.forEach((thumb) => {
     thumb.addEventListener('click', () => {
-      detailThumbs.forEach((t) => t.classList.remove('is-active'));
-      thumb.classList.add('is-active');
-      detailMainFrame.textContent = thumb.dataset.view || 'VISTA · 4:3';
+      selectThumb(thumb);
+      resetMainFrame(thumb.dataset.view || 'VISTA · 4:3');
     });
   });
 
@@ -773,12 +891,19 @@
     const num = String(index + 1).padStart(2, '0');
     const item = {
       code: `AT-MK-${num}`,
-      title: `Anuncio plantilla ${index + 1}`,
+      title: card.dataset.livestock === 'true'
+        ? `Ganado de plantilla · ${card.dataset.species}`
+        : `Anuncio plantilla ${index + 1}`,
       price: priceText,
       approxKm: 6 + (index % 5) * 9,
       zone: 'Puebla',
       mode: 'marketplace'
     };
-    card.addEventListener('click', () => openItemDetail(item));
+    card.addEventListener('click', () => openItemDetail({
+      ...item,
+      isLivestock: card.dataset.livestock === 'true',
+      videoSrc: card.dataset.videoSrc || '',
+      poster: card.dataset.videoPoster || ''
+    }));
   });
 })();

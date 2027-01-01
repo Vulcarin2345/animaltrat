@@ -1,0 +1,19 @@
+# Cloudflare Pages. Los nombres de /assets/ no llevan hash: 7 días y sin "immutable".
+/assets/*
+  Cache-Control: public, max-age=604800
+
+# HTML: siempre revalidar
+/
+  Cache-Control: public, max-age=0, must-revalidate
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+/marketplace
+  Cache-Control: public, max-age=0, must-revalidate
+/desliza
+  Cache-Control: public, max-age=0, must-revalidate
+/foros
+  Cache-Control: public, max-age=0, must-revalidate
+/producto
+  Cache-Control: public, max-age=0, must-revalidate
+/aviso-de-privacidad
+  Cache-Control: public, max-age=0, must-revalidate

@@ -21,7 +21,12 @@ const MIME_TYPES = {
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.svg': 'image/svg+xml',
-  '.ico': 'image/x-icon'
+  '.ico': 'image/x-icon',
+  '.webp': 'image/webp',
+  '.woff2': 'font/woff2',
+  '.mp4': 'video/mp4',
+  '.webm': 'video/webm',
+  '.mov': 'video/quicktime'
 };
 
 function sanitizeRadius(raw) {
@@ -36,11 +41,12 @@ function sanitizeZoneLabel(raw) {
 }
 
 const NEARBY_STUBS = [
-  { code: 'AT-CM-01', title: 'Plantilla comedero tolva', approxKm: 4, price: '$0.00', zone: 'San Pedro Cholula', category: 'Comederos', species: 'Gallinas', condition: 'Nuevo', delivery: true },
-  { code: 'AT-BB-02', title: 'Plantilla bebedero campana', approxKm: 12, price: '$0.00', zone: 'San Andrés Cholula', category: 'Bebederos', species: 'Gallinas', condition: 'Nuevo', delivery: true },
-  { code: 'AT-BS-03', title: 'Plantilla báscula colgante', approxKm: 24, price: '$0.00', zone: 'Atlixco', category: 'Básculas', species: 'Bovinos', condition: 'Usado', delivery: false },
-  { code: 'AT-CR-05', title: 'Plantilla energizador cerco', approxKm: 42, price: '$0.00', zone: 'Tepeaca', category: 'Cercos', species: 'Vacas Lecheras', condition: 'Nuevo', delivery: true },
-  { code: 'AT-ML-04', title: 'Plantilla rollo malla sombra', approxKm: 75, price: '$0.00', zone: 'Izúcar de Matamoros', category: 'Mallas', species: 'Borregos', condition: 'Usado', delivery: false }
+  { code: 'AT-GN-06', title: 'Plantilla becerro en venta', approxKm: 8, price: '$0.00', zone: 'Atlixco', category: 'Animales', species: 'Becerros', condition: 'Usado', delivery: false, isLivestock: true },
+  { code: 'AT-CM-01', title: 'Plantilla comedero tolva', approxKm: 4, price: '$0.00', zone: 'San Pedro Cholula', category: 'Comederos', species: 'Gallinas', condition: 'Nuevo', delivery: true, isLivestock: false },
+  { code: 'AT-BB-02', title: 'Plantilla bebedero campana', approxKm: 12, price: '$0.00', zone: 'San Andrés Cholula', category: 'Bebederos', species: 'Gallinas', condition: 'Nuevo', delivery: true, isLivestock: false },
+  { code: 'AT-BS-03', title: 'Plantilla báscula colgante', approxKm: 24, price: '$0.00', zone: 'Atlixco', category: 'Básculas', species: 'Bovinos', condition: 'Usado', delivery: false, isLivestock: false },
+  { code: 'AT-CR-05', title: 'Plantilla energizador cerco', approxKm: 42, price: '$0.00', zone: 'Tepeaca', category: 'Cercos', species: 'Vacas Lecheras', condition: 'Nuevo', delivery: true, isLivestock: false },
+  { code: 'AT-ML-04', title: 'Plantilla rollo malla sombra', approxKm: 75, price: '$0.00', zone: 'Izúcar de Matamoros', category: 'Mallas', species: 'Borregos', condition: 'Usado', delivery: false, isLivestock: false }
 ];
 
 async function handleGeocode(reqUrl, res) {
@@ -85,6 +91,36 @@ async function handleGeocode(reqUrl, res) {
   }
 }
 
+const FRONTEND_DIR = path.join(ROOT, 'frontend');
+const ASSETS_DIR = path.join(FRONTEND_DIR, 'assets');
+// Únicas páginas públicas. Todo lo demás responde 404.
+const PAGES = new Map([
+  ['', 'frontend/index.html'],
+  ['index', 'frontend/index.html'],
+  ['producto', 'frontend/producto.html'],
+  ['marketplace', 'marketplace.html'],
+  ['desliza', 'desliza.html'],
+  ['muro', 'desliza.html'],
+  ['foros', 'foros.html'],
+  ['aviso-de-privacidad', 'aviso-de-privacidad.html']
+]);
+
+function resolveStatic(urlPath) {
+  const clean = urlPath.replace(/^\/+/, '');
+  if (clean.startsWith('assets/')) {
+    const file = path.resolve(FRONTEND_DIR, clean);
+    const hidden = clean.split('/').some((part) => part.startsWith('.'));
+    return !hidden && file.startsWith(ASSETS_DIR + path.sep) ? file : null;
+  }
+  const page = PAGES.get(clean.replace(/\.html$/, ''));
+  return page ? path.join(ROOT, page) : null;
+}
+
+function notFound(res) {
+  res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+  res.end('Not Found');
+}
+
 const server = http.createServer((req, res) => {
   const reqUrl = new URL(req.url || '/', `http://localhost:${PORT}`);
   const urlPath = reqUrl.pathname;
@@ -122,7 +158,8 @@ const server = http.createServer((req, res) => {
         category: item.category,
         species: item.species,
         condition: item.condition,
-        delivery: item.delivery
+        delivery: item.delivery,
+        isLivestock: item.isLivestock
       }));
 
     res.writeHead(200, {
@@ -142,7 +179,7 @@ const server = http.createServer((req, res) => {
     const subPath = urlPath.replace('/vendor/js-api-loader/', '');
     const vendorBase = path.resolve(ROOT, 'node_modules/@googlemaps/js-api-loader/dist');
     const vendorFile = path.resolve(vendorBase, subPath);
-    if (!vendorFile.startsWith(vendorBase)) {
+    if (!vendorFile.startsWith(vendorBase + path.sep)) {
       res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
       res.end('Forbidden');
       return;
@@ -160,37 +197,21 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  let relPath = urlPath === '/' ? 'frontend/index.html' : urlPath.replace(/^\/+/, '');
-  if (relPath === 'index.html') {
-    relPath = 'frontend/index.html';
-  } else if (relPath === 'producto.html' || relPath === 'producto') {
-    relPath = 'frontend/producto.html';
-  } else if (relPath === 'muro.html' || relPath === 'muro') {
-    relPath = 'desliza.html';
-  } else if (relPath.startsWith('assets/')) {
-    relPath = `frontend/${relPath}`;
-  }
-  if (!path.extname(relPath)) {
-    relPath = `${relPath}.html`;
-  }
-
-  const filePath = path.resolve(ROOT, relPath);
-  if (!filePath.startsWith(ROOT)) {
-    res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
-    res.end('Forbidden');
+  const filePath = resolveStatic(urlPath);
+  if (!filePath) {
+    notFound(res);
     return;
   }
 
   fs.readFile(filePath, (err, data) => {
     if (err) {
-      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-      res.end('Not Found');
+      notFound(res);
       return;
     }
     const ext = path.extname(filePath).toLowerCase();
     res.writeHead(200, {
       'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
-      'Cache-Control': 'no-cache'
+      'Cache-Control': filePath.startsWith(ASSETS_DIR + path.sep) ? 'public, max-age=86400' : 'no-cache'
     });
     res.end(data);
   });
