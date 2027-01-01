@@ -16,14 +16,25 @@
     return cleaned || 'San Pedro Cholula';
   }
 
+  function readSavedCodes() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem('at_saved_ads') || '[]');
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
   const state = {
     radiusKm: sanitizeRadius(localStorage.getItem('at_radius_km') || 30),
     zoneLabel: sanitizeZoneText(localStorage.getItem('at_zone_label') || 'San Pedro Cholula'),
     usingGeoApprox: false,
+    sortBy: 'nearest',
+    savedCodes: readSavedCodes(),
     activeItem: null
   };
 
-  function buildModals() {
+  function buildDetailModal() {
     const detailBackdrop = document.createElement('div');
     detailBackdrop.className = 'detail-backdrop';
     detailBackdrop.id = 'itemDetailBackdrop';
@@ -35,7 +46,68 @@
       <div class="detail-dialog">
         <div class="detail-topbar">
           <span class="mono-badge" id="detailModeBadge">DETALLE</span>
-          <button type="button" class="detail-close" id="detailCloseBtn" aria-label="Cerrar detalle">Cerrar</button>
+
+          <div class="detail-topbar-actions">
+            <button
+              type="button"
+              class="detail-menu-btn"
+              id="detailMenuBtn"
+              aria-label="Abrir menú de Marketplace"
+              aria-expanded="false"
+              aria-controls="detailDrawerMenu"
+            >☰</button>
+            <button type="button" class="detail-close" id="detailCloseBtn" aria-label="Cerrar detalle">Cerrar</button>
+          </div>
+
+          <div class="detail-drawer-menu" id="detailDrawerMenu" role="menu" aria-label="Opciones de Marketplace">
+            <div class="drawer-section">
+              <span class="drawer-section-title">Ubicación y radio</span>
+              <div class="radius-pills" id="drawerRadiusPills">
+                ${ALLOWED_RADII.map((km) => `<button type="button" class="radius-pill" data-km="${km}">${km} km</button>`).join('')}
+              </div>
+              <input
+                type="text"
+                id="drawerZoneInput"
+                class="radius-input"
+                placeholder="Municipio, zona o CP"
+                maxlength="60"
+                autocomplete="postal-code"
+                aria-label="Zona manual o municipio"
+              >
+              <div class="radius-actions">
+                <button type="button" class="btn" id="drawerGeoBtn">Usar GPS</button>
+                <button type="button" class="btn btn-solid" id="drawerApplyZoneBtn">Aplicar</button>
+              </div>
+              <div class="radius-status" id="drawerZoneStatus" aria-live="polite"></div>
+            </div>
+
+            <div class="drawer-section">
+              <button type="button" class="drawer-item" id="drawerPublishBtn">
+                <span>Publicar anuncio</span>
+                <span class="mono-badge">+</span>
+              </button>
+              <button type="button" class="drawer-item" id="drawerSavedBtn">
+                <span id="drawerSavedLabel">Guardados</span>
+                <span class="mono-badge tabular" id="drawerSavedCount">0</span>
+              </button>
+            </div>
+
+            <div class="drawer-section">
+              <span class="drawer-section-title">Ordenar</span>
+              <div class="drawer-sort-row" id="drawerSortRow">
+                <button type="button" class="drawer-sort-btn is-active" data-sort="nearest">Más cercanos</button>
+                <button type="button" class="drawer-sort-btn" data-sort="price">Menor precio</button>
+                <button type="button" class="drawer-sort-btn" data-sort="recent">Más recientes</button>
+              </div>
+            </div>
+
+            <div class="drawer-section">
+              <button type="button" class="drawer-item drawer-report-btn" id="drawerReportBtn">
+                <span>Reportar anuncio</span>
+                <span aria-hidden="true">!</span>
+              </button>
+            </div>
+          </div>
         </div>
 
         <div class="detail-grid">
@@ -58,7 +130,7 @@
             <h2 class="detail-title" id="detailItemTitle">Plantilla de artículo</h2>
 
             <div class="detail-code-row">
-              <span class="mono-badge" id="detailItemCode">Cód. AT-XX-00</span>
+              <span class="mono-badge" id="detailItemCode">Cód. AT-MK-02</span>
               <span class="mono-badge mono-badge--oak" id="detailStatusBadge">DISPONIBLE</span>
             </div>
 
@@ -68,21 +140,20 @@
                 <span class="detail-zone-value" id="detailZoneDistance">~12 km aprox. · San Pedro Cholula</span>
                 <span class="detail-zone-note" id="detailZoneNote">Referencia general por municipio (sin dirección exacta).</span>
               </div>
-              <button type="button" class="btn" id="openRadiusBtn">Cambiar radio</button>
             </div>
 
-            <button type="button" class="detail-cta" id="detailPrimaryCta">Agregar al 🛒</button>
+            <button type="button" class="detail-cta" id="detailPrimaryCta">Contactar</button>
             <div class="detail-cta-feedback" id="detailCtaFeedback" aria-live="polite"></div>
 
             <div class="detail-section-card">
               <span class="detail-section-label">Descripción</span>
-              <p class="detail-desc-text" id="detailItemDesc">Espacio reservado para descripción técnica, medidas y condiciones de entrega sobre pedido.</p>
+              <p class="detail-desc-text" id="detailItemDesc">Plantilla de anuncio entre productores. Revisa zona aproximada y condiciones antes de contactar.</p>
             </div>
 
             <div class="detail-vendor-card">
-              <span class="detail-vendor-avatar" id="detailVendorAvatar" aria-hidden="true">G</span>
+              <span class="detail-vendor-avatar" id="detailVendorAvatar" aria-hidden="true">M</span>
               <div class="detail-vendor-meta">
-                <span class="detail-vendor-name" id="detailVendorName">Origen / Vendedor</span>
+                <span class="detail-vendor-name" id="detailVendorName">Productor verificado (plantilla)</span>
                 <span class="detail-vendor-sub" id="detailVendorSub">Cobertura regional · Referencia general</span>
               </div>
             </div>
@@ -99,49 +170,20 @@
       </div>
     `;
 
-    const radiusBackdrop = document.createElement('div');
-    radiusBackdrop.className = 'radius-backdrop';
-    radiusBackdrop.id = 'radiusModalBackdrop';
-    radiusBackdrop.setAttribute('role', 'dialog');
-    radiusBackdrop.setAttribute('aria-modal', 'true');
-    radiusBackdrop.setAttribute('aria-labelledby', 'radiusModalTitle');
-
-    radiusBackdrop.innerHTML = `
-      <div class="radius-dialog">
-        <div class="detail-topbar">
-          <span class="mono-badge" id="radiusModalTitle">UBICACIÓN Y RADIO</span>
-          <button type="button" class="detail-close" id="radiusCloseBtn" aria-label="Cerrar ubicación y radio">Cerrar</button>
-        </div>
-
-        <div style="display: flex; flex-direction: column; gap: 8px;">
-          <span class="detail-section-label">Radio de búsqueda (km)</span>
-          <div class="radius-pills" id="radiusPills">
-            ${ALLOWED_RADII.map((km) => `<button type="button" class="radius-pill" data-km="${km}">${km} km</button>`).join('')}
-          </div>
-        </div>
-
-        <div style="display: flex; flex-direction: column; gap: 8px;">
-          <label for="manualZoneInput" class="detail-section-label">Zona manual / municipio o CP</label>
-          <input type="text" id="manualZoneInput" class="radius-input" placeholder="Ej. San Pedro Cholula o 72760" maxlength="60" autocomplete="postal-code">
-        </div>
-
-        <div class="radius-actions">
-          <button type="button" class="btn" id="useGeoBtn">Usar mi ubicación</button>
-          <button type="button" class="btn btn-solid" id="saveRadiusBtn">Aplicar</button>
-        </div>
-
-        <div class="radius-status" id="radiusStatus" aria-live="polite"></div>
-
-        <p class="radius-privacy-note">Por privacidad, nunca mostramos coordenadas exactas ni domicilio. Todas las distancias se calculan de forma aproximada.</p>
-      </div>
-    `;
-
     document.body.appendChild(detailBackdrop);
-    document.body.appendChild(radiusBackdrop);
-    return { detailBackdrop, radiusBackdrop };
+    return detailBackdrop;
   }
 
-  const { detailBackdrop, radiusBackdrop } = buildModals();
+  const detailBackdrop = buildDetailModal();
+
+  const detailMenuBtn = document.getElementById('detailMenuBtn');
+  const detailDrawerMenu = document.getElementById('detailDrawerMenu');
+  const drawerRadiusPills = document.querySelectorAll('#drawerRadiusPills .radius-pill');
+  const drawerZoneInput = document.getElementById('drawerZoneInput');
+  const drawerZoneStatus = document.getElementById('drawerZoneStatus');
+  const drawerSavedCount = document.getElementById('drawerSavedCount');
+  const drawerSavedLabel = document.getElementById('drawerSavedLabel');
+  const drawerSortBtns = document.querySelectorAll('#drawerSortRow .drawer-sort-btn');
 
   const detailMainFrame = document.getElementById('detailMainFrame');
   const detailThumbs = document.querySelectorAll('#detailThumbs .detail-thumb');
@@ -160,24 +202,56 @@
   const detailNearbyRadiusBadge = document.getElementById('detailNearbyRadiusBadge');
   const detailNearbyStrip = document.getElementById('detailNearbyStrip');
 
-  const radiusPills = document.querySelectorAll('#radiusPills .radius-pill');
-  const manualZoneInput = document.getElementById('manualZoneInput');
-  const radiusStatus = document.getElementById('radiusStatus');
+  function toggleDrawer(forceOpen) {
+    const nextOpen = typeof forceOpen === 'boolean'
+      ? forceOpen
+      : !detailDrawerMenu.classList.contains('is-open');
+    detailDrawerMenu.classList.toggle('is-open', nextOpen);
+    detailMenuBtn.setAttribute('aria-expanded', String(nextOpen));
+    if (nextOpen) {
+      drawerZoneInput.value = state.zoneLabel;
+      syncRadiusPills(state.radiusKm);
+      syncSavedUI();
+    }
+  }
 
   function syncRadiusPills(km) {
-    radiusPills.forEach((pill) => {
+    drawerRadiusPills.forEach((pill) => {
       pill.classList.toggle('is-active', Number(pill.dataset.km) === km);
     });
   }
 
+  function syncSavedUI() {
+    drawerSavedCount.textContent = String(state.savedCodes.length);
+    const activeCode = state.activeItem ? state.activeItem.code : '';
+    const isSaved = activeCode && state.savedCodes.includes(activeCode);
+    drawerSavedLabel.textContent = isSaved ? 'Guardados (actual guardado)' : 'Guardados';
+  }
+
   function updateZoneDisplay() {
     const itemKm = state.activeItem ? Math.min(state.activeItem.approxKm, state.radiusKm) : 12;
-    const distanceText = `~${itemKm} km aprox. · ${state.zoneLabel}`;
-    detailZoneDistance.textContent = distanceText;
+    detailZoneDistance.textContent = `~${itemKm} km aprox. · ${state.zoneLabel}`;
     detailZoneNote.textContent = state.usingGeoApprox
-      ? 'Ubicación aproximada del navegador (coordenadas exactas ocultas).'
-      : 'Referencia general por zona manual o municipio (sin dirección exacta).';
+      ? 'Ubicación aproximada del navegador (sin coordenadas ni dirección exacta).'
+      : 'Referencia general por municipio (sin dirección exacta).';
     detailNearbyRadiusBadge.textContent = `RADIO ${state.radiusKm} km`;
+  }
+
+  function parsePriceNumber(priceStr) {
+    const num = Number(String(priceStr || '').replace(/[^0-9.]/g, ''));
+    return Number.isFinite(num) ? num : 0;
+  }
+
+  function sortItems(items) {
+    const copy = [...items];
+    if (state.sortBy === 'price') {
+      copy.sort((a, b) => parsePriceNumber(a.price) - parsePriceNumber(b.price));
+    } else if (state.sortBy === 'recent') {
+      copy.reverse();
+    } else {
+      copy.sort((a, b) => a.approxKm - b.approxKm);
+    }
+    return copy;
   }
 
   async function loadNearbyItems() {
@@ -189,13 +263,13 @@
       const res = await fetch(`/api/nearby?radius=${encodeURIComponent(safeRadius)}&zone=${encodeURIComponent(safeZone)}`);
       if (!res.ok) throw new Error('nearby unavailable');
       const data = await res.json();
-      const items = Array.isArray(data.items) ? data.items : [];
+      const items = sortItems(Array.isArray(data.items) ? data.items : []);
 
       if (!items.length) {
         const empty = document.createElement('div');
         empty.className = 'nearby-card';
         empty.style.gridColumn = '1 / -1';
-        empty.innerHTML = '<span class="nearby-card-meta">Sin plantillas en este radio. Prueba ampliar km en Cambiar radio.</span>';
+        empty.innerHTML = '<span class="nearby-card-meta">Sin plantillas en este radio. Ajusta km desde el menú ☰.</span>';
         detailNearbyStrip.appendChild(empty);
         return;
       }
@@ -231,10 +305,25 @@
     }
   }
 
+  function applyZoneAndRadius(km, zoneText, fromGeo) {
+    state.radiusKm = sanitizeRadius(km);
+    state.zoneLabel = sanitizeZoneText(zoneText);
+    state.usingGeoApprox = Boolean(fromGeo);
+    try {
+      localStorage.setItem('at_radius_km', String(state.radiusKm));
+      localStorage.setItem('at_zone_label', state.zoneLabel);
+    } catch {
+      // Ignore storage errors
+    }
+    syncRadiusPills(state.radiusKm);
+    updateZoneDisplay();
+    loadNearbyItems();
+  }
+
   function openItemDetail(item) {
     state.activeItem = {
-      code: item.code || 'AT-XX-00',
-      title: item.title || 'Plantilla de artículo',
+      code: item.code || 'AT-MK-02',
+      title: item.title || 'Plantilla de anuncio',
       price: item.price || '$0.00',
       approxKm: sanitizeRadius(item.approxKm || 12),
       zone: sanitizeZoneText(item.zone || state.zoneLabel),
@@ -259,41 +348,144 @@
 
     detailThumbs.forEach((t, idx) => t.classList.toggle('is-active', idx === 0));
     detailMainFrame.textContent = 'VISTA 1 · 4:3';
+    drawerZoneStatus.textContent = '';
+    drawerZoneStatus.className = 'radius-status';
 
+    toggleDrawer(false);
+    syncSavedUI();
     updateZoneDisplay();
     loadNearbyItems();
     detailBackdrop.classList.add('is-open');
   }
 
   function closeItemDetail() {
+    toggleDrawer(false);
     detailBackdrop.classList.remove('is-open');
   }
 
-  function openRadiusModal() {
-    manualZoneInput.value = state.zoneLabel;
-    radiusStatus.textContent = '';
-    radiusStatus.className = 'radius-status';
-    syncRadiusPills(state.radiusKm);
-    radiusBackdrop.classList.add('is-open');
-  }
+  detailMenuBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleDrawer();
+  });
 
-  function closeRadiusModal() {
-    radiusBackdrop.classList.remove('is-open');
-  }
+  document.getElementById('detailCloseBtn').addEventListener('click', closeItemDetail);
 
-  function applyZoneAndRadius(km, zoneText, fromGeo) {
-    state.radiusKm = sanitizeRadius(km);
-    state.zoneLabel = sanitizeZoneText(zoneText);
-    state.usingGeoApprox = Boolean(fromGeo);
-    try {
-      localStorage.setItem('at_radius_km', String(state.radiusKm));
-      localStorage.setItem('at_zone_label', state.zoneLabel);
-    } catch {
-      // Ignore storage errors in private contexts
+  detailBackdrop.addEventListener('click', (e) => {
+    if (e.target === detailBackdrop) {
+      closeItemDetail();
+      return;
     }
-    updateZoneDisplay();
-    loadNearbyItems();
-  }
+    if (
+      detailDrawerMenu.classList.contains('is-open') &&
+      !detailDrawerMenu.contains(e.target) &&
+      !detailMenuBtn.contains(e.target)
+    ) {
+      toggleDrawer(false);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (detailDrawerMenu.classList.contains('is-open')) {
+        toggleDrawer(false);
+      } else if (detailBackdrop.classList.contains('is-open')) {
+        closeItemDetail();
+      }
+    }
+  });
+
+  drawerRadiusPills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      const safeKm = sanitizeRadius(pill.dataset.km);
+      const zone = sanitizeZoneText(drawerZoneInput.value || state.zoneLabel);
+      applyZoneAndRadius(safeKm, zone, state.usingGeoApprox);
+      drawerZoneStatus.textContent = `Radio actualizado: ${safeKm} km aprox.`;
+      drawerZoneStatus.className = 'radius-status is-ok';
+    });
+  });
+
+  document.getElementById('drawerApplyZoneBtn').addEventListener('click', () => {
+    const activePill = document.querySelector('#drawerRadiusPills .radius-pill.is-active');
+    const chosenKm = activePill ? sanitizeRadius(activePill.dataset.km) : state.radiusKm;
+    const manualZone = sanitizeZoneText(drawerZoneInput.value || state.zoneLabel);
+    applyZoneAndRadius(chosenKm, manualZone, false);
+    drawerZoneStatus.textContent = `Zona aplicada: ${manualZone} (${chosenKm} km aprox.).`;
+    drawerZoneStatus.className = 'radius-status is-ok';
+  });
+
+  document.getElementById('drawerGeoBtn').addEventListener('click', () => {
+    if (!navigator.geolocation) {
+      drawerZoneStatus.textContent = 'Ubicación no disponible. Escribe tu zona o municipio manual.';
+      drawerZoneStatus.className = 'radius-status is-alert';
+      drawerZoneInput.focus();
+      return;
+    }
+    drawerZoneStatus.textContent = 'Solicitando permiso de ubicación...';
+    drawerZoneStatus.className = 'radius-status';
+    navigator.geolocation.getCurrentPosition(
+      () => {
+        const activePill = document.querySelector('#drawerRadiusPills .radius-pill.is-active');
+        const chosenKm = activePill ? sanitizeRadius(activePill.dataset.km) : state.radiusKm;
+        const zone = sanitizeZoneText(drawerZoneInput.value || state.zoneLabel);
+        applyZoneAndRadius(chosenKm, zone, true);
+        drawerZoneStatus.textContent = 'Ubicación aproximada aplicada (sin coordenadas exactas).';
+        drawerZoneStatus.className = 'radius-status is-ok';
+      },
+      () => {
+        drawerZoneStatus.textContent = 'Permiso denegado. Usa tu municipio o CP manual sin bloqueo.';
+        drawerZoneStatus.className = 'radius-status is-alert';
+        drawerZoneInput.focus();
+      },
+      { enableHighAccuracy: false, timeout: 7000, maximumAge: 300000 }
+    );
+  });
+
+  document.getElementById('drawerPublishBtn').addEventListener('click', () => {
+    closeItemDetail();
+    const publishModal = document.getElementById('publishModal');
+    if (publishModal) {
+      publishModal.classList.add('is-open');
+    } else {
+      window.location.href = '/marketplace.html';
+    }
+  });
+
+  document.getElementById('drawerSavedBtn').addEventListener('click', () => {
+    if (!state.activeItem) return;
+    const code = state.activeItem.code;
+    const idx = state.savedCodes.indexOf(code);
+    if (idx >= 0) {
+      state.savedCodes.splice(idx, 1);
+      detailCtaFeedback.textContent = `Quitado de Guardados · Cód. ${code}`;
+    } else {
+      state.savedCodes.push(code);
+      detailCtaFeedback.textContent = `Guardado · Cód. ${code}`;
+    }
+    try {
+      localStorage.setItem('at_saved_ads', JSON.stringify(state.savedCodes));
+    } catch {
+      // Ignore storage errors
+    }
+    syncSavedUI();
+  });
+
+  drawerSortBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      drawerSortBtns.forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      state.sortBy = btn.dataset.sort || 'nearest';
+      loadNearbyItems();
+    });
+  });
+
+  document.getElementById('drawerReportBtn').addEventListener('click', () => {
+    toggleDrawer(false);
+    detailCtaFeedback.style.color = 'var(--cost-alert)';
+    detailCtaFeedback.textContent = 'Reporte registrado como plantilla (sin envío real todavía).';
+    setTimeout(() => {
+      detailCtaFeedback.style.color = '';
+    }, 3500);
+  });
 
   detailThumbs.forEach((thumb) => {
     thumb.addEventListener('click', () => {
@@ -310,80 +502,9 @@
     }
     const counter = document.getElementById('cartCounter');
     if (counter) {
-      const next = Math.max(0, Number(counter.textContent) || 0) + 1;
-      counter.textContent = String(next);
+      counter.textContent = String((Number(counter.textContent) || 0) + 1);
     }
     detailCtaFeedback.textContent = `Agregado al 🛒 (${state.activeItem ? `Cód. ${state.activeItem.code}` : 'ítems'}).`;
-  });
-
-  document.getElementById('detailCloseBtn').addEventListener('click', closeItemDetail);
-  document.getElementById('openRadiusBtn').addEventListener('click', openRadiusModal);
-  document.getElementById('radiusCloseBtn').addEventListener('click', closeRadiusModal);
-
-  detailBackdrop.addEventListener('click', (e) => {
-    if (e.target === detailBackdrop) closeItemDetail();
-  });
-
-  radiusBackdrop.addEventListener('click', (e) => {
-    if (e.target === radiusBackdrop) closeRadiusModal();
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      if (radiusBackdrop.classList.contains('is-open')) {
-        closeRadiusModal();
-      } else if (detailBackdrop.classList.contains('is-open')) {
-        closeItemDetail();
-      }
-    }
-  });
-
-  radiusPills.forEach((pill) => {
-    pill.addEventListener('click', () => {
-      const safeKm = sanitizeRadius(pill.dataset.km);
-      syncRadiusPills(safeKm);
-      radiusStatus.textContent = `Radio seleccionado: ${safeKm} km aprox.`;
-      radiusStatus.className = 'radius-status';
-    });
-  });
-
-  document.getElementById('saveRadiusBtn').addEventListener('click', () => {
-    const activePill = document.querySelector('#radiusPills .radius-pill.is-active');
-    const chosenKm = activePill ? sanitizeRadius(activePill.dataset.km) : state.radiusKm;
-    const manualZone = sanitizeZoneText(manualZoneInput.value || state.zoneLabel);
-    applyZoneAndRadius(chosenKm, manualZone, false);
-    radiusStatus.textContent = `Zona aplicada: ${manualZone} (${chosenKm} km aprox.).`;
-    radiusStatus.className = 'radius-status is-ok';
-    setTimeout(closeRadiusModal, 350);
-  });
-
-  document.getElementById('useGeoBtn').addEventListener('click', () => {
-    if (!navigator.geolocation) {
-      radiusStatus.textContent = 'Tu navegador no permite ubicación automática. Usa la zona manual.';
-      radiusStatus.className = 'radius-status is-alert';
-      manualZoneInput.focus();
-      return;
-    }
-
-    radiusStatus.textContent = 'Solicitando permiso de ubicación...';
-    radiusStatus.className = 'radius-status';
-
-    navigator.geolocation.getCurrentPosition(
-      () => {
-        const activePill = document.querySelector('#radiusPills .radius-pill.is-active');
-        const chosenKm = activePill ? sanitizeRadius(activePill.dataset.km) : state.radiusKm;
-        const zone = sanitizeZoneText(manualZoneInput.value || state.zoneLabel || 'Zona detectada');
-        applyZoneAndRadius(chosenKm, zone, true);
-        radiusStatus.textContent = `Ubicación aplicada en forma aproximada (sin mostrar coordenadas).`;
-        radiusStatus.className = 'radius-status is-ok';
-      },
-      () => {
-        radiusStatus.textContent = 'Permiso denegado o no disponible. Continúa con tu zona manual o CP sin bloqueo.';
-        radiusStatus.className = 'radius-status is-alert';
-        manualZoneInput.focus();
-      },
-      { enableHighAccuracy: false, timeout: 7000, maximumAge: 300000 }
-    );
   });
 
   // Sincroniza selector de municipio de sub-barra en Tienda
@@ -426,11 +547,12 @@
     });
   });
 
-  // Enlazar tarjetas de Marketplace
+  // Enlazar tarjetas de Marketplace hacia el modal rápido con menú ☰
   document.querySelectorAll('.market-card').forEach((card, index) => {
     const priceText = card.querySelector('.mono')?.textContent || '$0.00';
+    const num = String(index + 1).padStart(2, '0');
     const item = {
-      code: `AT-MK-0${index + 1}`,
+      code: `AT-MK-${num}`,
       title: `Anuncio plantilla ${index + 1}`,
       price: priceText,
       approxKm: 6 + (index % 5) * 9,
