@@ -25,9 +25,9 @@
             type="search"
             id="storeSearchInput"
             class="search-input"
-            placeholder="Buscar insumos, SKU o categoría..."
+            placeholder="Buscar por nombre o código (AT-XX-00)..."
             autocomplete="off"
-            aria-label="Buscar en Tienda"
+            aria-label="Buscar en Tienda por nombre o código corto"
           >
         </div>
         <div class="search-suggestions" aria-label="Sugerencias de búsqueda">
@@ -40,6 +40,7 @@
             <button type="button" class="suggest-chip" data-query="Cercos">Cercos</button>
             <button type="button" class="suggest-chip" data-query="Botiquín">Botiquín</button>
             <button type="button" class="suggest-chip" data-query="Postura">Postura</button>
+            <button type="button" class="suggest-chip mono" data-query="AT-XX-00">AT-XX-00</button>
           </div>
         </div>
       </div>
@@ -51,11 +52,6 @@
           <a href="../muro.html" class="nav-link">Muro</a>
           <a href="../foros.html" class="nav-link">Foros</a>
         </nav>
-
-        <button type="button" class="cart-pill" aria-label="Carrito de compras">
-          <span>Carrito</span>
-          <span class="cart-count tabular" id="cartCounter">0</span>
-        </button>
       </div>
     </div>
   </header>
@@ -124,9 +120,16 @@
         </select>
       </div>
 
-      <div class="view-toggle" role="group" aria-label="Selector de vista">
-        <button type="button" class="view-btn is-active" data-view="grid">Cuadrícula</button>
-        <button type="button" class="view-btn" data-view="list">Lista</button>
+      <div class="subbar-utils">
+        <div class="view-toggle" role="group" aria-label="Selector de vista">
+          <button type="button" class="view-btn is-active" data-view="grid">Cuadrícula</button>
+          <button type="button" class="view-btn" data-view="list">Lista</button>
+        </div>
+
+        <button type="button" class="cart-pill" aria-label="Carrito de compras">
+          <span aria-hidden="true">🛒</span>
+          <span class="cart-count tabular" id="cartCounter">0</span>
+        </button>
       </div>
     </div>
   </div>
@@ -172,16 +175,16 @@
       </section>
 
       <!-- 2. Grid principal -->
-      <section class="section-block" aria-label="Catálogo de productos">
+      <section class="section-block" aria-label="Ofertas y destacados">
         <div class="section-head">
-          <h1 class="section-title">Catálogo</h1>
-          <span class="mono-badge tabular">8 PLANTILLAS</span>
+          <h1 class="section-title">Ofertas y destacados</h1>
+          <span class="mono-badge mono-badge--oak tabular">8 PLANTILLAS</span>
         </div>
         <div class="product-grid" id="productGrid">
           <article class="product-card">
             <div class="product-card-top">
               <span class="mono-badge shimmer">CATEGORÍA</span>
-              <span class="mono-badge">STOCK</span>
+              <span class="mono-badge mono-badge--oak">STOCK</span>
             </div>
             <div class="product-frame">
               <div class="product-frame-object shimmer">4:3 · CONTAIN</div>
@@ -189,7 +192,7 @@
             <div class="product-body">
               <div class="sk-line sk-line--lg shimmer"></div>
               <div class="sk-line sk-line--md shimmer"></div>
-              <span class="product-sku">SKU-0000</span>
+              <span class="product-code">Cód. AT-XX-00</span>
               <div class="product-price-row">
                 <span class="product-price">$0.00</span>
                 <span class="product-tax">IVA incl.</span>
@@ -204,7 +207,7 @@
           <article class="product-card">
             <div class="product-card-top">
               <span class="mono-badge shimmer">CATEGORÍA</span>
-              <span class="mono-badge">STOCK</span>
+              <span class="mono-badge mono-badge--oak">STOCK</span>
             </div>
             <div class="product-frame">
               <div class="product-frame-object shimmer">4:3 · CONTAIN</div>
@@ -212,7 +215,7 @@
             <div class="product-body">
               <div class="sk-line sk-line--lg shimmer"></div>
               <div class="sk-line sk-line--md shimmer"></div>
-              <span class="product-sku">SKU-0000</span>
+              <span class="product-code">Cód. AT-XX-00</span>
               <div class="product-price-row">
                 <span class="product-price">$0.00</span>
                 <span class="product-tax">IVA incl.</span>
@@ -227,7 +230,7 @@
           <article class="product-card">
             <div class="product-card-top">
               <span class="mono-badge shimmer">CATEGORÍA</span>
-              <span class="mono-badge">STOCK</span>
+              <span class="mono-badge mono-badge--oak">STOCK</span>
             </div>
             <div class="product-frame">
               <div class="product-frame-object shimmer">4:3 · CONTAIN</div>
@@ -235,7 +238,7 @@
             <div class="product-body">
               <div class="sk-line sk-line--lg shimmer"></div>
               <div class="sk-line sk-line--md shimmer"></div>
-              <span class="product-sku">SKU-0000</span>
+              <span class="product-code">Cód. AT-XX-00</span>
               <div class="product-price-row">
                 <span class="product-price">$0.00</span>
                 <span class="product-tax">IVA incl.</span>
@@ -250,7 +253,7 @@
           <article class="product-card">
             <div class="product-card-top">
               <span class="mono-badge shimmer">CATEGORÍA</span>
-              <span class="mono-badge">STOCK</span>
+              <span class="mono-badge mono-badge--oak">STOCK</span>
             </div>
             <div class="product-frame">
               <div class="product-frame-object shimmer">4:3 · CONTAIN</div>
@@ -258,7 +261,7 @@
             <div class="product-body">
               <div class="sk-line sk-line--lg shimmer"></div>
               <div class="sk-line sk-line--md shimmer"></div>
-              <span class="product-sku">SKU-0000</span>
+              <span class="product-code">Cód. AT-XX-00</span>
               <div class="product-price-row">
                 <span class="product-price">$0.00</span>
                 <span class="product-tax">IVA incl.</span>
@@ -273,7 +276,7 @@
           <article class="product-card">
             <div class="product-card-top">
               <span class="mono-badge shimmer">CATEGORÍA</span>
-              <span class="mono-badge">STOCK</span>
+              <span class="mono-badge mono-badge--oak">STOCK</span>
             </div>
             <div class="product-frame">
               <div class="product-frame-object shimmer">4:3 · CONTAIN</div>
@@ -281,7 +284,7 @@
             <div class="product-body">
               <div class="sk-line sk-line--lg shimmer"></div>
               <div class="sk-line sk-line--md shimmer"></div>
-              <span class="product-sku">SKU-0000</span>
+              <span class="product-code">Cód. AT-XX-00</span>
               <div class="product-price-row">
                 <span class="product-price">$0.00</span>
                 <span class="product-tax">IVA incl.</span>
@@ -296,7 +299,7 @@
           <article class="product-card">
             <div class="product-card-top">
               <span class="mono-badge shimmer">CATEGORÍA</span>
-              <span class="mono-badge">STOCK</span>
+              <span class="mono-badge mono-badge--oak">STOCK</span>
             </div>
             <div class="product-frame">
               <div class="product-frame-object shimmer">4:3 · CONTAIN</div>
@@ -304,7 +307,7 @@
             <div class="product-body">
               <div class="sk-line sk-line--lg shimmer"></div>
               <div class="sk-line sk-line--md shimmer"></div>
-              <span class="product-sku">SKU-0000</span>
+              <span class="product-code">Cód. AT-XX-00</span>
               <div class="product-price-row">
                 <span class="product-price">$0.00</span>
                 <span class="product-tax">IVA incl.</span>
@@ -319,7 +322,7 @@
           <article class="product-card">
             <div class="product-card-top">
               <span class="mono-badge shimmer">CATEGORÍA</span>
-              <span class="mono-badge">STOCK</span>
+              <span class="mono-badge mono-badge--oak">STOCK</span>
             </div>
             <div class="product-frame">
               <div class="product-frame-object shimmer">4:3 · CONTAIN</div>
@@ -327,7 +330,7 @@
             <div class="product-body">
               <div class="sk-line sk-line--lg shimmer"></div>
               <div class="sk-line sk-line--md shimmer"></div>
-              <span class="product-sku">SKU-0000</span>
+              <span class="product-code">Cód. AT-XX-00</span>
               <div class="product-price-row">
                 <span class="product-price">$0.00</span>
                 <span class="product-tax">IVA incl.</span>
@@ -342,7 +345,7 @@
           <article class="product-card">
             <div class="product-card-top">
               <span class="mono-badge shimmer">CATEGORÍA</span>
-              <span class="mono-badge">STOCK</span>
+              <span class="mono-badge mono-badge--oak">STOCK</span>
             </div>
             <div class="product-frame">
               <div class="product-frame-object shimmer">4:3 · CONTAIN</div>
@@ -350,7 +353,7 @@
             <div class="product-body">
               <div class="sk-line sk-line--lg shimmer"></div>
               <div class="sk-line sk-line--md shimmer"></div>
-              <span class="product-sku">SKU-0000</span>
+              <span class="product-code">Cód. AT-XX-00</span>
               <div class="product-price-row">
                 <span class="product-price">$0.00</span>
                 <span class="product-tax">IVA incl.</span>

@@ -5,6 +5,7 @@
   --border-color: #DFDCD4;
   --border-hover: #C8C2B6;
   --accent-red: #DC2626;
+  --accent-oak: #1F4D36;
   --text-primary: #18181B;
   --text-secondary: #52525B;
   --text-muted: #71717A;
@@ -298,7 +299,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 38px;
+  height: 36px;
   padding: 0 12px;
   border-radius: var(--radius-sm);
   background-color: var(--bg-card);
@@ -311,7 +312,7 @@ button {
 }
 
 .cart-pill:hover {
-  border-color: var(--border-hover);
+  border-color: var(--accent-oak);
   transform: translateY(-1px);
 }
 
@@ -323,12 +324,20 @@ button {
   height: 22px;
   padding: 0 6px;
   border-radius: 6px;
-  background-color: var(--bg-well);
-  border: 1px solid var(--border-color);
+  background-color: var(--accent-oak);
+  border: 1px solid var(--accent-oak);
+  color: var(--bg-card);
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+}
+
+.subbar-utils {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 /* Sub-barra */
@@ -554,10 +563,11 @@ button {
   gap: 8px;
 }
 
-.product-sku {
+.product-code {
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  color: var(--text-muted);
+  color: var(--accent-oak);
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 
@@ -616,14 +626,20 @@ button {
 }
 
 .btn-solid {
-  background-color: var(--text-primary);
-  border-color: var(--text-primary);
+  background-color: var(--accent-oak);
+  border-color: var(--accent-oak);
   color: var(--bg-card);
 }
 
 .btn-solid:hover {
-  background-color: #27272A;
-  border-color: #27272A;
+  background-color: #183E2B;
+  border-color: #183E2B;
+}
+
+.mono-badge--oak {
+  color: var(--accent-oak);
+  border-color: rgba(31, 77, 54, 0.3);
+  background-color: rgba(31, 77, 54, 0.06);
 }
 
 /* 3. Franja "Desde los Foros" */
