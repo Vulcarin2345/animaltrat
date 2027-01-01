@@ -46,68 +46,7 @@
       <div class="detail-dialog">
         <div class="detail-topbar">
           <span class="mono-badge" id="detailModeBadge">DETALLE</span>
-
-          <div class="detail-topbar-actions">
-            <button
-              type="button"
-              class="detail-menu-btn"
-              id="detailMenuBtn"
-              aria-label="Abrir menú de Marketplace"
-              aria-expanded="false"
-              aria-controls="detailDrawerMenu"
-            >☰</button>
-            <button type="button" class="detail-close" id="detailCloseBtn" aria-label="Cerrar detalle">Cerrar</button>
-          </div>
-
-          <div class="detail-drawer-menu" id="detailDrawerMenu" role="menu" aria-label="Opciones de Marketplace">
-            <div class="drawer-section">
-              <span class="drawer-section-title">Ubicación y radio</span>
-              <div class="radius-pills" id="drawerRadiusPills">
-                ${ALLOWED_RADII.map((km) => `<button type="button" class="radius-pill" data-km="${km}">${km} km</button>`).join('')}
-              </div>
-              <input
-                type="text"
-                id="drawerZoneInput"
-                class="radius-input"
-                placeholder="Municipio, zona o CP"
-                maxlength="60"
-                autocomplete="postal-code"
-                aria-label="Zona manual o municipio"
-              >
-              <div class="radius-actions">
-                <button type="button" class="btn" id="drawerGeoBtn">Usar GPS</button>
-                <button type="button" class="btn btn-solid" id="drawerApplyZoneBtn">Aplicar</button>
-              </div>
-              <div class="radius-status" id="drawerZoneStatus" aria-live="polite"></div>
-            </div>
-
-            <div class="drawer-section">
-              <button type="button" class="drawer-item" id="drawerPublishBtn">
-                <span>Publicar anuncio</span>
-                <span class="mono-badge">+</span>
-              </button>
-              <button type="button" class="drawer-item" id="drawerSavedBtn">
-                <span id="drawerSavedLabel">Guardados</span>
-                <span class="mono-badge tabular" id="drawerSavedCount">0</span>
-              </button>
-            </div>
-
-            <div class="drawer-section">
-              <span class="drawer-section-title">Ordenar</span>
-              <div class="drawer-sort-row" id="drawerSortRow">
-                <button type="button" class="drawer-sort-btn is-active" data-sort="nearest">Más cercanos</button>
-                <button type="button" class="drawer-sort-btn" data-sort="price">Menor precio</button>
-                <button type="button" class="drawer-sort-btn" data-sort="recent">Más recientes</button>
-              </div>
-            </div>
-
-            <div class="drawer-section">
-              <button type="button" class="drawer-item drawer-report-btn" id="drawerReportBtn">
-                <span>Reportar anuncio</span>
-                <span aria-hidden="true">!</span>
-              </button>
-            </div>
-          </div>
+          <button type="button" class="detail-close" id="detailCloseBtn" aria-label="Cerrar detalle">Cerrar</button>
         </div>
 
         <div class="detail-grid">
@@ -176,8 +115,10 @@
 
   const detailBackdrop = buildDetailModal();
 
-  const detailMenuBtn = document.getElementById('detailMenuBtn');
-  const detailDrawerMenu = document.getElementById('detailDrawerMenu');
+  // Controles del menú externo (arriba de las publicaciones en Marketplace)
+  const marketMenuBtn = document.getElementById('marketMenuBtn');
+  const marketDrawerMenu = document.getElementById('marketDrawerMenu');
+  const marketRadiusBadge = document.getElementById('marketRadiusBadge');
   const drawerRadiusPills = document.querySelectorAll('#drawerRadiusPills .radius-pill');
   const drawerZoneInput = document.getElementById('drawerZoneInput');
   const drawerZoneStatus = document.getElementById('drawerZoneStatus');
@@ -185,6 +126,7 @@
   const drawerSavedLabel = document.getElementById('drawerSavedLabel');
   const drawerSortBtns = document.querySelectorAll('#drawerSortRow .drawer-sort-btn');
 
+  // Controles del modal de detalle (sin menú adentro)
   const detailMainFrame = document.getElementById('detailMainFrame');
   const detailThumbs = document.querySelectorAll('#detailThumbs .detail-thumb');
   const detailModeBadge = document.getElementById('detailModeBadge');
@@ -202,14 +144,15 @@
   const detailNearbyRadiusBadge = document.getElementById('detailNearbyRadiusBadge');
   const detailNearbyStrip = document.getElementById('detailNearbyStrip');
 
-  function toggleDrawer(forceOpen) {
+  function toggleMarketMenu(forceOpen) {
+    if (!marketMenuBtn || !marketDrawerMenu) return;
     const nextOpen = typeof forceOpen === 'boolean'
       ? forceOpen
-      : !detailDrawerMenu.classList.contains('is-open');
-    detailDrawerMenu.classList.toggle('is-open', nextOpen);
-    detailMenuBtn.setAttribute('aria-expanded', String(nextOpen));
+      : !marketDrawerMenu.classList.contains('is-open');
+    marketDrawerMenu.classList.toggle('is-open', nextOpen);
+    marketMenuBtn.setAttribute('aria-expanded', String(nextOpen));
     if (nextOpen) {
-      drawerZoneInput.value = state.zoneLabel;
+      if (drawerZoneInput) drawerZoneInput.value = state.zoneLabel;
       syncRadiusPills(state.radiusKm);
       syncSavedUI();
     }
@@ -222,10 +165,12 @@
   }
 
   function syncSavedUI() {
-    drawerSavedCount.textContent = String(state.savedCodes.length);
-    const activeCode = state.activeItem ? state.activeItem.code : '';
-    const isSaved = activeCode && state.savedCodes.includes(activeCode);
-    drawerSavedLabel.textContent = isSaved ? 'Guardados (actual guardado)' : 'Guardados';
+    if (drawerSavedCount) drawerSavedCount.textContent = String(state.savedCodes.length);
+    if (drawerSavedLabel) {
+      const activeCode = state.activeItem ? state.activeItem.code : '';
+      const isSaved = activeCode && state.savedCodes.includes(activeCode);
+      drawerSavedLabel.textContent = isSaved ? 'Guardados (actual guardado)' : 'Guardados';
+    }
   }
 
   function updateZoneDisplay() {
@@ -235,6 +180,9 @@
       ? 'Ubicación aproximada del navegador (sin coordenadas ni dirección exacta).'
       : 'Referencia general por municipio (sin dirección exacta).';
     detailNearbyRadiusBadge.textContent = `RADIO ${state.radiusKm} km`;
+    if (marketRadiusBadge) {
+      marketRadiusBadge.textContent = `RADIO ${state.radiusKm} km`;
+    }
   }
 
   function parsePriceNumber(priceStr) {
@@ -269,7 +217,7 @@
         const empty = document.createElement('div');
         empty.className = 'nearby-card';
         empty.style.gridColumn = '1 / -1';
-        empty.innerHTML = '<span class="nearby-card-meta">Sin plantillas en este radio. Ajusta km desde el menú ☰.</span>';
+        empty.innerHTML = '<span class="nearby-card-meta">Sin plantillas en este radio. Ajusta km desde el menú arriba.</span>';
         detailNearbyStrip.appendChild(empty);
         return;
       }
@@ -321,6 +269,7 @@
   }
 
   function openItemDetail(item) {
+    toggleMarketMenu(false);
     state.activeItem = {
       code: item.code || 'AT-MK-02',
       title: item.title || 'Plantilla de anuncio',
@@ -348,10 +297,7 @@
 
     detailThumbs.forEach((t, idx) => t.classList.toggle('is-active', idx === 0));
     detailMainFrame.textContent = 'VISTA 1 · 4:3';
-    drawerZoneStatus.textContent = '';
-    drawerZoneStatus.className = 'radius-status';
 
-    toggleDrawer(false);
     syncSavedUI();
     updateZoneDisplay();
     loadNearbyItems();
@@ -359,35 +305,41 @@
   }
 
   function closeItemDetail() {
-    toggleDrawer(false);
     detailBackdrop.classList.remove('is-open');
   }
 
-  detailMenuBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    toggleDrawer();
-  });
+  // Inicializar etiqueta de radio en Marketplace
+  updateZoneDisplay();
+  syncSavedUI();
+  syncRadiusPills(state.radiusKm);
+
+  if (marketMenuBtn && marketDrawerMenu) {
+    marketMenuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleMarketMenu();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (
+        marketDrawerMenu.classList.contains('is-open') &&
+        !marketDrawerMenu.contains(e.target) &&
+        !marketMenuBtn.contains(e.target)
+      ) {
+        toggleMarketMenu(false);
+      }
+    });
+  }
 
   document.getElementById('detailCloseBtn').addEventListener('click', closeItemDetail);
 
   detailBackdrop.addEventListener('click', (e) => {
-    if (e.target === detailBackdrop) {
-      closeItemDetail();
-      return;
-    }
-    if (
-      detailDrawerMenu.classList.contains('is-open') &&
-      !detailDrawerMenu.contains(e.target) &&
-      !detailMenuBtn.contains(e.target)
-    ) {
-      toggleDrawer(false);
-    }
+    if (e.target === detailBackdrop) closeItemDetail();
   });
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      if (detailDrawerMenu.classList.contains('is-open')) {
-        toggleDrawer(false);
+      if (marketDrawerMenu && marketDrawerMenu.classList.contains('is-open')) {
+        toggleMarketMenu(false);
       } else if (detailBackdrop.classList.contains('is-open')) {
         closeItemDetail();
       }
@@ -397,77 +349,102 @@
   drawerRadiusPills.forEach((pill) => {
     pill.addEventListener('click', () => {
       const safeKm = sanitizeRadius(pill.dataset.km);
-      const zone = sanitizeZoneText(drawerZoneInput.value || state.zoneLabel);
+      const zone = sanitizeZoneText((drawerZoneInput && drawerZoneInput.value) || state.zoneLabel);
       applyZoneAndRadius(safeKm, zone, state.usingGeoApprox);
-      drawerZoneStatus.textContent = `Radio actualizado: ${safeKm} km aprox.`;
-      drawerZoneStatus.className = 'radius-status is-ok';
+      if (drawerZoneStatus) {
+        drawerZoneStatus.textContent = `Radio actualizado: ${safeKm} km aprox.`;
+        drawerZoneStatus.className = 'radius-status is-ok';
+      }
     });
   });
 
-  document.getElementById('drawerApplyZoneBtn').addEventListener('click', () => {
-    const activePill = document.querySelector('#drawerRadiusPills .radius-pill.is-active');
-    const chosenKm = activePill ? sanitizeRadius(activePill.dataset.km) : state.radiusKm;
-    const manualZone = sanitizeZoneText(drawerZoneInput.value || state.zoneLabel);
-    applyZoneAndRadius(chosenKm, manualZone, false);
-    drawerZoneStatus.textContent = `Zona aplicada: ${manualZone} (${chosenKm} km aprox.).`;
-    drawerZoneStatus.className = 'radius-status is-ok';
-  });
-
-  document.getElementById('drawerGeoBtn').addEventListener('click', () => {
-    if (!navigator.geolocation) {
-      drawerZoneStatus.textContent = 'Ubicación no disponible. Escribe tu zona o municipio manual.';
-      drawerZoneStatus.className = 'radius-status is-alert';
-      drawerZoneInput.focus();
-      return;
-    }
-    drawerZoneStatus.textContent = 'Solicitando permiso de ubicación...';
-    drawerZoneStatus.className = 'radius-status';
-    navigator.geolocation.getCurrentPosition(
-      () => {
-        const activePill = document.querySelector('#drawerRadiusPills .radius-pill.is-active');
-        const chosenKm = activePill ? sanitizeRadius(activePill.dataset.km) : state.radiusKm;
-        const zone = sanitizeZoneText(drawerZoneInput.value || state.zoneLabel);
-        applyZoneAndRadius(chosenKm, zone, true);
-        drawerZoneStatus.textContent = 'Ubicación aproximada aplicada (sin coordenadas exactas).';
+  const drawerApplyZoneBtn = document.getElementById('drawerApplyZoneBtn');
+  if (drawerApplyZoneBtn) {
+    drawerApplyZoneBtn.addEventListener('click', () => {
+      const activePill = document.querySelector('#drawerRadiusPills .radius-pill.is-active');
+      const chosenKm = activePill ? sanitizeRadius(activePill.dataset.km) : state.radiusKm;
+      const manualZone = sanitizeZoneText((drawerZoneInput && drawerZoneInput.value) || state.zoneLabel);
+      applyZoneAndRadius(chosenKm, manualZone, false);
+      if (drawerZoneStatus) {
+        drawerZoneStatus.textContent = `Zona aplicada: ${manualZone} (${chosenKm} km aprox.).`;
         drawerZoneStatus.className = 'radius-status is-ok';
-      },
-      () => {
-        drawerZoneStatus.textContent = 'Permiso denegado. Usa tu municipio o CP manual sin bloqueo.';
-        drawerZoneStatus.className = 'radius-status is-alert';
-        drawerZoneInput.focus();
-      },
-      { enableHighAccuracy: false, timeout: 7000, maximumAge: 300000 }
-    );
-  });
+      }
+    });
+  }
 
-  document.getElementById('drawerPublishBtn').addEventListener('click', () => {
-    closeItemDetail();
-    const publishModal = document.getElementById('publishModal');
-    if (publishModal) {
-      publishModal.classList.add('is-open');
-    } else {
-      window.location.href = '/marketplace.html';
-    }
-  });
+  const drawerGeoBtn = document.getElementById('drawerGeoBtn');
+  if (drawerGeoBtn) {
+    drawerGeoBtn.addEventListener('click', () => {
+      if (!navigator.geolocation) {
+        if (drawerZoneStatus) {
+          drawerZoneStatus.textContent = 'Ubicación no disponible. Escribe tu zona o municipio manual.';
+          drawerZoneStatus.className = 'radius-status is-alert';
+        }
+        if (drawerZoneInput) drawerZoneInput.focus();
+        return;
+      }
+      if (drawerZoneStatus) {
+        drawerZoneStatus.textContent = 'Solicitando permiso de ubicación...';
+        drawerZoneStatus.className = 'radius-status';
+      }
+      navigator.geolocation.getCurrentPosition(
+        () => {
+          const activePill = document.querySelector('#drawerRadiusPills .radius-pill.is-active');
+          const chosenKm = activePill ? sanitizeRadius(activePill.dataset.km) : state.radiusKm;
+          const zone = sanitizeZoneText((drawerZoneInput && drawerZoneInput.value) || state.zoneLabel);
+          applyZoneAndRadius(chosenKm, zone, true);
+          if (drawerZoneStatus) {
+            drawerZoneStatus.textContent = 'Ubicación aproximada aplicada (sin coordenadas exactas).';
+            drawerZoneStatus.className = 'radius-status is-ok';
+          }
+        },
+        () => {
+          if (drawerZoneStatus) {
+            drawerZoneStatus.textContent = 'Permiso denegado. Usa tu municipio o CP manual sin bloqueo.';
+            drawerZoneStatus.className = 'radius-status is-alert';
+          }
+          if (drawerZoneInput) drawerZoneInput.focus();
+        },
+        { enableHighAccuracy: false, timeout: 7000, maximumAge: 300000 }
+      );
+    });
+  }
 
-  document.getElementById('drawerSavedBtn').addEventListener('click', () => {
-    if (!state.activeItem) return;
-    const code = state.activeItem.code;
-    const idx = state.savedCodes.indexOf(code);
-    if (idx >= 0) {
-      state.savedCodes.splice(idx, 1);
-      detailCtaFeedback.textContent = `Quitado de Guardados · Cód. ${code}`;
-    } else {
-      state.savedCodes.push(code);
-      detailCtaFeedback.textContent = `Guardado · Cód. ${code}`;
-    }
-    try {
-      localStorage.setItem('at_saved_ads', JSON.stringify(state.savedCodes));
-    } catch {
-      // Ignore storage errors
-    }
-    syncSavedUI();
-  });
+  const drawerPublishBtn = document.getElementById('drawerPublishBtn');
+  if (drawerPublishBtn) {
+    drawerPublishBtn.addEventListener('click', () => {
+      toggleMarketMenu(false);
+      const publishModal = document.getElementById('publishModal');
+      if (publishModal) {
+        publishModal.classList.add('is-open');
+      } else {
+        window.location.href = '/marketplace.html';
+      }
+    });
+  }
+
+  const drawerSavedBtn = document.getElementById('drawerSavedBtn');
+  if (drawerSavedBtn) {
+    drawerSavedBtn.addEventListener('click', () => {
+      if (!state.activeItem) {
+        toggleMarketMenu(false);
+        return;
+      }
+      const code = state.activeItem.code;
+      const idx = state.savedCodes.indexOf(code);
+      if (idx >= 0) {
+        state.savedCodes.splice(idx, 1);
+      } else {
+        state.savedCodes.push(code);
+      }
+      try {
+        localStorage.setItem('at_saved_ads', JSON.stringify(state.savedCodes));
+      } catch {
+        // Ignore storage errors
+      }
+      syncSavedUI();
+    });
+  }
 
   drawerSortBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -478,14 +455,16 @@
     });
   });
 
-  document.getElementById('drawerReportBtn').addEventListener('click', () => {
-    toggleDrawer(false);
-    detailCtaFeedback.style.color = 'var(--cost-alert)';
-    detailCtaFeedback.textContent = 'Reporte registrado como plantilla (sin envío real todavía).';
-    setTimeout(() => {
-      detailCtaFeedback.style.color = '';
-    }, 3500);
-  });
+  const drawerReportBtn = document.getElementById('drawerReportBtn');
+  if (drawerReportBtn) {
+    drawerReportBtn.addEventListener('click', () => {
+      toggleMarketMenu(false);
+      if (drawerZoneStatus) {
+        drawerZoneStatus.textContent = 'Reporte registrado como plantilla.';
+        drawerZoneStatus.className = 'radius-status is-alert';
+      }
+    });
+  }
 
   detailThumbs.forEach((thumb) => {
     thumb.addEventListener('click', () => {
@@ -547,7 +526,7 @@
     });
   });
 
-  // Enlazar tarjetas de Marketplace hacia el modal rápido con menú ☰
+  // Enlazar tarjetas de Marketplace hacia el modal rápido (sin menú adentro)
   document.querySelectorAll('.market-card').forEach((card, index) => {
     const priceText = card.querySelector('.mono')?.textContent || '$0.00';
     const num = String(index + 1).padStart(2, '0');
