@@ -160,22 +160,17 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  let relPath = urlPath === '/' ? 'frontend/index.html' : urlPath.replace(/^\/+/, '');
-  if (relPath === 'index.html') {
-    relPath = 'frontend/index.html';
-  } else if (relPath === 'producto.html' || relPath === 'producto') {
-    relPath = 'frontend/producto.html';
-  } else if (relPath === 'muro.html' || relPath === 'muro') {
+  const publicDir = path.resolve(ROOT, 'public');
+  let relPath = urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, '');
+  if (relPath === 'muro.html' || relPath === 'muro') {
     relPath = 'desliza.html';
-  } else if (relPath.startsWith('assets/')) {
-    relPath = `frontend/${relPath}`;
   }
   if (!path.extname(relPath)) {
     relPath = `${relPath}.html`;
   }
 
-  const filePath = path.resolve(ROOT, relPath);
-  if (!filePath.startsWith(ROOT)) {
+  const filePath = path.resolve(publicDir, relPath);
+  if (!filePath.startsWith(publicDir + path.sep)) {
     res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Forbidden');
     return;
