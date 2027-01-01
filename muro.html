@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AnimalTrat — Muro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="AnimalTrat Ganadero">
+        <span class="brand-badge" title="Ganadero">G</span>
+        <span class="brand-name">Animal<span class="brand-trat">Trat</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="index.html" class="nav-link">Tienda</a>
+        <a href="marketplace.html" class="nav-link">Marketplace</a>
+        <a href="muro.html" class="nav-link is-active">Muro</a>
+        <a href="foros.html" class="nav-link">Foros</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <div class="feed-layout">
+        <article class="panel feed-card">
+          <div class="feed-card-head">
+            <div class="author-row">
+              <div class="avatar-slot" aria-hidden="true"></div>
+              <div style="display: flex; flex-direction: column; gap: 6px; min-width: 140px;">
+                <div class="skeleton-line medium"></div>
+                <div class="skeleton-line short"></div>
+              </div>
+            </div>
+            <span class="mono-tag">PUBLICACIÓN</span>
+          </div>
+
+          <div class="media-slot">HUECO DE FOTO</div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line medium"></div>
+          </div>
+
+          <div class="feed-actions">
+            <div class="reaction-bar" aria-label="Reacciones">
+              <button type="button" class="action-chip">👍 <span class="mono-tag" style="padding: 1px 6px;">0</span></button>
+              <button type="button" class="action-chip">❤️ <span class="mono-tag" style="padding: 1px 6px;">0</span></button>
+              <button type="button" class="action-chip">🐄 <span class="mono-tag" style="padding: 1px 6px;">0</span></button>
+              <button type="button" class="action-chip">🌾 <span class="mono-tag" style="padding: 1px 6px;">0</span></button>
+            </div>
+            <div class="reaction-bar">
+              <button type="button" class="action-chip">Comentarios</button>
+              <button type="button" class="action-chip">Compartir</button>
+            </div>
+          </div>
+
+          <div class="panel-muted feed-comments-slot">
+            <span class="mono-tag" style="align-self: flex-start;">COMENTARIOS</span>
+            <div class="skeleton-line medium"></div>
+          </div>
+        </article>
+
+        <article class="panel feed-card">
+          <div class="feed-card-head">
+            <div class="author-row">
+              <div class="avatar-slot" aria-hidden="true"></div>
+              <div style="display: flex; flex-direction: column; gap: 6px; min-width: 140px;">
+                <div class="skeleton-line medium"></div>
+                <div class="skeleton-line short"></div>
+              </div>
+            </div>
+            <span class="mono-tag">PUBLICACIÓN</span>
+          </div>
+
+          <div class="media-slot">HUECO DE FOTO</div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line short"></div>
+          </div>
+
+          <div class="feed-actions">
+            <div class="reaction-bar" aria-label="Reacciones">
+              <button type="button" class="action-chip">👍 <span class="mono-tag" style="padding: 1px 6px;">0</span></button>
+              <button type="button" class="action-chip">❤️ <span class="mono-tag" style="padding: 1px 6px;">0</span></button>
+              <button type="button" class="action-chip">🐄 <span class="mono-tag" style="padding: 1px 6px;">0</span></button>
+              <button type="button" class="action-chip">🌾 <span class="mono-tag" style="padding: 1px 6px;">0</span></button>
+            </div>
+            <div class="reaction-bar">
+              <button type="button" class="action-chip">Comentarios</button>
+              <button type="button" class="action-chip">Compartir</button>
+            </div>
+          </div>
+
+          <div class="panel-muted feed-comments-slot">
+            <span class="mono-tag" style="align-self: flex-start;">COMENTARIOS</span>
+            <div class="skeleton-line short"></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <div class="floating-widget" aria-hidden="true"></div>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AnimalTrat — Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="AnimalTrat Ganadero">
+        <span class="brand-badge" title="Ganadero">G</span>
+        <span class="brand-name">Animal<span class="brand-trat">Trat</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="index.html" class="nav-link">Tienda</a>
+        <a href="marketplace.html" class="nav-link is-active">Marketplace</a>
+        <a href="muro.html" class="nav-link">Muro</a>
+        <a href="foros.html" class="nav-link">Foros</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <div class="page-bar">
+        <span class="mono-tag">ANUNCIOS / LISTADOS</span>
+        <button type="button" class="btn btn-primary" id="openPublishModal">Publicar</button>
+      </div>
+
+      <section class="marketplace-grid" aria-label="Cuadrícula de Marketplace">
+        <article class="panel market-card">
+          <div class="media-slot">FOTO</div>
+          <div class="skeleton-line medium"></div>
+          <div class="skeleton-line short"></div>
+          <div class="market-card-footer">
+            <span class="mono-tag">ZONA</span>
+            <span class="mono-price">$0.00</span>
+          </div>
+        </article>
+        <article class="panel market-card">
+          <div class="media-slot">FOTO</div>
+          <div class="skeleton-line medium"></div>
+          <div class="skeleton-line short"></div>
+          <div class="market-card-footer">
+            <span class="mono-tag">ZONA</span>
+            <span class="mono-price">$0.00</span>
+          </div>
+        </article>
+        <article class="panel market-card">
+          <div class="media-slot">FOTO</div>
+          <div class="skeleton-line medium"></div>
+          <div class="skeleton-line short"></div>
+          <div class="market-card-footer">
+            <span class="mono-tag">ZONA</span>
+            <span class="mono-price">$0.00</span>
+          </div>
+        </article>
+        <article class="panel market-card">
+          <div class="media-slot">FOTO</div>
+          <div class="skeleton-line medium"></div>
+          <div class="skeleton-line short"></div>
+          <div class="market-card-footer">
+            <span class="mono-tag">ZONA</span>
+            <span class="mono-price">$0.00</span>
+          </div>
+        </article>
+        <article class="panel market-card">
+          <div class="media-slot">FOTO</div>
+          <div class="skeleton-line medium"></div>
+          <div class="skeleton-line short"></div>
+          <div class="market-card-footer">
+            <span class="mono-tag">ZONA</span>
+            <span class="mono-price">$0.00</span>
+          </div>
+        </article>
+        <article class="panel market-card">
+          <div class="media-slot">FOTO</div>
+          <div class="skeleton-line medium"></div>
+          <div class="skeleton-line short"></div>
+          <div class="market-card-footer">
+            <span class="mono-tag">ZONA</span>
+            <span class="mono-price">$0.00</span>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="publishModal" role="dialog" aria-modal="true" aria-labelledby="publishModalTitle">
+    <div class="panel modal-box">
+      <div class="modal-header">
+        <span class="mono-tag" id="publishModalTitle">NUEVA PUBLICACIÓN</span>
+        <button type="button" class="btn" id="closePublishModal" aria-label="Cerrar modal">Cerrar</button>
+      </div>
+      <div class="panel-muted modal-body-empty">
+        <div class="skeleton-line medium"></div>
+        <div class="skeleton-line short"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" id="cancelPublishModal">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="floating-widget" aria-hidden="true"></div>
+
+  <script>
+    const modal = document.getElementById('publishModal');
+    const openBtn = document.getElementById('openPublishModal');
+    const closeBtn = document.getElementById('closePublishModal');
+    const cancelBtn = document.getElementById('cancelPublishModal');
+
+    openBtn.addEventListener('click', () => modal.classList.add('is-open'));
+    closeBtn.addEventListener('click', () => modal.classList.remove('is-open'));
+    cancelBtn.addEventListener('click', () => modal.classList.remove('is-open'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('is-open');
+    });
+  </script>
+</body>
+</html>
