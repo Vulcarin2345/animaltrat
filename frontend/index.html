@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AnimalTrat — Tienda Ganadera</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="G AnimalTrat">
+        <span class="brand-seal" title="Ganadero">G</span>
+        <span class="brand-dot" aria-hidden="true">·</span>
+        <span class="brand-wordmark">Animal<span class="brand-trat">Trat</span></span>
+      </a>
+
+      <div class="header-search" id="headerSearch">
+        <div class="search-input-wrap">
+          <span class="search-icon" aria-hidden="true">BUSCAR</span>
+          <input
+            type="search"
+            id="storeSearchInput"
+            class="search-input"
+            placeholder="Buscar insumos, SKU o categoría..."
+            autocomplete="off"
+            aria-label="Buscar en Tienda"
+          >
+        </div>
+        <div class="search-suggestions" aria-label="Sugerencias de búsqueda">
+          <span class="suggestions-label">Sugeridos</span>
+          <div class="suggestions-chips">
+            <button type="button" class="suggest-chip" data-query="Comederos">Comederos</button>
+            <button type="button" class="suggest-chip" data-query="Bebederos">Bebederos</button>
+            <button type="button" class="suggest-chip" data-query="Básculas">Básculas</button>
+            <button type="button" class="suggest-chip" data-query="Mallas">Mallas</button>
+            <button type="button" class="suggest-chip" data-query="Cercos">Cercos</button>
+            <button type="button" class="suggest-chip" data-query="Botiquín">Botiquín</button>
+            <button type="button" class="suggest-chip" data-query="Postura">Postura</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <nav class="main-nav" aria-label="Navegación principal">
+          <a href="index.html" class="nav-link is-active">Tienda</a>
+          <a href="../marketplace.html" class="nav-link">Marketplace</a>
+          <a href="../muro.html" class="nav-link">Muro</a>
+          <a href="../foros.html" class="nav-link">Foros</a>
+        </nav>
+
+        <button type="button" class="cart-pill" aria-label="Carrito de compras">
+          <span>Carrito</span>
+          <span class="cart-count tabular" id="cartCounter">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="subbar">
+    <div class="container subbar-inner">
+      <div class="coverage-group">
+        <label for="coverageZone" class="subbar-label">Zona / cobertura</label>
+        <select id="coverageZone" class="zone-select">
+          <option value="puebla">Puebla</option>
+          <option value="cholula">Cholula</option>
+        </select>
+      </div>
+
+      <div class="view-toggle" role="group" aria-label="Selector de vista">
+        <button type="button" class="view-btn is-active" data-view="grid">Cuadrícula</button>
+        <button type="button" class="view-btn" data-view="list">Lista</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="page-main">
+    <div class="container">
+      <!-- 1. Categorías -->
+      <section class="section-block" aria-label="Categorías">
+        <div class="section-head">
+          <h2 class="section-title">Categorías</h2>
+          <span class="mono-badge tabular">7 LÍNEAS</span>
+        </div>
+        <div class="categories-row">
+          <button type="button" class="category-chip">
+            <span class="category-name">Comederos</span>
+            <span class="sk-line sk-line--sm shimmer" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="category-chip">
+            <span class="category-name">Bebederos</span>
+            <span class="sk-line sk-line--sm shimmer" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="category-chip">
+            <span class="category-name">Básculas</span>
+            <span class="sk-line sk-line--sm shimmer" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="category-chip">
+            <span class="category-name">Mallas</span>
+            <span class="sk-line sk-line--sm shimmer" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="category-chip">
+            <span class="category-name">Cercos</span>
+            <span class="sk-line sk-line--sm shimmer" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="category-chip">
+            <span class="category-name">Botiquín</span>
+            <span class="sk-line sk-line--sm shimmer" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="category-chip">
+            <span class="category-name">Postura</span>
+            <span class="sk-line sk-line--sm shimmer" aria-hidden="true"></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. Grid principal -->
+      <section class="section-block" aria-label="Catálogo de productos">
+        <div class="section-head">
+          <h1 class="section-title">Catálogo</h1>
+          <span class="mono-badge tabular">8 PLANTILLAS</span>
+        </div>
+        <div class="product-grid" id="productGrid">
+          <article class="product-card">
+            <div class="product-card-top">
+              <span class="mono-badge shimmer">CATEGORÍA</span>
+              <span class="mono-badge">STOCK</span>
+            </div>
+            <div class="product-frame">
+              <div class="product-frame-object shimmer">4:3 · CONTAIN</div>
+            </div>
+            <div class="product-body">
+              <div class="sk-line sk-line--lg shimmer"></div>
+              <div class="sk-line sk-line--md shimmer"></div>
+              <span class="product-sku">SKU-0000</span>
+              <div class="product-price-row">
+                <span class="product-price">$0.00</span>
+                <span class="product-tax">IVA incl.</span>
+              </div>
+            </div>
+            <div class="product-actions">
+              <button type="button" class="btn btn-solid">Agregar</button>
+              <button type="button" class="btn">Ver</button>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-card-top">
+              <span class="mono-badge shimmer">CATEGORÍA</span>
+              <span class="mono-badge">STOCK</span>
+            </div>
+            <div class="product-frame">
+              <div class="product-frame-object shimmer">4:3 · CONTAIN</div>
+            </div>
+            <div class="product-body">
+              <div class="sk-line sk-line--lg shimmer"></div>
+              <div class="sk-line sk-line--md shimmer"></div>
+              <span class="product-sku">SKU-0000</span>
+              <div class="product-price-row">
+                <span class="product-price">$0.00</span>
+                <span class="product-tax">IVA incl.</span>
+              </div>
+            </div>
+            <div class="product-actions">
+              <button type="button" class="btn btn-solid">Agregar</button>
+              <button type="button" class="btn">Ver</button>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-card-top">
+              <span class="mono-badge shimmer">CATEGORÍA</span>
+              <span class="mono-badge">STOCK</span>
+            </div>
+            <div class="product-frame">
+              <div class="product-frame-object shimmer">4:3 · CONTAIN</div>
+            </div>
+            <div class="product-body">
+              <div class="sk-line sk-line--lg shimmer"></div>
+              <div class="sk-line sk-line--md shimmer"></div>
+              <span class="product-sku">SKU-0000</span>
+              <div class="product-price-row">
+                <span class="product-price">$0.00</span>
+                <span class="product-tax">IVA incl.</span>
+              </div>
+            </div>
+            <div class="product-actions">
+              <button type="button" class="btn btn-solid">Agregar</button>
+              <button type="button" class="btn">Ver</button>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-card-top">
+              <span class="mono-badge shimmer">CATEGORÍA</span>
+              <span class="mono-badge">STOCK</span>
+            </div>
+            <div class="product-frame">
+              <div class="product-frame-object shimmer">4:3 · CONTAIN</div>
+            </div>
+            <div class="product-body">
+              <div class="sk-line sk-line--lg shimmer"></div>
+              <div class="sk-line sk-line--md shimmer"></div>
+              <span class="product-sku">SKU-0000</span>
+              <div class="product-price-row">
+                <span class="product-price">$0.00</span>
+                <span class="product-tax">IVA incl.</span>
+              </div>
+            </div>
+            <div class="product-actions">
+              <button type="button" class="btn btn-solid">Agregar</button>
+              <button type="button" class="btn">Ver</button>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-card-top">
+              <span class="mono-badge shimmer">CATEGORÍA</span>
+              <span class="mono-badge">STOCK</span>
+            </div>
+            <div class="product-frame">
+              <div class="product-frame-object shimmer">4:3 · CONTAIN</div>
+            </div>
+            <div class="product-body">
+              <div class="sk-line sk-line--lg shimmer"></div>
+              <div class="sk-line sk-line--md shimmer"></div>
+              <span class="product-sku">SKU-0000</span>
+              <div class="product-price-row">
+                <span class="product-price">$0.00</span>
+                <span class="product-tax">IVA incl.</span>
+              </div>
+            </div>
+            <div class="product-actions">
+              <button type="button" class="btn btn-solid">Agregar</button>
+              <button type="button" class="btn">Ver</button>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-card-top">
+              <span class="mono-badge shimmer">CATEGORÍA</span>
+              <span class="mono-badge">STOCK</span>
+            </div>
+            <div class="product-frame">
+              <div class="product-frame-object shimmer">4:3 · CONTAIN</div>
+            </div>
+            <div class="product-body">
+              <div class="sk-line sk-line--lg shimmer"></div>
+              <div class="sk-line sk-line--md shimmer"></div>
+              <span class="product-sku">SKU-0000</span>
+              <div class="product-price-row">
+                <span class="product-price">$0.00</span>
+                <span class="product-tax">IVA incl.</span>
+              </div>
+            </div>
+            <div class="product-actions">
+              <button type="button" class="btn btn-solid">Agregar</button>
+              <button type="button" class="btn">Ver</button>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-card-top">
+              <span class="mono-badge shimmer">CATEGORÍA</span>
+              <span class="mono-badge">STOCK</span>
+            </div>
+            <div class="product-frame">
+              <div class="product-frame-object shimmer">4:3 · CONTAIN</div>
+            </div>
+            <div class="product-body">
+              <div class="sk-line sk-line--lg shimmer"></div>
+              <div class="sk-line sk-line--md shimmer"></div>
+              <span class="product-sku">SKU-0000</span>
+              <div class="product-price-row">
+                <span class="product-price">$0.00</span>
+                <span class="product-tax">IVA incl.</span>
+              </div>
+            </div>
+            <div class="product-actions">
+              <button type="button" class="btn btn-solid">Agregar</button>
+              <button type="button" class="btn">Ver</button>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-card-top">
+              <span class="mono-badge shimmer">CATEGORÍA</span>
+              <span class="mono-badge">STOCK</span>
+            </div>
+            <div class="product-frame">
+              <div class="product-frame-object shimmer">4:3 · CONTAIN</div>
+            </div>
+            <div class="product-body">
+              <div class="sk-line sk-line--lg shimmer"></div>
+              <div class="sk-line sk-line--md shimmer"></div>
+              <span class="product-sku">SKU-0000</span>
+              <div class="product-price-row">
+                <span class="product-price">$0.00</span>
+                <span class="product-tax">IVA incl.</span>
+              </div>
+            </div>
+            <div class="product-actions">
+              <button type="button" class="btn btn-solid">Agregar</button>
+              <button type="button" class="btn">Ver</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. Franja "Desde los Foros" -->
+      <section class="section-block" aria-label="Desde los Foros">
+        <div class="section-head">
+          <h2 class="section-title">Desde los Foros</h2>
+          <span class="mono-badge">COMUNIDAD</span>
+        </div>
+        <div class="forums-strip">
+          <article class="forum-slot-card">
+            <div class="forum-card-head">
+              <h3 class="forum-species">Gallinas</h3>
+              <span class="mono-badge">HILO</span>
+            </div>
+            <div class="community-note-well">
+              <span class="mono-badge" style="align-self: flex-start;">NOTA DE COMUNIDAD</span>
+              <div class="sk-line shimmer"></div>
+              <div class="sk-line sk-line--md shimmer"></div>
+            </div>
+            <p class="vet-notice">Aviso: las notas de comunidad son orientativas y no sustituyen el criterio de un médico veterinario.</p>
+            <div class="supply-slot">
+              <div class="supply-slot-lines">
+                <span class="mono-badge" style="align-self: flex-start;">INSUMO ASOCIADO</span>
+                <div class="sk-line sk-line--md shimmer"></div>
+              </div>
+              <span class="mono">$0.00</span>
+            </div>
+          </article>
+
+          <article class="forum-slot-card">
+            <div class="forum-card-head">
+              <h3 class="forum-species">Vacas Lecheras</h3>
+              <span class="mono-badge">HILO</span>
+            </div>
+            <div class="community-note-well">
+              <span class="mono-badge" style="align-self: flex-start;">NOTA DE COMUNIDAD</span>
+              <div class="sk-line shimmer"></div>
+              <div class="sk-line sk-line--md shimmer"></div>
+            </div>
+            <p class="vet-notice">Aviso: las notas de comunidad son orientativas y no sustituyen el criterio de un médico veterinario.</p>
+            <div class="supply-slot">
+              <div class="supply-slot-lines">
+                <span class="mono-badge" style="align-self: flex-start;">INSUMO ASOCIADO</span>
+                <div class="sk-line sk-line--md shimmer"></div>
+              </div>
+              <span class="mono">$0.00</span>
+            </div>
+          </article>
+
+          <article class="forum-slot-card">
+            <div class="forum-card-head">
+              <h3 class="forum-species">Borregos</h3>
+              <span class="mono-badge">HILO</span>
+            </div>
+            <div class="community-note-well">
+              <span class="mono-badge" style="align-self: flex-start;">NOTA DE COMUNIDAD</span>
+              <div class="sk-line shimmer"></div>
+              <div class="sk-line sk-line--md shimmer"></div>
+            </div>
+            <p class="vet-notice">Aviso: las notas de comunidad son orientativas y no sustituyen el criterio de un médico veterinario.</p>
+            <div class="supply-slot">
+              <div class="supply-slot-lines">
+                <span class="mono-badge" style="align-self: flex-start;">INSUMO ASOCIADO</span>
+                <div class="sk-line sk-line--md shimmer"></div>
+              </div>
+              <span class="mono">$0.00</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. Bloque "Lotes / Corral" -->
+      <section class="section-block" aria-label="Lotes y Corral">
+        <div class="section-head">
+          <h2 class="section-title">Lotes / Corral</h2>
+          <span class="mono-badge">VOLUMEN</span>
+        </div>
+        <div class="lots-grid">
+          <article class="lot-card">
+            <div class="lot-media shimmer">4:3 · LOTE</div>
+            <div class="lot-content">
+              <span class="mono-badge" style="align-self: flex-start;">CORRAL</span>
+              <div class="sk-line sk-line--lg shimmer"></div>
+              <div class="sk-line sk-line--md shimmer"></div>
+              <div class="lot-footer">
+                <span class="mono">$0.00 <span class="product-tax">IVA incl.</span></span>
+                <button type="button" class="btn">Ver</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="lot-card">
+            <div class="lot-media shimmer">4:3 · LOTE</div>
+            <div class="lot-content">
+              <span class="mono-badge" style="align-self: flex-start;">CORRAL</span>
+              <div class="sk-line sk-line--lg shimmer"></div>
+              <div class="sk-line sk-line--md shimmer"></div>
+              <div class="lot-footer">
+                <span class="mono">$0.00 <span class="product-tax">IVA incl.</span></span>
+                <button type="button" class="btn">Ver</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 5. Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h3 class="footer-heading">G · AnimalTrat</h3>
+          <div class="sk-line sk-line--lg shimmer"></div>
+          <div class="sk-line sk-line--md shimmer"></div>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-heading">Cobertura y entregas</h3>
+          <div class="sk-line sk-line--lg shimmer"></div>
+          <div class="sk-line sk-line--sm shimmer"></div>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-heading">Soporte comercial</h3>
+          <div class="sk-line sk-line--lg shimmer"></div>
+          <div class="sk-line sk-line--sm shimmer"></div>
+        </div>
+      </div>
+      <div class="footer-conditions">
+        <span class="conditions-text">Condiciones comerciales: artículos sobre pedido · pago 100% previo al despacho.</span>
+        <span class="mono-badge">PUEBLA / CHOLULA</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Widget flotante circular blanco -->
+  <div class="floating-widget" aria-hidden="true"></div>
+
+  <script>
+    const searchInput = document.getElementById('storeSearchInput');
+    const suggestChips = document.querySelectorAll('.suggest-chip');
+    const viewButtons = document.querySelectorAll('.view-btn');
+    const productGrid = document.getElementById('productGrid');
+
+    suggestChips.forEach((chip) => {
+      chip.addEventListener('mousedown', (event) => {
+        event.preventDefault();
+        searchInput.value = chip.dataset.query || chip.textContent;
+        searchInput.focus();
+      });
+    });
+
+    viewButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        viewButtons.forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        productGrid.classList.toggle('is-list', btn.dataset.view === 'list');
+      });
+    });
+  </script>
+</body>
+</html>
