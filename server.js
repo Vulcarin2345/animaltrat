@@ -22,6 +22,8 @@ const server = http.createServer((req, res) => {
   let relPath = urlPath === '/' ? 'frontend/index.html' : urlPath.replace(/^\/+/, '');
   if (relPath === 'index.html') {
     relPath = 'frontend/index.html';
+  } else if (relPath === 'muro.html' || relPath === 'muro') {
+    relPath = 'desliza.html';
   } else if (relPath.startsWith('assets/')) {
     relPath = `frontend/${relPath}`;
   }
@@ -43,7 +45,10 @@ const server = http.createServer((req, res) => {
       return;
     }
     const ext = path.extname(filePath).toLowerCase();
-    res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' });
+    res.writeHead(200, {
+      'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
+      'Cache-Control': 'no-cache'
+    });
     res.end(data);
   });
 });
