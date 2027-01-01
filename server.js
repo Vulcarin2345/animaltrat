@@ -2,13 +2,20 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const PORT = Number(process.env.PORT) || 8080;
 const ROOT = __dirname;
+try {
+  process.loadEnvFile?.(path.join(ROOT, '.env'));
+} catch (err) {
+  if (err?.code !== 'ENOENT') throw err;
+}
+
+const PORT = Number(process.env.PORT) || 8080;
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8',
+  '.mjs': 'application/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
@@ -17,33 +24,87 @@ const MIME_TYPES = {
   '.ico': 'image/x-icon'
 };
 
-const ALLOWED_RADII = [5, 15, 30, 60, 100];
-
 function sanitizeRadius(raw) {
   const num = Number(raw);
   if (!Number.isFinite(num) || num <= 0) return 30;
-  const clamped = Math.min(100, Math.max(5, Math.round(num)));
-  return ALLOWED_RADII.reduce((prev, curr) =>
-    Math.abs(curr - clamped) < Math.abs(prev - clamped) ? curr : prev
-  );
+  return Math.min(100, Math.max(5, Math.round(num)));
 }
 
 function sanitizeZoneLabel(raw) {
   const cleaned = String(raw || '').trim().replace(/[^\p{L}\p{N}\s,.-]/gu, '').slice(0, 60);
-  return cleaned || 'San Pedro Cholula';
+  return cleaned || 'Puebla';
 }
 
 const NEARBY_STUBS = [
-  { code: 'AT-CM-01', title: 'Plantilla comedero tolva', approxKm: 4, price: '$0.00', zone: 'San Pedro Cholula' },
-  { code: 'AT-BB-02', title: 'Plantilla bebedero campana', approxKm: 12, price: '$0.00', zone: 'San Andrés Cholula' },
-  { code: 'AT-BS-03', title: 'Plantilla báscula colgante', approxKm: 24, price: '$0.00', zone: 'Atlixco' },
-  { code: 'AT-CR-05', title: 'Plantilla energizador cerco', approxKm: 42, price: '$0.00', zone: 'Tepeaca' },
-  { code: 'AT-ML-04', title: 'Plantilla rollo malla sombra', approxKm: 75, price: '$0.00', zone: 'Izúcar de Matamoros' }
+  { code: 'AT-CM-01', title: 'Plantilla comedero tolva', approxKm: 4, price: '$0.00', zone: 'San Pedro Cholula', category: 'Comederos', species: 'Gallinas', condition: 'Nuevo', delivery: true },
+  { code: 'AT-BB-02', title: 'Plantilla bebedero campana', approxKm: 12, price: '$0.00', zone: 'San Andrés Cholula', category: 'Bebederos', species: 'Gallinas', condition: 'Nuevo', delivery: true },
+  { code: 'AT-BS-03', title: 'Plantilla báscula colgante', approxKm: 24, price: '$0.00', zone: 'Atlixco', category: 'Básculas', species: 'Bovinos', condition: 'Usado', delivery: false },
+  { code: 'AT-CR-05', title: 'Plantilla energizador cerco', approxKm: 42, price: '$0.00', zone: 'Tepeaca', category: 'Cercos', species: 'Vacas Lecheras', condition: 'Nuevo', delivery: true },
+  { code: 'AT-ML-04', title: 'Plantilla rollo malla sombra', approxKm: 75, price: '$0.00', zone: 'Izúcar de Matamoros', category: 'Mallas', species: 'Borregos', condition: 'Usado', delivery: false }
 ];
+
+async function handleGeocode(reqUrl, res) {
+  const address = String(reqUrl.searchParams.get('address') || '').trim();
+  if (!address || address.length > 200) {
+    res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({ error: 'Ingresa una dirección o municipio válido (1-200 caracteres).' }));
+    return;
+  }
+
+  const serverKey = process.env.GOOGLE_MAPS_API_KEY || '';
+  if (!serverKey) {
+    res.writeHead(503, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({ error: 'Búsqueda de direcciones en servidor pendiente de configurar clave (GOOGLE_MAPS_API_KEY).' }));
+    return;
+  }
+
+  try {
+    const u = new URL('https://geocode.googleapis.com/v4/geocode/address');
+    u.searchParams.set('address.addressLines', address);
+    const resp = await fetch(u, {
+      method: 'GET',
+      headers: {
+        'X-Goog-Api-Key': serverKey,
+        'X-Goog-FieldMask': 'results.placeId,results.formattedAddress,results.location,results.viewport'
+      }
+    });
+    const data = await resp.json().catch(() => ({}));
+    if (!resp.ok) {
+      res.writeHead(resp.status, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({ error: data?.error?.message || 'Error al consultar Geocoding.' }));
+      return;
+    }
+    res.writeHead(200, {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-cache'
+    });
+    res.end(JSON.stringify(data));
+  } catch {
+    res.writeHead(502, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({ error: 'No se pudo conectar con Google Geocoding.' }));
+  }
+}
 
 const server = http.createServer((req, res) => {
   const reqUrl = new URL(req.url || '/', `http://localhost:${PORT}`);
   const urlPath = reqUrl.pathname;
+
+  if (urlPath === '/api/maps-config') {
+    res.writeHead(200, {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-cache'
+    });
+    res.end(JSON.stringify({
+      apiKey: process.env.GOOGLE_MAPS_CLIENT_KEY || '',
+      mapId: process.env.GOOGLE_MAPS_MAP_ID || 'DEMO_MAP_ID'
+    }));
+    return;
+  }
+
+  if (urlPath === '/api/geocode') {
+    handleGeocode(reqUrl, res);
+    return;
+  }
 
   if (urlPath === '/api/nearby') {
     const radiusKm = sanitizeRadius(reqUrl.searchParams.get('radius'));
@@ -57,7 +118,11 @@ const server = http.createServer((req, res) => {
         approxKm: item.approxKm,
         distanceLabel: `~${item.approxKm} km aprox.`,
         price: item.price,
-        zone: item.zone
+        zone: item.zone,
+        category: item.category,
+        species: item.species,
+        condition: item.condition,
+        delivery: item.delivery
       }));
 
     res.writeHead(200, {
@@ -70,6 +135,28 @@ const server = http.createServer((req, res) => {
       privacy: 'approximate-zone-only',
       items
     }));
+    return;
+  }
+
+  if (urlPath.startsWith('/vendor/js-api-loader/')) {
+    const subPath = urlPath.replace('/vendor/js-api-loader/', '');
+    const vendorBase = path.resolve(ROOT, 'node_modules/@googlemaps/js-api-loader/dist');
+    const vendorFile = path.resolve(vendorBase, subPath);
+    if (!vendorFile.startsWith(vendorBase)) {
+      res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Forbidden');
+      return;
+    }
+    fs.readFile(vendorFile, (err, data) => {
+      if (err) {
+        res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+        res.end('Not Found');
+        return;
+      }
+      const ext = path.extname(vendorFile).toLowerCase();
+      res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' });
+      res.end(data);
+    });
     return;
   }
 

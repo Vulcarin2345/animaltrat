@@ -8,6 +8,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/styles.css">
+  <script>window.process = { env: { NODE_ENV: 'production' } };</script>
+  <script type="importmap">{ "imports": { "@googlemaps/js-api-loader": "/vendor/js-api-loader/index.js" } }</script>
+  <script type="module" src="/assets/maps-loader.js"></script>
 </head>
 <body data-page-mode="marketplace">
   <header class="site-header">
@@ -69,6 +72,7 @@
 
         <div class="market-toolbar-actions">
           <button type="button" class="btn btn-solid" id="openPublishModal">Publicar</button>
+          <button type="button" class="btn" id="openProfileModal">Perfil</button>
           <button
             type="button"
             class="detail-menu-btn"
@@ -79,49 +83,260 @@
           >☰</button>
         </div>
 
+        <!-- Menú ☰ (sin Publicar anuncio, sin Ordenar) -->
         <div class="detail-drawer-menu" id="marketDrawerMenu" role="menu" aria-label="Opciones de Marketplace">
+          <!-- Guardados -->
           <div class="drawer-section">
-            <span class="drawer-section-title">Ubicación y radio</span>
-            <div class="radius-pills" id="drawerRadiusPills">
-              <button type="button" class="radius-pill" data-km="5">5 km</button>
-              <button type="button" class="radius-pill" data-km="15">15 km</button>
-              <button type="button" class="radius-pill" data-km="30">30 km</button>
-              <button type="button" class="radius-pill" data-km="60">60 km</button>
-              <button type="button" class="radius-pill" data-km="100">100 km</button>
-            </div>
-            <input
-              type="text"
-              id="drawerZoneInput"
-              class="radius-input"
-              placeholder="Municipio, zona o CP"
-              maxlength="60"
-              autocomplete="postal-code"
-              aria-label="Zona manual o municipio"
-            >
-            <div class="radius-actions">
-              <button type="button" class="btn" id="drawerGeoBtn">Usar GPS</button>
-              <button type="button" class="btn btn-solid" id="drawerApplyZoneBtn">Aplicar</button>
-            </div>
-            <div class="radius-status" id="drawerZoneStatus" aria-live="polite"></div>
-          </div>
-
-          <div class="drawer-section">
-            <button type="button" class="drawer-item" id="drawerPublishBtn">
-              <span>Publicar anuncio</span>
-              <span class="mono-badge">+</span>
-            </button>
-            <button type="button" class="drawer-item" id="drawerSavedBtn">
-              <span id="drawerSavedLabel">Guardados</span>
+            <button type="button" class="drawer-nav-row" id="drawerSavedBtn">
+              <span class="drawer-nav-left">
+                <svg class="drawer-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                </svg>
+                <span id="drawerSavedLabel">Guardados</span>
+              </span>
               <span class="mono-badge tabular" id="drawerSavedCount">0</span>
             </button>
           </div>
 
+          <!-- Mini mapa interactivo de Google Maps (Puebla por defecto, radio en km) -->
           <div class="drawer-section">
-            <span class="drawer-section-title">Ordenar</span>
-            <div class="drawer-sort-row" id="drawerSortRow">
-              <button type="button" class="drawer-sort-btn is-active" data-sort="nearest">Más cercanos</button>
-              <button type="button" class="drawer-sort-btn" data-sort="price">Menor precio</button>
-              <button type="button" class="drawer-sort-btn" data-sort="recent">Más recientes</button>
+            <span class="drawer-section-title">Ubicación y radio (km)</span>
+            <div class="market-map-box" id="drawerMiniMap" aria-label="Mapa interactivo de Puebla"></div>
+            <div class="map-error-banner" role="alert" data-map-alert hidden></div>
+
+            <div class="km-slider-row">
+              <span>Radio en mapa</span>
+              <strong id="drawerRadiusValue">30 km</strong>
+            </div>
+            <input type="range" id="drawerRadiusSlider" class="km-slider" min="5" max="100" step="1" value="30" aria-label="Ajustar radio en kilómetros">
+
+            <div class="radius-actions">
+              <button type="button" class="btn" id="drawerGeoBtn">Detectar ubicación</button>
+              <button type="button" class="btn" id="drawerOpenBigMapBtn">Mapa grande</button>
+            </div>
+            <div class="radius-status" id="drawerZoneStatus" aria-live="polite"></div>
+          </div>
+
+          <!-- Configuración completa de filtrado -->
+          <div class="drawer-section">
+            <span class="drawer-section-title">Filtros de búsqueda</span>
+            <div class="filter-grid">
+              <div class="filter-field filter-field--full">
+                <label class="filter-label" for="filterKeyword">Palabra o código</label>
+                <input type="search" id="filterKeyword" class="filter-control" placeholder="Ej. Comedero, AT-MK-01...">
+              </div>
+
+              <div class="filter-field">
+                <label class="filter-label" for="filterCategory">Categoría</label>
+                <select id="filterCategory" class="filter-control">
+                  <option value="">Todas</option>
+                  <option value="Comederos">Comederos</option>
+                  <option value="Bebederos">Bebederos</option>
+                  <option value="Básculas">Básculas</option>
+                  <option value="Mallas">Mallas</option>
+                  <option value="Cercos">Cercos</option>
+                  <option value="Botiquín">Botiquín</option>
+                  <option value="Animales">Animales</option>
+                </select>
+              </div>
+
+              <div class="filter-field">
+                <label class="filter-label" for="filterSpecies">Especie</label>
+                <select id="filterSpecies" class="filter-control">
+                  <option value="">Todas</option>
+                  <option value="Gallinas">Gallinas</option>
+                  <option value="Vacas Lecheras">Vacas Lecheras</option>
+                  <option value="Borregos">Borregos</option>
+                  <option value="Bovinos">Bovinos</option>
+                  <option value="Becerros">Becerros</option>
+                  <option value="Guajolotes">Guajolotes</option>
+                </select>
+              </div>
+
+              <div class="filter-field">
+                <label class="filter-label" for="filterMinPrice">Precio mín.</label>
+                <input type="number" id="filterMinPrice" class="filter-control" min="0" placeholder="$0">
+              </div>
+
+              <div class="filter-field">
+                <label class="filter-label" for="filterMaxPrice">Precio máx.</label>
+                <input type="number" id="filterMaxPrice" class="filter-control" min="0" placeholder="Sin límite">
+              </div>
+
+              <div class="filter-field filter-field--full">
+                <label class="filter-label" for="filterCondition">Condición</label>
+                <select id="filterCondition" class="filter-control">
+                  <option value="">Cualquiera</option>
+                  <option value="Nuevo">Nuevo</option>
+                  <option value="Usado">Usado</option>
+                </select>
+              </div>
+
+              <div class="filter-field filter-field--full">
+                <label class="filter-check-row">
+                  <input type="checkbox" id="filterDeliveryOnly">
+                  <span>Solo con opción de entrega / envío</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="filter-actions-row">
+              <button type="button" class="btn" id="clearFiltersBtn">Limpiar</button>
+              <button type="button" class="btn btn-solid" id="applyFiltersBtn">Aplicar filtros</button>
+            </div>
+          </div>
+
+          <!-- Secciones de cuenta y comunidad -->
+          <div class="drawer-section">
+            <span class="drawer-section-title">Tu actividad</span>
+            <div class="drawer-nav-list">
+              <button type="button" class="drawer-nav-row" data-subpanel="panelMyAds">
+                <span class="drawer-nav-left">
+                  <svg class="drawer-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V4h9l8.6 8.6a2 2 0 0 1 0 2.8Z"/>
+                    <circle cx="8" cy="9" r="1.1" fill="currentColor" stroke="none"/>
+                  </svg>
+                  <span>Tus Publicaciones</span>
+                </span>
+                <span class="mono-badge tabular">0</span>
+              </button>
+              <div class="drawer-subpanel" id="panelMyAds" hidden>
+                <span>Aún no tienes anuncios publicados.</span>
+              </div>
+
+              <button type="button" class="drawer-nav-row" data-subpanel="panelFollowers">
+                <span class="drawer-nav-left">
+                  <svg class="drawer-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+                  </svg>
+                  <span>Seguidores</span>
+                </span>
+                <span class="mono-badge tabular">0</span>
+              </button>
+              <div class="drawer-subpanel" id="panelFollowers" hidden>
+                <span>Personas que siguen tus publicaciones.</span>
+              </div>
+
+              <button type="button" class="drawer-nav-row" data-subpanel="panelSales">
+                <span class="drawer-nav-left">
+                  <svg class="drawer-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 17l6-6 4 4 8-8"/>
+                    <path d="M14 7h7v7"/>
+                  </svg>
+                  <span>Actividades de venta</span>
+                </span>
+                <span class="mono-badge tabular">0</span>
+              </button>
+              <div class="drawer-subpanel" id="panelSales" hidden>
+                <span>Historial de ofertas, ventas cerradas y mensajes recientes.</span>
+              </div>
+
+              <button type="button" class="drawer-nav-row" data-subpanel="panelReviews">
+                <span class="drawer-nav-left">
+                  <svg class="drawer-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/>
+                  </svg>
+                  <span>Opiniones</span>
+                </span>
+                <span class="mono-badge tabular">0</span>
+              </button>
+              <div class="drawer-subpanel" id="panelReviews" hidden>
+                <span>Calificaciones y comentarios de compradores y vendedores.</span>
+              </div>
+
+              <button type="button" class="drawer-nav-row" data-subpanel="panelFollowing">
+                <span class="drawer-nav-left">
+                  <svg class="drawer-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="8.5" cy="7" r="4"/>
+                    <polyline points="17 11 19 13 23 9"/>
+                  </svg>
+                  <span>Siguiendo</span>
+                </span>
+                <span class="mono-badge tabular">0</span>
+              </button>
+              <div class="drawer-subpanel" id="panelFollowing" hidden>
+                <span>Personas y perfiles que estás siguiendo.</span>
+              </div>
+
+              <button type="button" class="drawer-nav-row" data-subpanel="panelStatus">
+                <span class="drawer-nav-left">
+                  <svg class="drawer-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  </svg>
+                  <span>Estado de Market</span>
+                </span>
+                <span class="mono-badge mono-badge--oak">AL DÍA</span>
+              </button>
+              <div class="drawer-subpanel" id="panelStatus" hidden>
+                <span class="mono-badge mono-badge--oak" style="align-self: flex-start;">0 REPORTES · CUENTA ACTIVA</span>
+                <ul class="status-rule-list">
+                  <li class="status-rule-item">
+                    <span><strong>1 reporte</strong></span>
+                    <span>Advertencia de la 2da y 3ra</span>
+                  </li>
+                  <li class="status-rule-item is-warn">
+                    <span><strong>2 advertencias</strong></span>
+                    <span>Baneo de 10 días</span>
+                  </li>
+                  <li class="status-rule-item is-ban">
+                    <span><strong>3 reportes</strong></span>
+                    <span>Fuera / vetado de Market</span>
+                  </li>
+                </ul>
+              </div>
+
+              <button type="button" class="drawer-nav-row" data-subpanel="panelNotifications">
+                <span class="drawer-nav-left">
+                  <svg class="drawer-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                  </svg>
+                  <span>Notificaciones</span>
+                </span>
+                <span class="mono-badge tabular">0</span>
+              </button>
+              <div class="drawer-subpanel" id="panelNotifications" hidden>
+                <span>No tienes notificaciones pendientes.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Configuración -->
+          <div class="drawer-section">
+            <span class="drawer-section-title">Configuración</span>
+
+            <div class="toggle-row">
+              <span>Modo vacaciones</span>
+              <button type="button" class="switch-btn" id="vacationToggle" role="switch" aria-checked="false" aria-label="Activar modo vacaciones"></button>
+            </div>
+            <div class="vacation-dates" id="vacationDates" hidden>
+              <div class="filter-field">
+                <label class="filter-label" for="vacationStart">Inicio</label>
+                <input type="date" id="vacationStart" class="filter-control">
+              </div>
+              <div class="filter-field">
+                <label class="filter-label" for="vacationEnd">Fin</label>
+                <input type="date" id="vacationEnd" class="filter-control">
+              </div>
+            </div>
+
+            <button type="button" class="drawer-nav-row" id="configOpenLocationBtn">
+              <span class="drawer-nav-left">
+                <svg class="drawer-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span>Ubicación (mapa grande)</span>
+              </span>
+              <span class="mono-badge">ABRIR</span>
+            </button>
+
+            <div class="toggle-row">
+              <span>Permitir que te sigan</span>
+              <button type="button" class="switch-btn" id="allowFollowersToggle" role="switch" aria-checked="true" aria-label="Permitir que las personas te sigan"></button>
             </div>
           </div>
 
@@ -134,58 +349,58 @@
         </div>
       </div>
 
-      <section class="marketplace-grid" aria-label="Cuadrícula de Marketplace">
-        <article class="panel market-card">
+      <section class="marketplace-grid" id="marketplaceGrid" aria-label="Cuadrícula de Marketplace">
+        <article class="panel market-card" data-category="Comederos" data-species="Gallinas" data-condition="Nuevo" data-delivery="true">
           <div class="media-slot shimmer">FOTO</div>
           <div class="sk-line sk-line--md shimmer"></div>
           <div class="sk-line sk-line--sm shimmer"></div>
           <div class="market-card-footer">
-            <span class="mono-badge">ZONA</span>
+            <span class="mono-badge">COMEDEROS</span>
             <span class="mono">$0.00</span>
           </div>
         </article>
-        <article class="panel market-card">
+        <article class="panel market-card" data-category="Bebederos" data-species="Gallinas" data-condition="Nuevo" data-delivery="true">
           <div class="media-slot shimmer">FOTO</div>
           <div class="sk-line sk-line--md shimmer"></div>
           <div class="sk-line sk-line--sm shimmer"></div>
           <div class="market-card-footer">
-            <span class="mono-badge">ZONA</span>
+            <span class="mono-badge">BEBEDEROS</span>
             <span class="mono">$0.00</span>
           </div>
         </article>
-        <article class="panel market-card">
+        <article class="panel market-card" data-category="Básculas" data-species="Bovinos" data-condition="Usado" data-delivery="false">
           <div class="media-slot shimmer">FOTO</div>
           <div class="sk-line sk-line--md shimmer"></div>
           <div class="sk-line sk-line--sm shimmer"></div>
           <div class="market-card-footer">
-            <span class="mono-badge">ZONA</span>
+            <span class="mono-badge">BÁSCULAS</span>
             <span class="mono">$0.00</span>
           </div>
         </article>
-        <article class="panel market-card">
+        <article class="panel market-card" data-category="Mallas" data-species="Borregos" data-condition="Usado" data-delivery="false">
           <div class="media-slot shimmer">FOTO</div>
           <div class="sk-line sk-line--md shimmer"></div>
           <div class="sk-line sk-line--sm shimmer"></div>
           <div class="market-card-footer">
-            <span class="mono-badge">ZONA</span>
+            <span class="mono-badge">MALLAS</span>
             <span class="mono">$0.00</span>
           </div>
         </article>
-        <article class="panel market-card">
+        <article class="panel market-card" data-category="Cercos" data-species="Vacas Lecheras" data-condition="Nuevo" data-delivery="true">
           <div class="media-slot shimmer">FOTO</div>
           <div class="sk-line sk-line--md shimmer"></div>
           <div class="sk-line sk-line--sm shimmer"></div>
           <div class="market-card-footer">
-            <span class="mono-badge">ZONA</span>
+            <span class="mono-badge">CERCOS</span>
             <span class="mono">$0.00</span>
           </div>
         </article>
-        <article class="panel market-card">
+        <article class="panel market-card" data-category="Botiquín" data-species="Becerros" data-condition="Nuevo" data-delivery="true">
           <div class="media-slot shimmer">FOTO</div>
           <div class="sk-line sk-line--md shimmer"></div>
           <div class="sk-line sk-line--sm shimmer"></div>
           <div class="market-card-footer">
-            <span class="mono-badge">ZONA</span>
+            <span class="mono-badge">BOTIQUÍN</span>
             <span class="mono">$0.00</span>
           </div>
         </article>
@@ -193,6 +408,7 @@
     </div>
   </main>
 
+  <!-- Modal Publicar -->
   <div class="modal-backdrop" id="publishModal" role="dialog" aria-modal="true" aria-labelledby="publishModalTitle">
     <div class="panel modal-box">
       <div class="modal-header">
@@ -206,6 +422,72 @@
       <div class="modal-footer">
         <button type="button" class="btn" id="cancelPublishModal">Cancelar</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Modal Perfil -->
+  <div class="modal-backdrop" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="panel modal-box">
+      <div class="modal-header">
+        <span class="mono-badge" id="profileModalTitle">PERFIL DE MARKETPLACE</span>
+        <button type="button" class="btn" id="closeProfileModal" aria-label="Cerrar perfil">Cerrar</button>
+      </div>
+
+      <div class="profile-avatar-row">
+        <div class="profile-avatar-preview" id="profileAvatarPreview">U</div>
+        <div class="profile-field" style="flex: 1;">
+          <label class="filter-label" for="profilePhotoInput">Foto de perfil</label>
+          <input type="file" id="profilePhotoInput" class="filter-control" accept="image/*" style="padding-top: 6px;">
+        </div>
+      </div>
+
+      <div class="profile-field">
+        <label class="filter-label" for="profileNameInput">Nombre (definido por tu inicio de sesión)</label>
+        <input type="text" id="profileNameInput" class="radius-input profile-readonly-input" value="Usuario (Google / Correo)" readonly>
+      </div>
+
+      <div class="profile-field">
+        <label class="filter-label" for="profileGlobalZone">Dirección global / zona general (nada exacto)</label>
+        <input type="text" id="profileGlobalZone" class="radius-input" placeholder="Ej. Zona Cholula, Puebla" maxlength="60">
+      </div>
+
+      <div class="toggle-row">
+        <span>Permitir que las personas me sigan</span>
+        <button type="button" class="switch-btn" id="profileAllowFollowersToggle" role="switch" aria-checked="true" aria-label="Permitir seguidores en mi perfil"></button>
+      </div>
+
+      <div class="radius-status" id="profileStatus" aria-live="polite"></div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn" id="cancelProfileModal">Cancelar</button>
+        <button type="button" class="btn btn-solid" id="saveProfileBtn">Guardar perfil</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Mapa grande con buscador de dirección -->
+  <div class="big-map-backdrop" id="bigMapBackdrop" role="dialog" aria-modal="true" aria-labelledby="bigMapTitle">
+    <div class="big-map-dialog">
+      <div class="detail-topbar">
+        <span class="mono-badge" id="bigMapTitle">UBICACIÓN · MAPA COMPLETO</span>
+        <button type="button" class="detail-close" id="closeBigMapBtn">Cerrar</button>
+      </div>
+
+      <div class="big-map-search-row">
+        <input type="search" id="bigMapSearchInput" class="radius-input" placeholder="Buscar dirección, municipio o zona real...">
+        <button type="button" class="btn btn-solid" id="bigMapSearchBtn">Buscar</button>
+        <button type="button" class="btn" id="bigMapGeoBtn">GPS</button>
+      </div>
+
+      <div class="big-map-canvas" id="bigMapCanvas" aria-label="Mapa completo interactivo de Google Maps"></div>
+      <div class="map-error-banner" role="alert" data-map-alert hidden></div>
+
+      <div class="km-slider-row">
+        <span>Radio de cobertura</span>
+        <strong id="bigMapRadiusValue">30 km</strong>
+      </div>
+      <input type="range" id="bigMapRadiusSlider" class="km-slider" min="5" max="100" step="1" value="30" aria-label="Ajustar radio en kilómetros">
+      <div class="radius-status" id="bigMapStatus" aria-live="polite"></div>
     </div>
   </div>
 

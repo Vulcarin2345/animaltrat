@@ -2498,3 +2498,405 @@ button {
     font-size: 1.4rem;
   }
 }
+
+/* =========================================================
+   Marketplace v2: Mapa interactivo, Filtros, Menú ☰ y Perfil
+   ========================================================= */
+.detail-drawer-menu {
+  width: min(410px, calc(100vw - 32px));
+  max-height: 78vh;
+  overflow-y: auto;
+}
+
+.market-map-box {
+  width: 100%;
+  height: 220px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background-color: var(--well);
+  overflow: hidden;
+  position: relative;
+}
+
+.detail-mini-map {
+  width: 100%;
+  height: 185px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background-color: var(--well);
+  overflow: hidden;
+}
+
+.big-map-canvas {
+  width: 100%;
+  height: min(62vh, 520px);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background-color: var(--well);
+  overflow: hidden;
+}
+
+.map-error-banner {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--cost-alert);
+  background-color: var(--well);
+  color: var(--cost-alert);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.km-slider-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.km-slider {
+  width: 100%;
+  accent-color: var(--brand-dark);
+  cursor: pointer;
+}
+
+/* Filtros completos */
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.filter-field--full {
+  grid-column: 1 / -1;
+}
+
+.filter-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.filter-control {
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+  color: var(--ink);
+  font-size: 0.84rem;
+  outline: none;
+}
+
+.filter-control:focus {
+  border-color: var(--ink);
+}
+
+.filter-check-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.filter-actions-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* Secciones con íconos en menú ☰ */
+.drawer-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.drawer-nav-row {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background-color: var(--well);
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.drawer-nav-row:hover {
+  border-color: var(--ink);
+  background-color: var(--bg);
+}
+
+.drawer-nav-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.drawer-nav-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--ink);
+  display: block;
+}
+
+.drawer-subpanel {
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--ink);
+}
+
+.drawer-subpanel[hidden] {
+  display: none;
+}
+
+/* Estado de Market (3 niveles de reportes) */
+.status-rule-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.status-rule-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background-color: var(--well);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+}
+
+.status-rule-item.is-warn {
+  border-left: 3px solid var(--accent);
+}
+
+.status-rule-item.is-ban {
+  border-left: 3px solid var(--cost-alert);
+}
+
+/* Switch toggle reutilizable (Modo vacaciones / Permitir seguidores) */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.switch-btn {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background-color: var(--well);
+  padding: 2px;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.switch-btn::after {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: var(--ink);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.switch-btn[aria-checked="true"] {
+  background-color: var(--ok);
+  border-color: var(--ok);
+}
+
+.switch-btn[aria-checked="true"]::after {
+  transform: translateX(20px);
+  background-color: var(--surface);
+}
+
+.vacation-dates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.vacation-dates[hidden] {
+  display: none;
+}
+
+/* 4 acciones de publicación (símbolo arriba, texto abajo) */
+.detail-action-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.detail-action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 6px;
+  min-height: 70px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background-color: var(--well);
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.2;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+
+.detail-action-btn:hover {
+  border-color: var(--ink);
+  background-color: var(--surface);
+  transform: translateY(-1px);
+}
+
+.detail-action-btn.is-alert {
+  color: var(--cost-alert);
+}
+
+.detail-action-btn.is-alert:hover {
+  border-color: var(--cost-alert);
+}
+
+.detail-action-btn.is-saved {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.detail-action-icon {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+/* Modal de Perfil */
+.profile-avatar-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.profile-avatar-preview {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background-color: var(--well);
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.profile-avatar-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.profile-readonly-input {
+  opacity: 0.78;
+  cursor: not-allowed;
+}
+
+/* Modal Mapa grande */
+.big-map-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(20, 21, 19, 0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 105;
+}
+
+.big-map-backdrop.is-open {
+  display: flex;
+}
+
+.big-map-dialog {
+  width: 100%;
+  max-width: 960px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-hover);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--ink);
+}
+
+.big-map-search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 600px) {
+  .detail-action-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filter-grid,
+  .vacation-dates {
+    grid-template-columns: 1fr;
+  }
+}
