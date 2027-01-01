@@ -530,7 +530,7 @@ button {
 /* 1. Categorías y especies unificadas */
 .categories-row {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 10px;
 }
 
@@ -551,9 +551,10 @@ button {
   min-height: 68px;
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
   gap: 8px;
-  text-align: left;
+  text-align: center;
   color: var(--ink);
   outline: none;
   transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
@@ -577,6 +578,7 @@ button {
 .species-head {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   min-width: 0;
 }
