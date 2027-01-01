@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "chrome-operand-spd8p",
+    "production": "chrome-operand-spd8p"
+  }
+}
